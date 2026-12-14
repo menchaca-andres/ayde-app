@@ -1,25 +1,36 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { LienzoEscenario } from './graficos/motor/lienzo-escenario';
 import { ServicioActualizacionPwa } from './nucleo/servicio-actualizacion-pwa';
 import { ServicioTema } from './temas/servicio-tema';
 
 @Component({
   selector: 'ayde-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, LienzoEscenario],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    @if (actualizacionPwa.hayVersionNueva()) {
-      <aside class="aviso-actualizacion" role="status" aria-live="polite">
-        <span>Hay una versión nueva disponible.</span>
-        <button type="button" (click)="actualizacionPwa.aplicarActualizacion()">
-          Actualizar
-        </button>
-      </aside>
-    }
+    <ayde-lienzo-escenario />
 
-    <router-outlet />
+    <div class="capa-contenido">
+      @if (actualizacionPwa.hayVersionNueva()) {
+        <aside class="aviso-actualizacion" role="status" aria-live="polite">
+          <span>Hay una versión nueva disponible.</span>
+          <button type="button" (click)="actualizacionPwa.aplicarActualizacion()">
+            Actualizar
+          </button>
+        </aside>
+      }
+
+      <router-outlet />
+    </div>
   `,
   styles: `
+    .capa-contenido {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+    }
+
     .aviso-actualizacion {
       position: fixed;
       inset-block-end: 1rem;
