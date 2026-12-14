@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { Router, type CanActivateFn } from '@angular/router';
+import { CLAVE_BIENVENIDA_VISTA, leerAlmacenLocal } from './almacen-local';
 import { ServicioAutenticacion } from './servicio-autenticacion';
 
 export const guardiaRequiereSesion: CanActivateFn = async () => {
@@ -24,4 +25,12 @@ export const guardiaSoloInvitado: CanActivateFn = async () => {
   }
 
   return enrutador.createUrlTree(['/']);
+};
+
+export const guardiaPrimeraBienvenida: CanActivateFn = () => {
+  if (leerAlmacenLocal(CLAVE_BIENVENIDA_VISTA) === '1') {
+    return true;
+  }
+
+  return inject(Router).createUrlTree(['/bienvenida']);
 };

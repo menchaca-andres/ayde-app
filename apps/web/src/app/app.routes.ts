@@ -1,5 +1,9 @@
 import type { Routes } from '@angular/router';
-import { guardiaRequiereSesion, guardiaSoloInvitado } from './nucleo/guardia-autenticacion';
+import {
+  guardiaPrimeraBienvenida,
+  guardiaRequiereSesion,
+  guardiaSoloInvitado,
+} from './nucleo/guardia-autenticacion';
 
 export const routes: Routes = [
   {
@@ -9,8 +13,20 @@ export const routes: Routes = [
       import('./modulos/autenticacion/pagina-acceso').then((m) => m.PaginaAcceso),
   },
   {
-    path: '',
+    path: 'bienvenida',
     canActivate: [guardiaRequiereSesion],
+    loadComponent: () =>
+      import('./modulos/bienvenida/pagina-bienvenida').then((m) => m.PaginaBienvenida),
+  },
+  {
+    path: 'contador',
+    canActivate: [guardiaRequiereSesion],
+    loadComponent: () =>
+      import('./modulos/contador/pagina-contador').then((m) => m.PaginaContador),
+  },
+  {
+    path: '',
+    canActivate: [guardiaRequiereSesion, guardiaPrimeraBienvenida],
     loadComponent: () =>
       import('./modulos/inicio/pagina-inicio').then((m) => m.PaginaInicio),
   },

@@ -1,0 +1,164 @@
+.contenedor-bienvenida {
+  min-height: 100dvh;
+  max-width: 34rem;
+  margin-inline: auto;
+  padding: max(2rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
+  display: grid;
+  align-content: center;
+  gap: 1.75rem;
+}
+
+.encabezado {
+  text-align: center;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rosa-tulipan);
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--fuente-cuento);
+  font-size: clamp(1.9rem, 6vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.indicacion {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+}
+
+.fila-letras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.boton-letra {
+  position: relative;
+  min-height: 5.25rem;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--borde-vidrio);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 246, 232, 0.14) 0%,
+    rgba(185, 162, 255, 0.08) 100%
+  );
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    transform var(--transicion-rapida),
+    border-color var(--transicion-rapida),
+    box-shadow var(--transicion-media);
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &--descubierta {
+    border-color: rgba(255, 143, 184, 0.55);
+
+    .punto-estado {
+      background: var(--rosa-tulipan);
+      transform: scale(1.25);
+    }
+  }
+
+  &--activa {
+    transform: translateY(-4px);
+    border-color: var(--rosa-tulipan);
+    box-shadow: 0 12px 28px rgba(255, 143, 184, 0.24);
+  }
+}
+
+.glifo {
+  font-family: var(--fuente-cuento);
+  font-size: clamp(2rem, 7vw, 2.75rem);
+  font-weight: 600;
+  background: linear-gradient(180deg, #fff6e8 0%, #ffd7a8 52%, #ff8fb8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.punto-estado {
+  position: absolute;
+  inset-block-end: 0.55rem;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 999px;
+  background: rgba(255, 246, 232, 0.25);
+  transition:
+    background-color var(--transicion-rapida),
+    transform var(--transicion-rapida);
+}
+
+.zona-dedicatoria {
+  min-height: 9.5rem;
+  text-align: center;
+}
+
+.etiqueta-letra {
+  margin: 0 0 0.25rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-cielo);
+}
+
+.palabra-revelada {
+  margin: 0 0 0.5rem;
+  font-family: var(--fuente-cuento);
+  font-size: 1.85rem;
+  font-weight: 500;
+  color: var(--crema);
+}
+
+.dedicatoria,
+.dedicatoria-espera {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.dedicatoria {
+  font-style: italic;
+}
+
+.acciones {
+  display: grid;
+}
+
+.boton-continuar {
+  min-height: var(--area-tactil-minima);
+  padding: 0.8rem 1.25rem;
+  border-radius: var(--radio-md);
+  border: 1px solid var(--borde-vidrio);
+  background: rgba(255, 246, 232, 0.08);
+  color: var(--crema);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--transicion-rapida),
+    background var(--transicion-media);
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &--destacado {
+    border-color: transparent;
+    background: linear-gradient(135deg, var(--rosa-tulipan) 0%, var(--lavanda) 100%);
+    color: var(--azul-noche);
+  }
+}

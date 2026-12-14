@@ -1,0 +1,294 @@
+.contenedor-contador {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem max(2.5rem, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 1.5rem;
+}
+
+.enlace-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--area-tactil-minima);
+  color: var(--texto-secundario);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.hero-contador {
+  text-align: center;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.fecha-origen,
+.numero-dias,
+.etiqueta-dias,
+.faltantes,
+.aviso-exito,
+.mensaje-error,
+.estado-vacio,
+.descripcion-hito,
+.fecha-hito {
+  margin: 0;
+}
+
+.fecha-origen {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--rosa-tulipan);
+}
+
+.numero-dias {
+  font-family: var(--fuente-cuento);
+  font-size: clamp(3.5rem, 14vw, 5.25rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--crema);
+}
+
+.etiqueta-dias {
+  font-family: var(--fuente-cuento);
+  font-size: 1.3rem;
+  font-style: italic;
+  color: var(--texto-secundario);
+}
+
+.desglose {
+  margin-top: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.celda-tiempo {
+  padding: 0.7rem 0.5rem;
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--borde-vidrio);
+  background: rgba(15, 24, 66, 0.35);
+  display: grid;
+  gap: 0.15rem;
+
+  .valor {
+    font-size: 1.35rem;
+    font-weight: 600;
+  }
+
+  .unidad {
+    font-size: 0.8rem;
+    color: var(--texto-atenuado);
+  }
+}
+
+.progreso-bloque {
+  margin-top: 0.75rem;
+  display: grid;
+  gap: 0.4rem;
+  text-align: left;
+}
+
+.progreso-encabezado {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--texto-secundario);
+}
+
+.barra-fondo {
+  height: 0.45rem;
+  border-radius: 999px;
+  background: rgba(255, 246, 232, 0.14);
+  overflow: hidden;
+}
+
+.barra-relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rosa-tulipan) 0%, #ffd7a8 100%);
+  transition: width var(--transicion-media);
+}
+
+.faltantes {
+  font-size: 0.82rem;
+  color: var(--texto-atenuado);
+}
+
+.seccion-recuerdos {
+  display: grid;
+  gap: 1rem;
+}
+
+.cabecera-seccion {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+
+  h2 {
+    margin: 0;
+    font-family: var(--fuente-cuento);
+    font-size: 1.55rem;
+    font-weight: 500;
+  }
+}
+
+.boton-agregar {
+  min-height: var(--area-tactil-minima);
+  padding: 0 1rem;
+  border-radius: var(--radio-sm);
+  border: 1px solid rgba(255, 143, 184, 0.45);
+  background: rgba(255, 143, 184, 0.12);
+  color: var(--crema);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.aviso-exito {
+  padding: 0.7rem 1rem;
+  border-radius: var(--radio-sm);
+  background: rgba(125, 232, 184, 0.14);
+  border: 1px solid rgba(125, 232, 184, 0.35);
+  color: var(--color-exito);
+  font-size: 0.9rem;
+}
+
+.formulario-hito {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.campo,
+.selector-iconos {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.selector-iconos {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.campo label,
+.selector-iconos legend {
+  font-size: 0.86rem;
+  color: var(--texto-secundario);
+}
+
+.campo input,
+.campo textarea {
+  min-height: var(--area-tactil-minima);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radio-sm);
+  border: 1px solid var(--borde-vidrio);
+  background: rgba(15, 24, 66, 0.55);
+  color: var(--texto-principal);
+}
+
+.lista-iconos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip-icono {
+  min-height: var(--area-tactil-minima);
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--borde-vidrio);
+  background: transparent;
+  color: var(--texto-secundario);
+  cursor: pointer;
+
+  &--activo {
+    border-color: var(--rosa-tulipan);
+    background: rgba(255, 143, 184, 0.18);
+    color: var(--crema);
+  }
+}
+
+.mensaje-error {
+  font-size: 0.88rem;
+  color: var(--color-error);
+}
+
+.boton-guardar {
+  min-height: var(--area-tactil-minima);
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: linear-gradient(135deg, var(--rosa-tulipan) 0%, var(--lavanda) 100%);
+  color: var(--azul-noche);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.estado-vacio {
+  color: var(--texto-secundario);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.lista-hitos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.tarjeta-hito {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.emblema {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 143, 184, 0.4);
+  background: rgba(255, 143, 184, 0.12);
+  color: var(--rosa-tulipan);
+  display: grid;
+  place-items: center;
+}
+
+.contenido-hito {
+  flex: 1;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.fila-titulo-hito {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+
+  h3 {
+    margin: 0;
+    font-size: 1.02rem;
+  }
+}
+
+.insignia-estado {
+  font-size: 0.75rem;
+  color: var(--azul-cielo);
+  white-space: nowrap;
+}
+
+.descripcion-hito {
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+  line-height: 1.45;
+}
+
+.fecha-hito {
+  font-size: 0.8rem;
+  color: var(--texto-atenuado);
+}

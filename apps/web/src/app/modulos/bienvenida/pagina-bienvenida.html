@@ -1,0 +1,62 @@
+<main class="contenedor-bienvenida">
+  <header class="encabezado">
+    <p class="eyebrow">Hecho para ti</p>
+    <h1 class="titulo">Descubre cada letra</h1>
+    <p class="indicacion">
+      @if (todasDescubiertas()) {
+        Has descubierto las cuatro letras de nuestro espacio.
+      } @else {
+        Toca cada letra para revelar su significado ({{ descubiertas().size }} de 4).
+      }
+    </p>
+  </header>
+
+  <section class="fila-letras" aria-label="Letras de AYDE">
+    @for (item of significados; track item.letra) {
+      <button
+        type="button"
+        class="boton-letra"
+        [class.boton-letra--activa]="letraSeleccionada()?.letra === item.letra"
+        [class.boton-letra--descubierta]="estaDescubierta(item.letra)"
+        [attr.aria-pressed]="letraSeleccionada()?.letra === item.letra"
+        [attr.aria-label]="
+          'Letra ' +
+          item.letra +
+          ': ' +
+          (estaDescubierta(item.letra) ? item.palabra : 'tocar para revelar')
+        "
+        (click)="seleccionarLetra(item, $event)"
+      >
+        <span class="glifo">{{ item.letra }}</span>
+        <span class="punto-estado" aria-hidden="true"></span>
+      </button>
+    }
+  </section>
+
+  <div class="zona-dedicatoria" aria-live="polite">
+    @if (letraSeleccionada(); as actual) {
+      <ayde-tarjeta-vidrio>
+        <p class="etiqueta-letra">Letra {{ actual.letra }}</p>
+        <h2 class="palabra-revelada">{{ actual.palabra }}</h2>
+        <p class="dedicatoria">“{{ actual.dedicatoria }}”</p>
+      </ayde-tarjeta-vidrio>
+    } @else {
+      <ayde-tarjeta-vidrio>
+        <p class="dedicatoria-espera">
+          Cada letra guarda una parte de lo que significas para mí.
+        </p>
+      </ayde-tarjeta-vidrio>
+    }
+  </div>
+
+  <footer class="acciones">
+    <button
+      type="button"
+      class="boton-continuar"
+      [class.boton-continuar--destacado]="todasDescubiertas()"
+      (click)="continuarAlInicio()"
+    >
+      {{ todasDescubiertas() ? 'Entrar a nuestro espacio' : 'Continuar al inicio' }}
+    </button>
+  </footer>
+</main>
