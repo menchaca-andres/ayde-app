@@ -1,0 +1,7 @@
+name = "ayde-mantener-activo"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[triggers]
+# Se ejecuta una vez al día a las 12:00 UTC para evitar la pausa por inactividad de Supabase.
+crons = ["0 12 * * *"]

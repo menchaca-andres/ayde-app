@@ -1,0 +1,10 @@
+{
+  "name": "@ayde/mantener-activo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "desarrollo": "wrangler dev",
+    "desplegar": "wrangler deploy"
+  }
+}
