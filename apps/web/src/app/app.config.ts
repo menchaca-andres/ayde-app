@@ -7,8 +7,13 @@ import {
 import { provideRouter, withViewTransitions } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { AdaptadorAutenticacionSupabase } from './datos/adaptador-autenticacion-supabase';
+import { AdaptadorHitosSupabase } from './datos/adaptador-hitos-supabase';
 import { AdaptadorRelacionSupabase } from './datos/adaptador-relacion-supabase';
-import { REPOSITORIO_AUTENTICACION, REPOSITORIO_RELACION } from './dominio/tokens-inyeccion';
+import {
+  REPOSITORIO_AUTENTICACION,
+  REPOSITORIO_HITOS,
+  REPOSITORIO_RELACION,
+} from './dominio/tokens-inyeccion';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -27,6 +32,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide: REPOSITORIO_RELACION,
       useExisting: AdaptadorRelacionSupabase,
+    },
+    {
+      provide: REPOSITORIO_HITOS,
+      useExisting: AdaptadorHitosSupabase,
     },
   ],
 };

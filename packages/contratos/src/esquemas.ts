@@ -3,9 +3,13 @@ import { z } from 'zod';
 export const esquemaModoConteo = z.enum(['dia_0', 'dia_1']);
 export type ModoConteo = z.infer<typeof esquemaModoConteo>;
 
+export const esquemaFechaPura = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'Usa el formato de fecha YYYY-MM-DD.');
+
 export const esquemaRelacion = z.object({
   id: z.string().uuid(),
-  fechaInicio: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Formato esperado YYYY-MM-DD'),
+  fechaInicio: esquemaFechaPura,
   modoConteo: esquemaModoConteo,
   creadoEn: z.string().datetime({ offset: true }),
 });
@@ -26,3 +30,34 @@ export const esquemaCredencialesAcceso = z.object({
   contrasena: z.string().min(8, 'La contraseña debe tener al menos 8 caracteres.'),
 });
 export type CredencialesAcceso = z.infer<typeof esquemaCredencialesAcceso>;
+
+export const esquemaTipoHito = z.enum(['automatico', 'personalizado']);
+export type TipoHito = z.infer<typeof esquemaTipoHito>;
+
+export const esquemaTemaId = z.enum(['romantico', 'divertido', 'arcade']);
+export type TemaIdContrato = z.infer<typeof esquemaTemaId>;
+
+export const esquemaCrearHito = z.object({
+  titulo: z.string().trim().min(1, 'Escribe un título para este recuerdo.').max(120),
+  descripcion: z.string().trim().max(400).nullable().optional(),
+  fechaObjetivo: esquemaFechaPura.nullable().optional(),
+  umbralDias: z.number().int().min(0).max(100000).nullable().optional(),
+  icono: z.string().trim().min(1).max(40).default('estrella'),
+});
+export type CrearHitoEntrada = z.infer<typeof esquemaCrearHito>;
+
+export const esquemaResumenContadorRpc = z.object({
+  relacion_id: z.string().uuid(),
+  fecha_inicio: esquemaFechaPura,
+  fecha_actual_local: esquemaFechaPura,
+  zona_horaria: z.string().min(1),
+  modo_conteo: esquemaModoConteo,
+  dias_totales: z.number().int().min(0),
+  anios: z.number().int().min(0),
+  meses: z.number().int().min(0),
+  dias_restantes: z.number().int().min(0),
+  proximo_hito_dias: z.number().int().min(1),
+  proximo_hito_titulo: z.string().min(1),
+  porcentaje_progreso: z.coerce.number().min(0).max(100),
+});
+export type ResumenContadorRpc = z.infer<typeof esquemaResumenContadorRpc>;

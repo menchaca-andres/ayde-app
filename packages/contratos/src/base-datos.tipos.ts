@@ -64,6 +64,57 @@ export interface BaseDatos {
           },
         ];
       };
+      hitos: {
+        Row: {
+          id: string;
+          relacion_id: string;
+          tipo: 'automatico' | 'personalizado';
+          clave_unica: string | null;
+          titulo: string;
+          descripcion: string | null;
+          umbral_dias: number | null;
+          fecha_objetivo: string | null;
+          desbloqueado_en: string | null;
+          icono: string;
+          tema_id: 'romantico' | 'divertido' | 'arcade';
+          creado_en: string;
+          eliminado_en: string | null;
+        };
+        Insert: {
+          id?: string;
+          relacion_id: string;
+          tipo?: 'automatico' | 'personalizado';
+          clave_unica?: string | null;
+          titulo: string;
+          descripcion?: string | null;
+          umbral_dias?: number | null;
+          fecha_objetivo?: string | null;
+          desbloqueado_en?: string | null;
+          icono?: string;
+          tema_id?: 'romantico' | 'divertido' | 'arcade';
+          creado_en?: string;
+          eliminado_en?: string | null;
+        };
+        Update: {
+          titulo?: string;
+          descripcion?: string | null;
+          umbral_dias?: number | null;
+          fecha_objetivo?: string | null;
+          desbloqueado_en?: string | null;
+          icono?: string;
+          tema_id?: 'romantico' | 'divertido' | 'arcade';
+          eliminado_en?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'hitos_relacion_id_fkey';
+            columns: ['relacion_id'];
+            isOneToOne: false;
+            referencedRelation: 'relaciones';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -75,9 +126,18 @@ export interface BaseDatos {
         Args: Record<PropertyKey, never>;
         Returns: { ok: boolean; marca_tiempo: string };
       };
+      obtener_contador: {
+        Args: { p_zona_horaria?: string | null };
+        Returns: Json | null;
+      };
+      verificar_hitos: {
+        Args: { p_fecha_referencia?: string | null };
+        Returns: number;
+      };
     };
     Enums: {
       modo_conteo_relacion: 'dia_0' | 'dia_1';
+      tipo_hito: 'automatico' | 'personalizado';
     };
     CompositeTypes: Record<string, never>;
   };
