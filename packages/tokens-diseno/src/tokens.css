@@ -1,0 +1,56 @@
+:root {
+  /* Paleta principal (cielo nocturno + acentos románticos y juguetones) */
+  --azul-profundo: #1b2a6b;
+  --azul-noche: #0f1842;
+  --azul-cielo: #6ea8ff;
+  --rosa-tulipan: #ff8fb8;
+  --lavanda: #b9a2ff;
+  --crema: #fff6e8;
+  --kuromi: #7a3cff;
+
+  /* Superficies y texto (contraste AA verificado sobre fondos oscuros) */
+  --fondo-principal: radial-gradient(circle at 20% 0%, #24388c 0%, #1b2a6b 45%, #0f1842 100%);
+  --superficie-vidrio: rgba(255, 246, 232, 0.08);
+  --superficie-vidrio-ligera: linear-gradient(
+    135deg,
+    rgba(255, 246, 232, 0.13) 0%,
+    rgba(110, 168, 255, 0.07) 100%
+  );
+  --borde-vidrio: rgba(255, 246, 232, 0.2);
+  --texto-principal: #fff6e8;
+  --texto-secundario: #d5ddff;
+  --texto-atenuado: #a8b7eb;
+  --color-acento: var(--rosa-tulipan);
+  --color-error: #ff8ca1;
+  --color-exito: #7de8b8;
+
+  /* Tipografía base (SF Pro en Apple, Inter como respaldo) */
+  --fuente-ui: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --fuente-cuento: "Cormorant Garamond", Georgia, serif;
+  --fuente-titulo: "Bungee", var(--fuente-ui);
+  --fuente-pixel: "Press Start 2P", monospace;
+
+  /* Espaciado, radios y accesibilidad táctil */
+  --radio-sm: 0.75rem;
+  --radio-md: 1.125rem;
+  --radio-lg: 1.5rem;
+  --area-tactil-minima: 44px;
+
+  /* Transiciones rápidas solo en propiedades de compositor */
+  --transicion-rapida: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transicion-media: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-tema="claro"] {
+  --fondo-principal: linear-gradient(180deg, #f3f7ff 0%, #fff6e8 100%);
+  --superficie-vidrio: rgba(255, 255, 255, 0.78);
+  --superficie-vidrio-ligera: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(235, 243, 255, 0.88) 100%
+  );
+  --borde-vidrio: rgba(27, 42, 107, 0.16);
+  --texto-principal: #152154;
+  --texto-secundario: #334585;
+  --texto-atenuado: #5566a3;
+}
