@@ -1,0 +1,14 @@
+<ayde-lienzo-escenario />
+
+<div class="capa-contenido">
+  @if (actualizacionPwa.hayVersionNueva()) {
+    <aside class="aviso-actualizacion" role="status" aria-live="polite">
+      <span>Hay una versión nueva disponible.</span>
+      <button type="button" (click)="actualizacionPwa.aplicarActualizacion()">
+        Actualizar
+      </button>
+    </aside>
+  }
+
+  <router-outlet />
+</div>

@@ -1,0 +1,51 @@
+<main class="contenedor-acceso">
+  <div class="encabezado">
+    <p class="insignia">Espacio privado</p>
+    <h1 class="titulo-marca">AYDE</h1>
+    <p class="subtitulo">Inicia sesión para entrar a nuestro espacio compartido.</p>
+  </div>
+
+  <ayde-tarjeta-vidrio>
+    <form class="formulario" (ngSubmit)="enviar()" novalidate>
+      <div class="campo">
+        <label for="correo">Correo electrónico</label>
+        <input
+          id="correo"
+          name="correo"
+          type="email"
+          autocomplete="email"
+          required
+          [ngModel]="correo()"
+          (ngModelChange)="correo.set($event)"
+          placeholder="nombre@ejemplo.com"
+        />
+      </div>
+
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <input
+          id="contrasena"
+          name="contrasena"
+          type="password"
+          autocomplete="current-password"
+          required
+          [ngModel]="contrasena()"
+          (ngModelChange)="contrasena.set($event)"
+          placeholder="••••••••"
+        />
+      </div>
+
+      @if (errorVisible()) {
+        <p class="mensaje-error" role="alert">{{ errorVisible() }}</p>
+      }
+
+      <button
+        type="submit"
+        class="boton-principal"
+        [disabled]="servicioAutenticacion.cargando()"
+      >
+        {{ servicioAutenticacion.cargando() ? 'Ingresando...' : 'Entrar' }}
+      </button>
+    </form>
+  </ayde-tarjeta-vidrio>
+</main>

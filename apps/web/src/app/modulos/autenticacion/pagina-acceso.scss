@@ -1,0 +1,97 @@
+.contenedor-acceso {
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.encabezado {
+  text-align: center;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.insignia {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--azul-cielo);
+}
+
+.titulo-marca {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 3.25rem);
+  letter-spacing: 0.14em;
+  background: linear-gradient(
+    135deg,
+    var(--crema) 0%,
+    var(--rosa-tulipan) 55%,
+    var(--azul-cielo) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.subtitulo {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+}
+
+.formulario {
+  display: grid;
+  gap: 1rem;
+}
+
+.campo {
+  display: grid;
+  gap: 0.4rem;
+
+  label {
+    font-size: 0.88rem;
+    color: var(--texto-secundario);
+  }
+
+  input {
+    min-height: var(--area-tactil-minima);
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--radio-sm);
+    border: 1px solid var(--borde-vidrio);
+    background: rgba(15, 24, 66, 0.55);
+    color: var(--texto-principal);
+  }
+}
+
+.mensaje-error {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--color-error);
+}
+
+.boton-principal {
+  min-height: var(--area-tactil-minima);
+  margin-top: 0.35rem;
+  border: 0;
+  border-radius: var(--radio-sm);
+  background: linear-gradient(135deg, var(--azul-cielo) 0%, var(--kuromi) 100%);
+  color: var(--crema);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform var(--transicion-rapida),
+    opacity var(--transicion-rapida);
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: progress;
+  }
+}

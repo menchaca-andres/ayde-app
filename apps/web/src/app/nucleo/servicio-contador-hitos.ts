@@ -3,6 +3,7 @@ import type { CrearHitoEntrada } from '@ayde/contratos';
 import type { Hito } from '../dominio/entidades/hito';
 import type { ResumenContador } from '../dominio/entidades/resumen-contador';
 import { REPOSITORIO_HITOS } from '../dominio/tokens-inyeccion';
+import { guardarAlmacenLocal, leerAlmacenLocal } from './almacen-local';
 
 const CLAVE_CACHE_CONTADOR = 'ayde:cache:contador-hitos:v1';
 
@@ -128,25 +129,9 @@ export class ServicioContadorHitos {
     }
   }
 
-  private obtenerAlmacenLocal(): Storage | null {
-    try {
-      if (typeof window === 'undefined') {
-        return null;
-      }
-      const almacen = window.localStorage;
-      if (!almacen || typeof almacen.getItem !== 'function' || typeof almacen.setItem !== 'function') {
-        return null;
-      }
-      return almacen;
-    } catch {
-      return null;
-    }
-  }
-
   private hidratarDesdeCacheLocal(): void {
     try {
-      const almacen = this.obtenerAlmacenLocal();
-      const texto = almacen?.getItem(CLAVE_CACHE_CONTADOR);
+      const texto = leerAlmacenLocal(CLAVE_CACHE_CONTADOR);
       if (!texto) {
         return;
       }
@@ -158,15 +143,11 @@ export class ServicioContadorHitos {
         this.estadoHitos.set(datos.hitos);
       }
     } catch {
-      // Ignorar fallos de almacenamiento en modo privado o entornos sin localStorage.
+      // Ignorar JSON corrupto en caché local.
     }
   }
 
   private guardarEnCacheLocal(instantanea: InstantaneaCache): void {
-    try {
-      this.obtenerAlmacenLocal()?.setItem(CLAVE_CACHE_CONTADOR, JSON.stringify(instantanea));
-    } catch {
-      // Ignorar si la cuota de almacenamiento está llena.
-    }
+    guardarAlmacenLocal(CLAVE_CACHE_CONTADOR, JSON.stringify(instantanea));
   }
 }

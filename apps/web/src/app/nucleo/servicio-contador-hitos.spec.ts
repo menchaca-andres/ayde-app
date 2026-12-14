@@ -3,6 +3,7 @@ import type { Hito } from '../dominio/entidades/hito';
 import type { ResumenContador } from '../dominio/entidades/resumen-contador';
 import type { RepositorioHitos } from '../dominio/puertos/repositorio-hitos';
 import { REPOSITORIO_HITOS } from '../dominio/tokens-inyeccion';
+import { limpiarAlmacenLocal } from './almacen-local';
 import { ServicioContadorHitos } from './servicio-contador-hitos';
 
 const RESUMEN_PRUEBA: ResumenContador = {
@@ -22,9 +23,7 @@ const RESUMEN_PRUEBA: ResumenContador = {
 
 describe('ServicioContadorHitos', () => {
   beforeEach(() => {
-    if (typeof window !== 'undefined' && typeof window.localStorage?.clear === 'function') {
-      window.localStorage.clear();
-    }
+    limpiarAlmacenLocal();
   });
 
   it('aplica Optimistic UI al crear un hito y reemplaza el temporal al confirmar', async () => {
