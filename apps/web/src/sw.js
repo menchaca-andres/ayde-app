@@ -1,0 +1,66 @@
+/**
+ * Service Worker de AYDE.
+ * Envuelve al Service Worker oficial de Angular para controlar:
+ * - Notificaciones push con privacidad en pantalla de bloqueo (ocultarVistaPrevia).
+ * - Enlaces profundos (deep links) al tocar una notificación.
+ */
+importScripts('./ngsw-worker.js');
+
+self.addEventListener('push', (evento) => {
+  if (!evento.data) {
+    return;
+  }
+
+  let carga;
+  try {
+    carga = evento.data.json();
+  } catch {
+    carga = { titulo: 'AYDE', cuerpo: evento.data.text() };
+  }
+
+  // Si ya viene con el formato estándar de Angular SwPush, dejamos que ngsw-worker lo maneje.
+  if (carga && carga.notification) {
+    return;
+  }
+
+  const ocultarVistaPrevia = Boolean(carga.ocultarVistaPrevia);
+  const titulo = ocultarVistaPrevia ? 'AYDE' : (carga.titulo || 'AYDE');
+  const cuerpo = ocultarVistaPrevia
+    ? 'Tienes un mensajito nuevo.'
+    : (carga.cuerpo || 'Abre la aplicación para verlo.');
+
+  const opciones = {
+    body: cuerpo,
+    icon: '/iconos/icono-ayde.svg',
+    badge: '/iconos/icono-ayde.svg',
+    data: {
+      url: typeof carga.url === 'string' ? carga.url : '/',
+    },
+  };
+
+  evento.waitUntil(self.registration.showNotification(titulo, opciones));
+});
+
+self.addEventListener('notificationclick', (evento) => {
+  const urlDestino = evento.notification?.data?.url;
+  if (!urlDestino) {
+    return;
+  }
+
+  evento.notification.close();
+
+  evento.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((ventanas) => {
+      for (const ventana of ventanas) {
+        if ('focus' in ventana) {
+          ventana.focus();
+          if ('navigate' in ventana) {
+            return ventana.navigate(urlDestino);
+          }
+          return ventana;
+        }
+      }
+      return self.clients.openWindow(urlDestino);
+    }),
+  );
+});

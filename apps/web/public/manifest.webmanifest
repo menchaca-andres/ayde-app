@@ -1,0 +1,21 @@
+{
+  "name": "AYDE",
+  "short_name": "AYDE",
+  "description": "Nuestro espacio privado de mensajitos, cuentos, recuerdos y calendario compartido.",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1b2a6b",
+  "background_color": "#0f1842",
+  "icons": [
+    {
+      "src": "iconos/icono-ayde.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
