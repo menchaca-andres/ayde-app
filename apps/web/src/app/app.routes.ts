@@ -56,6 +56,12 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./modulos/calendario/pagina-calendario').then((m) => m.PaginaCalendario),
       },
+      {
+        path: 'perfil',
+        data: { reutilizarPestana: 'perfil' },
+        loadComponent: () =>
+          import('./modulos/perfiles/pagina-perfiles').then((m) => m.PaginaPerfiles),
+      },
     ],
   },
   {

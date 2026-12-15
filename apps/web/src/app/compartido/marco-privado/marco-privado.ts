@@ -7,6 +7,7 @@ import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
 import { ServicioCuentos } from '../../nucleo/servicio-cuentos';
 import { ServicioMensajes } from '../../nucleo/servicio-mensajes';
 import { ServicioNotificacionesPush } from '../../nucleo/servicio-notificaciones-push';
+import { ServicioPerfilesRelacion } from '../../nucleo/servicio-perfiles-relacion';
 import { ServicioScrollEscritorio } from '../../nucleo/servicio-scroll-escritorio';
 import { ServicioTema } from '../../temas/servicio-tema';
 import { IconoSf, type NombreIconoSf } from '../icono-sf/icono-sf';
@@ -18,6 +19,7 @@ interface EnlaceNavegacion {
   readonly icono: NombreIconoSf;
   readonly exacto: boolean;
   readonly mostrarNoLeidos?: boolean;
+  readonly mostrarAvatar?: boolean;
 }
 
 const ENLACES_NAVEGACION: readonly EnlaceNavegacion[] = [
@@ -47,9 +49,17 @@ const ENLACES_NAVEGACION: readonly EnlaceNavegacion[] = [
   {
     ruta: '/calendario',
     etiqueta: 'Calendario',
-    etiquetaMovil: 'Calendario',
+    etiquetaMovil: 'Agenda',
     icono: 'calendario',
     exacto: false,
+  },
+  {
+    ruta: '/perfil',
+    etiqueta: 'Perfil',
+    etiquetaMovil: 'Perfil',
+    icono: 'usuario',
+    exacto: false,
+    mostrarAvatar: true,
   },
 ];
 
@@ -62,6 +72,7 @@ const ENLACES_NAVEGACION: readonly EnlaceNavegacion[] = [
 })
 export class MarcoPrivado {
   protected readonly servicioMensajes = inject(ServicioMensajes);
+  protected readonly servicioPerfiles = inject(ServicioPerfilesRelacion);
   protected readonly servicioTema = inject(ServicioTema);
   private readonly servicioAutenticacion = inject(ServicioAutenticacion);
   private readonly servicioContador = inject(ServicioContadorHitos);
@@ -80,6 +91,7 @@ export class MarcoPrivado {
     void this.servicioMensajes.cargar();
     void this.servicioCuentos.cargar();
     void this.servicioCalendario.cargar();
+    void this.servicioPerfiles.cargar();
     void this.servicioPush.verificarEstado();
   }
 

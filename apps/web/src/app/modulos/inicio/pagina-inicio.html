@@ -1,8 +1,8 @@
 <main class="contenedor-bento">
   <header class="cabecera-dashboard">
     <div class="saludo-bloque">
-      <h1 class="saludo-titulo">
-        <span>¡Hola, Ayde &amp; Él!</span>
+      <h1 class="saludo-titulo" (click)="servicioTema.registrarToqueSecreto()">
+        <span>¡Hola, {{ servicioPerfiles.saludoPareja() }}!</span>
         <ayde-icono-sf nombre="destello" [tamano]="20" />
       </h1>
       <p class="saludo-subtitulo">
@@ -17,14 +17,23 @@
     </div>
 
     <div class="cabecera-derecha">
-      <figure class="emblema-ositos" (click)="servicioTema.registrarToqueSecreto()">
-        <img
-          src="/imagenes/ositos-cabecera.jpg"
-          alt="Bubu y Dudu compartiendo un frasco de luciérnagas"
-          class="imagen-emblema"
-          fetchpriority="high"
-        />
-      </figure>
+      <a routerLink="/perfil" class="emblema-ositos" aria-label="Ver nuestros perfiles">
+        @if (servicioPerfiles.urlAvatarPropio(); as fotoPropia) {
+          <img
+            [src]="fotoPropia"
+            alt="Tu foto de perfil"
+            class="imagen-emblema"
+            fetchpriority="high"
+          />
+        } @else {
+          <img
+            src="/imagenes/ositos-cabecera.jpg"
+            alt="Bubu y Dudu compartiendo un frasco de luciérnagas"
+            class="imagen-emblema"
+            fetchpriority="high"
+          />
+        }
+      </a>
 
       <div class="acciones-movil">
         <a routerLink="/bienvenida" class="boton-icono-movil vidrio-liquido" aria-label="Ver bienvenida">

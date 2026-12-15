@@ -8,6 +8,7 @@ import type { RepositorioHitos } from '../../dominio/puertos/repositorio-hitos';
 import type { RepositorioMensajes } from '../../dominio/puertos/repositorio-mensajes';
 import type { RepositorioMultimedia } from '../../dominio/puertos/repositorio-multimedia';
 import type { RepositorioNotificaciones } from '../../dominio/puertos/repositorio-notificaciones';
+import type { RepositorioRelacion } from '../../dominio/puertos/repositorio-relacion';
 import {
   REPOSITORIO_AUTENTICACION,
   REPOSITORIO_CALENDARIO,
@@ -16,6 +17,7 @@ import {
   REPOSITORIO_MENSAJES,
   REPOSITORIO_MULTIMEDIA,
   REPOSITORIO_NOTIFICACIONES,
+  REPOSITORIO_RELACION,
 } from '../../dominio/tokens-inyeccion';
 import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
 import { PaginaInicio } from './pagina-inicio';
@@ -139,6 +141,27 @@ describe('PaginaInicio', () => {
       },
     };
 
+    const repositorioRelacionFalso: RepositorioRelacion = {
+      async obtenerPerfilActual() {
+        return null;
+      },
+      async listarPerfilesRelacion() {
+        return [];
+      },
+      async obtenerRelacionActual() {
+        return null;
+      },
+      async actualizarPerfilPropio() {
+        throw new Error('No usado');
+      },
+      async actualizarRelacion() {
+        throw new Error('No usado');
+      },
+      suscribirCambios() {
+        return () => undefined;
+      },
+    };
+
     TestBed.configureTestingModule({
       imports: [PaginaInicio],
       providers: [
@@ -150,6 +173,7 @@ describe('PaginaInicio', () => {
         { provide: REPOSITORIO_CUENTOS, useValue: repositorioCuentosFalso },
         { provide: REPOSITORIO_MULTIMEDIA, useValue: repositorioMultimediaFalso },
         { provide: REPOSITORIO_CALENDARIO, useValue: repositorioCalendarioFalso },
+        { provide: REPOSITORIO_RELACION, useValue: repositorioRelacionFalso },
       ],
     });
 

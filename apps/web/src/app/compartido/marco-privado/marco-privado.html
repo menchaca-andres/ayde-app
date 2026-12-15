@@ -13,7 +13,11 @@
           [routerLinkActiveOptions]="{ exact: enlace.exacto }"
           class="enlace-lateral"
         >
-          <ayde-icono-sf [nombre]="enlace.icono" [tamano]="18" />
+          @if (enlace.mostrarAvatar && servicioPerfiles.urlAvatarPropio(); as avatarUrl) {
+            <img [src]="avatarUrl" alt="Tu foto de perfil" class="mini-avatar-nav" />
+          } @else {
+            <ayde-icono-sf [nombre]="enlace.icono" [tamano]="18" />
+          }
           <span class="texto-enlace">{{ enlace.etiqueta }}</span>
           @if (enlace.mostrarNoLeidos && servicioMensajes.cantidadNoLeidos() > 0) {
             <span class="insignia-lateral">{{ servicioMensajes.cantidadNoLeidos() }}</span>
@@ -31,10 +35,18 @@
         <ayde-icono-sf nombre="salir" [tamano]="16" />
         <span>Salir</span>
       </button>
-      <div class="identidad-pareja">
-        <ayde-icono-sf nombre="usuarios" [tamano]="16" />
-        <span>Ayde &amp; Él</span>
-      </div>
+      <a
+        routerLink="/perfil"
+        routerLinkActive="enlace-lateral--activo"
+        class="identidad-pareja"
+      >
+        @if (servicioPerfiles.urlAvatarPropio(); as avatarUrl) {
+          <img [src]="avatarUrl" alt="Foto de perfil" class="mini-avatar-nav" />
+        } @else {
+          <ayde-icono-sf nombre="usuarios" [tamano]="16" />
+        }
+        <span>{{ servicioPerfiles.saludoPareja() }}</span>
+      </a>
     </footer>
   </aside>
 
@@ -51,7 +63,11 @@
         class="pestana-movil"
       >
         <span class="envoltura-icono-movil">
-          <ayde-icono-sf [nombre]="enlace.icono" [tamano]="20" />
+          @if (enlace.mostrarAvatar && servicioPerfiles.urlAvatarPropio(); as avatarUrl) {
+            <img [src]="avatarUrl" alt="Tu foto de perfil" class="mini-avatar-movil" />
+          } @else {
+            <ayde-icono-sf [nombre]="enlace.icono" [tamano]="19" />
+          }
           @if (enlace.mostrarNoLeidos && servicioMensajes.cantidadNoLeidos() > 0) {
             <span class="punto-movil" aria-hidden="true"></span>
           }

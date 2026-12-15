@@ -12,6 +12,7 @@ import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
 import { ServicioCuentos } from '../../nucleo/servicio-cuentos';
 import { ServicioMensajes } from '../../nucleo/servicio-mensajes';
 import { ServicioNotificacionesPush } from '../../nucleo/servicio-notificaciones-push';
+import { ServicioPerfilesRelacion } from '../../nucleo/servicio-perfiles-relacion';
 import { ServicioTema } from '../../temas/servicio-tema';
 
 interface DiaCalendarioMini {
@@ -76,6 +77,7 @@ export class PaginaInicio {
   protected readonly servicioCalendario = inject(ServicioCalendario);
   protected readonly servicioCuentos = inject(ServicioCuentos);
   protected readonly servicioMensajes = inject(ServicioMensajes);
+  protected readonly servicioPerfiles = inject(ServicioPerfilesRelacion);
   protected readonly servicioPush = inject(ServicioNotificacionesPush);
   protected readonly servicioTema = inject(ServicioTema);
   protected readonly escenario = inject(ServicioEscenario);
@@ -134,6 +136,7 @@ export class PaginaInicio {
     void this.servicioMensajes.cargar();
     void this.servicioCuentos.cargar();
     void this.servicioCalendario.cargar();
+    void this.servicioPerfiles.cargar();
     void this.servicioPush.verificarEstado();
   }
 
