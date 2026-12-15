@@ -1,0 +1,22 @@
+<button
+  [type]="tipo()"
+  class="boton-bubu"
+  [class.boton-bubu--compacto]="compacto()"
+  [disabled]="deshabilitado()"
+  (click)="pulsado.emit()"
+>
+  <span class="ojo" aria-hidden="true"></span>
+  <span class="centro">
+    <span class="etiqueta">{{ etiqueta() }}</span>
+    <svg class="boca" width="15" height="9" viewBox="0 0 18 11" fill="none" aria-hidden="true">
+      <path
+        d="M2.2 2.2C2.2 7.2 5.4 8.8 7.3 7.2C8.2 6.4 8.7 5.1 9 3.6C9.3 5.1 9.8 6.4 10.7 7.2C12.6 8.8 15.8 7.2 15.8 2.2"
+        stroke="#151314"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+  </span>
+  <span class="ojo" aria-hidden="true"></span>
+</button>

@@ -222,10 +222,16 @@
 
   &:hover:not(:disabled) {
     transform: translateY(-2px);
-    box-shadow: 0 16px 32px rgba(12, 15, 24, 0.38);
+    box-shadow:
+      0 0 26px rgba(255, 186, 196, 0.4),
+      0 16px 32px rgba(12, 15, 24, 0.38);
 
     .ojo-bubu {
       transform: scale(1.08);
+
+      &::after {
+        opacity: 1;
+      }
     }
   }
 
@@ -245,12 +251,28 @@
 }
 
 .ojo-bubu {
+  position: relative;
   justify-self: center;
   width: 1.25rem;
   height: 1.25rem;
   border-radius: 50%;
   background: #111111;
   transition: transform var(--transicion-rapida);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 105%;
+    transform: translateX(-50%);
+    width: 1.95rem;
+    height: 1.15rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 158, 173, 0.72) 0%, rgba(255, 158, 173, 0) 72%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transicion-rapida);
+  }
 }
 
 .centro-bubu {

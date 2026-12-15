@@ -44,6 +44,36 @@ select {
   outline-offset: 3px;
 }
 
+.cinta-washi {
+  position: absolute;
+  top: -0.68rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 5.8rem;
+  height: 1.5rem;
+  background: rgba(216, 197, 158, 0.78);
+  border-inline: 1px dashed rgba(124, 92, 71, 0.25);
+  box-shadow: 0 2px 6px rgba(10, 16, 30, 0.14);
+}
+
+.sello-postal {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #a8957c;
+}
+
+.estampilla {
+  width: 2.35rem;
+  height: 2.65rem;
+  border: 2px dotted #c9b597;
+  border-radius: 0.25rem;
+  background: #f5e9d2;
+  color: #b57b5b;
+  display: grid;
+  place-items: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

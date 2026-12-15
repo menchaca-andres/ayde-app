@@ -1,23 +1,27 @@
 :root {
-  /* Paleta crepuscular cálida armonizada con el cielo y las luciérnagas */
-  --azul-crepusculo: #434b61;
-  --azul-profundo: #272d3d;
-  --azul-noche: #1b202d;
-  --azul-cielo: #9db6dc;
+  /* Paleta Apple noche crepuscular + calidez romántica Bubu y Dudu */
+  --azul-crepusculo: #243959;
+  --azul-profundo: #182945;
+  --azul-noche: #111d33;
+  --azul-cielo: #9db8df;
   --miel-luciernaga: #f5d08a;
   --rosa-tulipan: #f4b8b4;
-  --caramelo: #d9a98c;
+  --caramelo: #c88f63;
+  --caramelo-oscuro: #7d4d2c;
+  --papel-postal: #faf1df;
+  --tinta-postal: #362922;
   --lavanda: #c6bedf;
   --crema: #fffaf2;
   --tinta-oscura: #241b18;
   --kuromi: #9b8ec4;
 
   /* Superficies y texto (contraste AA verificado sobre fondos oscuros) */
-  --fondo-principal: linear-gradient(180deg, #353c50 0%, #262c3c 55%, #1c212e 100%);
-  --superficie-vidrio: rgba(27, 32, 45, 0.48);
-  --superficie-vidrio-ligera: rgba(34, 40, 56, 0.82);
+  --fondo-principal: linear-gradient(180deg, #1b3152 0%, #142540 52%, #0f1b30 100%);
+  --superficie-barra: rgba(66, 94, 126, 0.34);
+  --superficie-vidrio: rgba(45, 70, 102, 0.42);
+  --superficie-vidrio-ligera: rgba(29, 46, 74, 0.86);
   --borde-vidrio: rgba(255, 250, 242, 0.16);
-  --brillo-vidrio: rgba(255, 250, 242, 0.24);
+  --brillo-vidrio: rgba(255, 250, 242, 0.28);
   --texto-principal: #fffaf2;
   --texto-secundario: #dde2ee;
   --texto-atenuado: #aeb6ca;

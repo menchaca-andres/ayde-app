@@ -1,0 +1,9 @@
+<button
+  [type]="tipo()"
+  class="boton-dudu"
+  [disabled]="deshabilitado()"
+  (click)="pulsado.emit()"
+>
+  <ayde-icono-sf [nombre]="icono()" [tamano]="16" />
+  <span>{{ etiqueta() }}</span>
+</button>

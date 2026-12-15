@@ -1,0 +1,194 @@
+.marco-aplicacion {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.barra-lateral {
+  display: none;
+}
+
+.area-contenido {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: calc(5.2rem + env(safe-area-inset-bottom));
+}
+
+.barra-inferior-movil {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding: 0.45rem 0.35rem max(0.55rem, env(safe-area-inset-bottom));
+  background: rgba(17, 29, 51, 0.84);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-top: 1px solid var(--borde-vidrio);
+}
+
+.pestana-movil {
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  color: var(--texto-atenuado);
+  text-decoration: none;
+  transition: color var(--transicion-rapida);
+
+  &--activa {
+    color: var(--crema);
+  }
+}
+
+.envoltura-icono-movil {
+  position: relative;
+  display: inline-flex;
+}
+
+.punto-movil {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rosa-tulipan);
+}
+
+.etiqueta-movil {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+@media (min-width: 860px) {
+  .marco-aplicacion {
+    display: grid;
+    grid-template-columns: 14.5rem minmax(0, 1fr);
+  }
+
+  .barra-lateral {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    padding: 1.5rem 1rem 1.25rem;
+    background: var(--superficie-barra);
+    backdrop-filter: blur(20px) saturate(130%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    border-right: 1px solid var(--borde-vidrio);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .marca-lateral {
+    padding: 0.35rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--crema);
+    text-decoration: none;
+  }
+
+  .nombre-marca {
+    font-family: var(--fuente-ui);
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+  }
+
+  .menu-lateral {
+    display: grid;
+    gap: 0.3rem;
+  }
+
+  .enlace-lateral {
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border-radius: 0.75rem;
+    color: var(--texto-secundario);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.94rem;
+    font-weight: 500;
+    transition: background-color var(--transicion-rapida), color var(--transicion-rapida);
+
+    &:hover {
+      background: rgba(255, 250, 242, 0.09);
+      color: var(--crema);
+    }
+
+    &--activo {
+      background: rgba(255, 250, 242, 0.17);
+      color: var(--crema);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+  }
+
+  .texto-enlace {
+    flex: 1;
+  }
+
+  .insignia-lateral {
+    min-width: 1.35rem;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+    background: var(--rosa-tulipan);
+    color: var(--tinta-oscura);
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .pie-lateral {
+    margin-top: auto;
+    padding-top: 1rem;
+    border-top: 1px solid var(--borde-vidrio);
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .accion-pie {
+    min-height: 40px;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 0.65rem;
+    background: transparent;
+    color: var(--texto-secundario);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-size: 0.86rem;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 250, 242, 0.08);
+      color: var(--crema);
+    }
+  }
+
+  .identidad-pareja {
+    margin-top: 0.45rem;
+    padding: 0.55rem 0.75rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.84rem;
+    color: var(--texto-atenuado);
+  }
+
+  .area-contenido {
+    padding-bottom: 0;
+  }
+
+  .barra-inferior-movil {
+    display: none;
+  }
+}

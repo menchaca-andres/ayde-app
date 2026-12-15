@@ -1,0 +1,63 @@
+<div class="marco-aplicacion">
+  <aside class="barra-lateral" aria-label="Navegación principal">
+    <a routerLink="/" class="marca-lateral">
+      <span class="nombre-marca">AYDE</span>
+      <ayde-icono-sf nombre="corazon" [tamano]="18" />
+    </a>
+
+    <nav class="menu-lateral">
+      @for (enlace of enlaces; track enlace.ruta) {
+        <a
+          [routerLink]="enlace.ruta"
+          routerLinkActive="enlace-lateral--activo"
+          [routerLinkActiveOptions]="{ exact: enlace.exacto }"
+          class="enlace-lateral"
+        >
+          <ayde-icono-sf [nombre]="enlace.icono" [tamano]="18" />
+          <span class="texto-enlace">{{ enlace.etiqueta }}</span>
+          @if (enlace.mostrarNoLeidos && servicioMensajes.cantidadNoLeidos() > 0) {
+            <span class="insignia-lateral">{{ servicioMensajes.cantidadNoLeidos() }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <footer class="pie-lateral">
+      <a routerLink="/bienvenida" class="accion-pie">
+        <ayde-icono-sf nombre="destello" [tamano]="16" />
+        <span>Bienvenida</span>
+      </a>
+      <button type="button" class="accion-pie" (click)="cerrarSesion()">
+        <ayde-icono-sf nombre="salir" [tamano]="16" />
+        <span>Salir</span>
+      </button>
+      <div class="identidad-pareja">
+        <ayde-icono-sf nombre="usuarios" [tamano]="16" />
+        <span>Ayde &amp; Él</span>
+      </div>
+    </footer>
+  </aside>
+
+  <div class="area-contenido">
+    <router-outlet />
+  </div>
+
+  <nav class="barra-inferior-movil" aria-label="Navegación móvil">
+    @for (enlace of enlaces; track enlace.ruta) {
+      <a
+        [routerLink]="enlace.ruta"
+        routerLinkActive="pestana-movil--activa"
+        [routerLinkActiveOptions]="{ exact: enlace.exacto }"
+        class="pestana-movil"
+      >
+        <span class="envoltura-icono-movil">
+          <ayde-icono-sf [nombre]="enlace.icono" [tamano]="20" />
+          @if (enlace.mostrarNoLeidos && servicioMensajes.cantidadNoLeidos() > 0) {
+            <span class="punto-movil" aria-hidden="true"></span>
+          }
+        </span>
+        <span class="etiqueta-movil">{{ enlace.etiquetaMovil }}</span>
+      </a>
+    }
+  </nav>
+</div>
