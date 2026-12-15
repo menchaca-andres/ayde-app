@@ -1,11 +1,20 @@
 <main class="espacio-mensajes">
-  <!-- Panel izquierdo: Bandeja limpia estilo Apple Mail -->
-  <aside class="panel-bandeja" aria-label="Bandeja de mensajitos">
+  <!-- Panel izquierdo: Bandeja en Liquid Glass oscuro -->
+  <aside class="panel-bandeja vidrio-liquido" aria-label="Bandeja de mensajitos">
     <header class="cabecera-bandeja">
       <h1 class="titulo-bandeja">
         <ayde-icono-sf nombre="correo" [tamano]="19" />
         <span>Mensajitos</span>
       </h1>
+      <input
+        type="search"
+        class="campo-buscar"
+        name="busqueda"
+        [ngModel]="busqueda()"
+        (ngModelChange)="busqueda.set($event)"
+        placeholder="Buscar..."
+        aria-label="Buscar mensajitos"
+      />
     </header>
 
     <nav class="filtros-bandeja" aria-label="Carpetas de mensajitos">
@@ -87,8 +96,8 @@
     </div>
   </aside>
 
-  <!-- Panel derecho: Escritorio postal y redactor -->
-  <section class="panel-escritorio" aria-label="Lectura y envío de mensajitos">
+  <!-- Panel derecho: Escritorio Liquid Glass + carta postal -->
+  <section class="panel-escritorio vidrio-liquido" aria-label="Lectura y envío de mensajitos">
     <header class="barra-herramientas">
       <div class="acciones-herramientas">
         <button type="button" class="boton-herramienta" (click)="responderAbierto()">

@@ -50,6 +50,7 @@ export class PaginaMensajes {
   protected readonly opcionesFrecuencia = OPCIONES_FRECUENCIA;
 
   protected readonly pestana = signal<PestanaBandeja>('recibidos');
+  protected readonly busqueda = signal('');
   protected readonly mensajeAbiertoId = signal<string | null>(null);
   protected readonly mostrarRedactor = signal(false);
 
@@ -72,13 +73,22 @@ export class PaginaMensajes {
 
   protected readonly mensajesVisibles = computed(() => {
     const actual = this.pestana();
-    if (actual === 'recibidos') {
-      return this.servicioMensajes.recibidos();
+    const base =
+      actual === 'recibidos'
+        ? this.servicioMensajes.recibidos()
+        : actual === 'programados'
+          ? this.programados()
+          : this.servicioMensajes.enviados();
+
+    const filtro = this.busqueda().trim().toLowerCase();
+    if (!filtro) {
+      return base;
     }
-    if (actual === 'programados') {
-      return this.programados();
-    }
-    return this.servicioMensajes.enviados();
+    return base.filter(
+      (m) =>
+        m.cuerpo.toLowerCase().includes(filtro) ||
+        (m.titulo ?? '').toLowerCase().includes(filtro),
+    );
   });
 
   protected readonly mensajeAbierto = computed(() => {

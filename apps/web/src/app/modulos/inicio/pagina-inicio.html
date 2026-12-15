@@ -19,20 +19,20 @@
     <div class="cabecera-derecha">
       <figure class="emblema-ositos" aria-hidden="true">
         <img
-          src="/imagenes/portada-contador.jpg"
-          alt="Dudu y Bubu abrazando sus peluches"
+          src="/imagenes/ositos-cabecera.jpg"
+          alt="Bubu y Dudu compartiendo un frasco de luciérnagas"
           class="imagen-emblema"
           fetchpriority="high"
         />
       </figure>
 
       <div class="acciones-movil">
-        <a routerLink="/bienvenida" class="boton-icono-movil" aria-label="Ver bienvenida">
+        <a routerLink="/bienvenida" class="boton-icono-movil vidrio-liquido" aria-label="Ver bienvenida">
           <ayde-icono-sf nombre="destello" [tamano]="18" />
         </a>
         <button
           type="button"
-          class="boton-icono-movil"
+          class="boton-icono-movil vidrio-liquido"
           aria-label="Cerrar sesión"
           (click)="cerrarSesion()"
         >
@@ -43,11 +43,11 @@
   </header>
 
   <section class="rejilla-bento" aria-label="Resumen de AYDE">
-    <!-- Tarjeta 1: Contador de Días -->
-    <a routerLink="/contador" class="tarjeta-bento tarjeta-contador">
+    <!-- Tarjeta 1: Contador de Días (Liquid Glass) -->
+    <a routerLink="/contador" class="tarjeta-bento vidrio-liquido">
       <header class="encabezado-tarjeta">
-        <ayde-icono-sf nombre="contador" [tamano]="18" />
         <h2>Contador de Días</h2>
+        <ayde-icono-sf nombre="contador" [tamano]="18" />
       </header>
 
       @if (servicioContador.resumen(); as resumen) {
@@ -57,14 +57,12 @@
         </div>
 
         <div class="progreso-bento">
-          <p class="titulo-hito-bento">Próximo momento: {{ resumen.proximoHitoTitulo }}</p>
           <div class="barra-bento" aria-hidden="true">
             <div class="relleno-bento" [style.width.%]="resumen.porcentajeProgreso"></div>
           </div>
           <p class="subtexto-bento">
-            Faltan {{ Math.max(0, resumen.proximoHitoDias - resumen.diasTotales) }} días ({{
-              resumen.porcentajeProgreso
-            }}%)
+            Faltan {{ Math.max(0, resumen.proximoHitoDias - resumen.diasTotales) }} días para
+            {{ resumen.proximoHitoTitulo }} ({{ resumen.porcentajeProgreso }}%)
           </p>
         </div>
       } @else {
@@ -76,10 +74,10 @@
       }
 
       @if (logrosDestacados().length > 0) {
-        <div class="fila-logros">
+        <div class="rejilla-logros">
           @for (hito of logrosDestacados(); track hito.id) {
-            <span class="chip-logro">
-              <ayde-icono-sf [nombre]="iconoHito(hito.icono)" [tamano]="14" />
+            <span class="ficha-vidrio">
+              <ayde-icono-sf [nombre]="iconoHito(hito.icono)" [tamano]="18" />
               <span>{{ hito.titulo }}</span>
             </span>
           }
@@ -87,49 +85,46 @@
       }
     </a>
 
-    <!-- Tarjeta 2: Mensajitos (Carta Postal) -->
+    <!-- Tarjeta 2: Mensajitos (Carta Postal sobre Liquid Glass) -->
     <a routerLink="/mensajes" class="tarjeta-bento tarjeta-postal">
       <span class="cinta-washi" aria-hidden="true"></span>
 
       <header class="encabezado-postal">
         <div class="titulo-postal">
-          <ayde-icono-sf nombre="correo" [tamano]="18" />
           <h2>Mensajitos</h2>
         </div>
 
         <div class="sello-postal" aria-hidden="true">
-          <svg class="matasellos" width="46" height="24" viewBox="0 0 46 24" fill="none">
+          <svg width="42" height="22" viewBox="0 0 46 24" fill="none">
             <path d="M2 6C10 2 18 10 26 6C34 2 40 8 44 6" stroke="currentColor" stroke-width="1.2" />
             <path d="M2 12C10 8 18 16 26 12C34 8 40 14 44 12" stroke="currentColor" stroke-width="1.2" />
             <path d="M2 18C10 14 18 22 26 18C34 14 40 20 44 18" stroke="currentColor" stroke-width="1.2" />
           </svg>
           <span class="estampilla">
-            <ayde-icono-sf nombre="corazon" [tamano]="16" />
+            <ayde-icono-sf nombre="corazon" [tamano]="15" />
           </span>
         </div>
       </header>
 
-      @if (mensajeDestacado(); as nota) {
-        <p class="remitente-postal">{{ nota.titulo || 'Para ti' }}</p>
-        <p class="cita-postal">“{{ nota.cuerpo }}”</p>
-      } @else {
-        <p class="remitente-postal">Nuestro buzón privado</p>
-        <p class="cita-postal">
-          “Escribe una nota corta para que llegue ahora mismo o en una hora especial.”
-        </p>
-      }
+      <div class="nota-interna">
+        @if (mensajeDestacado(); as nota) {
+          <p class="remitente-postal">{{ nota.titulo || 'Para ti' }}</p>
+          <p class="cita-postal">“{{ nota.cuerpo }}”</p>
+        } @else {
+          <p class="remitente-postal">Nuestro buzón privado</p>
+          <p class="cita-postal">
+            “Escribe una nota corta para que llegue ahora mismo o en una hora especial.”
+          </p>
+        }
+      </div>
 
       <footer class="pie-postal">
         @if (servicioMensajes.cantidadNoLeidos() > 0) {
-          <span class="aviso-postal">
-            {{ servicioMensajes.cantidadNoLeidos() }} sin leer · Abrir bandeja
-          </span>
+          <span>{{ servicioMensajes.cantidadNoLeidos() }} sin leer · Abrir bandeja</span>
         } @else if (proximoProgramado(); as programado) {
-          <span class="aviso-postal">
-            Próximo programado: {{ formatearHoraProgramada(programado.programadoEn) }}
-          </span>
+          <span>Próximo programado: {{ formatearHoraProgramada(programado.programadoEn) }}</span>
         } @else {
-          <span class="aviso-postal">Abrir bandeja de mensajitos</span>
+          <span>Abrir bandeja de mensajitos</span>
         }
         <ayde-icono-sf nombre="contador" [tamano]="15" />
       </footer>
@@ -137,30 +132,34 @@
 
     <!-- Tarjeta 3: Cuentos e Historias -->
     <a routerLink="/cuentos" class="tarjeta-bento tarjeta-cuentos">
-      <header class="encabezado-tarjeta">
-        <ayde-icono-sf nombre="cuentos" [tamano]="18" />
+      <img
+        src="/imagenes/cuento-tulipanes.jpg"
+        alt=""
+        aria-hidden="true"
+        class="fondo-cuentos"
+        loading="lazy"
+      />
+      <div class="velo-cuentos" aria-hidden="true"></div>
+
+      <header class="encabezado-tarjeta encabezado-tarjeta--claro capa-cuentos">
         <h2>Cuentos e Historias</h2>
+        <ayde-icono-sf nombre="cuentos" [tamano]="18" />
       </header>
 
-      <div class="cuerpo-cuentos">
-        <div class="texto-cuentos">
-          <p class="capitulo-titulo">Nuestra historia ilustrada</p>
-          <p class="subtexto-bento">
-            Capítulos con fotografías, recuerdos y escenas animadas pensadas para leer sin prisas.
-          </p>
-          <span class="etiqueta-suave">Próximamente · Fase 3</span>
-        </div>
-        <div class="ilustracion-cuentos" aria-hidden="true">
-          <ayde-icono-sf nombre="flor" [tamano]="32" />
-        </div>
+      <div class="texto-cuentos capa-cuentos">
+        <p class="capitulo-titulo">Nuestra historia ilustrada</p>
+        <p class="subtexto-cuentos">
+          Capítulos con fotografías y recuerdos pensados para leer sin prisas, incluso sin conexión.
+        </p>
+        <span class="etiqueta-cuentos">Próximamente · Fase 3</span>
       </div>
     </a>
 
-    <!-- Tarjeta 4: Calendario Compartido -->
-    <a routerLink="/calendario" class="tarjeta-bento tarjeta-calendario">
+    <!-- Tarjeta 4: Calendario: Misiones para Dos (Liquid Glass) -->
+    <a routerLink="/calendario" class="tarjeta-bento vidrio-liquido">
       <header class="encabezado-tarjeta">
-        <ayde-icono-sf nombre="calendario" [tamano]="18" />
         <h2>Calendario: Misiones para Dos</h2>
+        <ayde-icono-sf nombre="calendario" [tamano]="18" />
       </header>
 
       <div class="cuerpo-calendario">
@@ -180,18 +179,18 @@
           </div>
         </div>
 
-        <div class="lista-citas-mini">
+        <div class="fichas-calendario">
           @if (proximosEventos().length > 0) {
             @for (evento of proximosEventos(); track evento.id) {
-              <div class="fila-cita-mini">
-                <p class="titulo-cita-mini">{{ evento.titulo }}</p>
-                <p class="fecha-cita-mini">Próximo momento</p>
+              <div class="ficha-vidrio">
+                <ayde-icono-sf [nombre]="iconoHito(evento.icono)" [tamano]="16" />
+                <span>{{ evento.titulo }}</span>
               </div>
             }
           } @else {
-            <div class="fila-cita-mini">
-              <p class="titulo-cita-mini">Citas y escapadas</p>
-              <p class="fecha-cita-mini">Disponible en Fase 4</p>
+            <div class="ficha-vidrio">
+              <ayde-icono-sf nombre="estrella" [tamano]="16" />
+              <span>Citas y viajes · Fase 4</span>
             </div>
           }
         </div>
@@ -203,7 +202,7 @@
           {{
             servicioPush.estaActivado()
               ? 'Recordatorio Push Activado'
-              : 'Gestionar recordatorios en Mensajitos'
+              : 'Activar recordatorios en Mensajitos'
           }}
         </span>
       </footer>
