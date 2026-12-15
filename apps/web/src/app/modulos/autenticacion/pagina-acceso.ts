@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { esquemaCredencialesAcceso } from '@ayde/contratos';
+import { IconoSf } from '../../compartido/icono-sf/icono-sf';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
 
 @Component({
   selector: 'ayde-pagina-acceso',
-  imports: [FormsModule],
+  imports: [FormsModule, IconoSf],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-acceso.html',
   styleUrl: './pagina-acceso.scss',
@@ -20,10 +21,11 @@ export class PaginaAcceso {
   protected readonly correo = signal('');
   protected readonly contrasena = signal('');
   protected readonly mostrarContrasena = signal(false);
+  protected readonly mantenerSesion = signal(true);
   protected readonly errorValidacion = signal<string | null>(null);
 
   constructor() {
-    this.escenario.desactivarEscena();
+    this.escenario.activarEscena('cielo-nocturno');
   }
 
   protected alternarContrasena(): void {
