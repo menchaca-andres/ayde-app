@@ -2,13 +2,14 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { esquemaCredencialesAcceso } from '@ayde/contratos';
+import { BotonBubu } from '../../compartido/boton-bubu/boton-bubu';
 import { IconoSf } from '../../compartido/icono-sf/icono-sf';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
 
 @Component({
   selector: 'ayde-pagina-acceso',
-  imports: [FormsModule, IconoSf],
+  imports: [FormsModule, BotonBubu, IconoSf],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-acceso.html',
   styleUrl: './pagina-acceso.scss',

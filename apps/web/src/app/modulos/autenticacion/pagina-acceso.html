@@ -124,35 +124,13 @@
         <p class="mensaje-error" role="alert">{{ errorVisible() }}</p>
       }
 
-      <button
-        type="submit"
-        class="boton-entrar"
-        [disabled]="servicioAutenticacion.cargando()"
-      >
-        <span class="ojo-bubu" aria-hidden="true"></span>
-        <span class="centro-bubu">
-          <span class="texto-entrar">
-            {{ servicioAutenticacion.cargando() ? 'Ingresando...' : 'Entrar' }}
-          </span>
-          <svg
-            class="boca-bubu"
-            width="15"
-            height="9"
-            viewBox="0 0 18 11"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M2.2 2.2C2.2 7.2 5.4 8.8 7.3 7.2C8.2 6.4 8.7 5.1 9 3.6C9.3 5.1 9.8 6.4 10.7 7.2C12.6 8.8 15.8 7.2 15.8 2.2"
-              stroke="#141923"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </span>
-        <span class="ojo-bubu" aria-hidden="true"></span>
-      </button>
+      <div class="envoltura-entrar">
+        <ayde-boton-bubu
+          tipo="submit"
+          [etiqueta]="servicioAutenticacion.cargando() ? 'Ingresando...' : 'Entrar'"
+          [deshabilitado]="servicioAutenticacion.cargando()"
+        />
+      </div>
     </form>
   </section>
 

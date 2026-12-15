@@ -5,17 +5,18 @@
 
 .boton-bubu {
   position: relative;
+  isolation: isolate;
   appearance: none;
   width: 100%;
   min-height: 3.7rem;
   padding: 0.4rem 1.6rem;
-  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
   border-radius: 999px;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.94) 0%,
-    rgba(224, 236, 250, 0.84) 55%,
-    rgba(255, 255, 255, 0.92) 100%
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(224, 236, 250, 0.88) 55%,
+    rgba(255, 255, 255, 0.94) 100%
   );
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -40,30 +41,29 @@
   &::after {
     content: '';
     position: absolute;
-    top: -0.62rem;
-    width: 1.55rem;
-    height: 1.55rem;
+    z-index: -1;
+    top: -0.52rem;
+    width: 1.7rem;
+    height: 1.7rem;
     border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    border: 1.5px solid rgba(255, 255, 255, 0.72);
     background: radial-gradient(
       circle at 46% 48%,
-      rgba(74, 96, 126, 0.52) 0%,
-      rgba(176, 198, 224, 0.44) 50%,
-      rgba(255, 255, 255, 0.86) 100%
+      #141923 0%,
+      #232c3d 68%,
+      rgba(255, 255, 255, 0.78) 100%
     );
-    box-shadow:
-      inset 0 1.5px 2px rgba(255, 255, 255, 0.9),
-      0 6px 14px rgba(4, 10, 24, 0.3);
+    box-shadow: 0 4px 12px rgba(4, 10, 24, 0.34);
     pointer-events: none;
     transition: background var(--transicion-rapida), border-color var(--transicion-rapida);
   }
 
   &::before {
-    left: -0.35rem;
+    left: 0.12rem;
   }
 
   &::after {
-    right: -0.35rem;
+    right: 0.12rem;
   }
 
   &:hover:not(:disabled),
