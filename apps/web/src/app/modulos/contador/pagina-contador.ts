@@ -84,7 +84,7 @@ export class PaginaContador {
   });
 
   constructor() {
-    this.escenario.activarEscena('cielo-nocturno');
+    this.escenario.restaurarEscenaPreferida();
     void this.servicioContador.cargar();
   }
 

@@ -44,7 +44,10 @@ describe('PaginaCalendario', () => {
       imports: [PaginaCalendario],
       providers: [
         provideRouter([]),
-        { provide: ServicioEscenario, useValue: { activarEscena: vi.fn() } },
+        {
+          provide: ServicioEscenario,
+          useValue: { activarEscena: vi.fn(), restaurarEscenaPreferida: vi.fn() },
+        },
         { provide: ServicioContadorHitos, useValue: { cargar: vi.fn().mockResolvedValue(undefined) } },
         {
           provide: ServicioNotificacionesPush,

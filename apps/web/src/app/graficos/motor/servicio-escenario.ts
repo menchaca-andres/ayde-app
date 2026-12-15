@@ -9,15 +9,26 @@ export interface EventoToqueEscenario {
 
 @Injectable({ providedIn: 'root' })
 export class ServicioEscenario {
+  private readonly estadoEscenaPreferida = signal<IdentificadorEscena>('cielo-nocturno');
   private readonly estadoEscena = signal<IdentificadorEscena | null>('cielo-nocturno');
   private readonly estadoToque = signal<EventoToqueEscenario | null>(null);
   private secuencia = 0;
 
+  readonly escenaPreferida = this.estadoEscenaPreferida.asReadonly();
   readonly escenaActiva = this.estadoEscena.asReadonly();
   readonly ultimoToque = this.estadoToque.asReadonly();
 
+  establecerEscenaPreferida(id: IdentificadorEscena): void {
+    this.estadoEscenaPreferida.set(id);
+    this.estadoEscena.set(id);
+  }
+
   activarEscena(id: IdentificadorEscena): void {
     this.estadoEscena.set(id);
+  }
+
+  restaurarEscenaPreferida(): void {
+    this.estadoEscena.set(this.estadoEscenaPreferida());
   }
 
   desactivarEscena(): void {

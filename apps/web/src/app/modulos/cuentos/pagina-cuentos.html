@@ -134,6 +134,8 @@
                 }
               } @else if (bloque.tipo === 'efecto') {
                 <p class="nota-bloque">Efecto ambiental: pétalos suaves.</p>
+              } @else if (bloque.tipo === 'escena3d') {
+                <p class="nota-bloque">Escena 3D de fondo: {{ bloque.escenaId }}</p>
               } @else {
                 <hr class="separador-bloque" />
               }
@@ -156,6 +158,12 @@
           </label>
           <button type="button" class="chip-bloque" (click)="agregarBloque('efecto')">
             + Pétalos
+          </button>
+          <button type="button" class="chip-bloque" (click)="agregarEscena3d('faroles')">
+            + Faroles 3D
+          </button>
+          <button type="button" class="chip-bloque" (click)="agregarEscena3d('tulipanes')">
+            + Tulipanes 3D
           </button>
           <button type="button" class="chip-bloque" (click)="agregarBloque('separador')">
             + Separador
@@ -183,6 +191,7 @@
         </footer>
       </div>
     } @else if (capituloActual(); as capitulo) {
+      <div class="barra-progreso-scroll" aria-hidden="true"></div>
       <article class="hoja-libro" [class.hoja-libro--petalos]="tieneEfectoPetalos()">
         <figure class="portada-capitulo">
           <img
@@ -205,10 +214,10 @@
                 {{ bloque.markdown }}
               </p>
             } @else if (bloque.tipo === 'cita') {
-              <blockquote class="cita-libro">“{{ bloque.texto }}”</blockquote>
+              <blockquote class="cita-libro revelar-scroll">“{{ bloque.texto }}”</blockquote>
             } @else if (bloque.tipo === 'imagen') {
               @if (obtenerUrlRecurso(bloque.recursoId); as urlImg) {
-                <figure class="foto-bloque">
+                <figure class="foto-bloque revelar-scroll">
                   <img [src]="urlImg" [alt]="bloque.pie || 'Recuerdo ilustrado'" decoding="async" />
                   @if (bloque.pie) {
                     <figcaption>{{ bloque.pie }}</figcaption>

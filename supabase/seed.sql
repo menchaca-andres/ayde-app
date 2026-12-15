@@ -221,7 +221,7 @@ VALUES
     '[
       {"tipo":"texto","markdown":"Bajo el cielo dorado de la tarde, un campo de flores donde el tiempo se detuvo por un instante. Cada paso juntos se sintió como una promesa tranquila y luminosa."},
       {"tipo":"cita","texto":"Si pudiera elegir otra vez, volvería a caminar este mismo sendero contigo."},
-      {"tipo":"escena3d","escenaId":"cielo-nocturno"}
+      {"tipo":"escena3d","escenaId":"tulipanes"}
     ]'::jsonb
   )
 ON CONFLICT (id) DO NOTHING;

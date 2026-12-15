@@ -106,7 +106,7 @@ export class PaginaMensajes {
   });
 
   constructor() {
-    this.escenario.activarEscena('cielo-nocturno');
+    this.escenario.restaurarEscenaPreferida();
     void this.servicioMensajes.cargar();
     void this.servicioPush.verificarEstado();
 

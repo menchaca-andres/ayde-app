@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ServicioTema } from '../../temas/servicio-tema';
+import type { IdentificadorEscena } from '../registro';
 import type { MotorWebgl } from './motor-webgl';
 import { ServicioEscenario } from './servicio-escenario';
 
@@ -28,7 +29,7 @@ export class LienzoEscenario {
   private readonly webglFallido = signal(false);
 
   private motor: MotorWebgl | null = null;
-  private cargandoMotor = false;
+  private promesaMotor: Promise<MotorWebgl | null> | null = null;
 
   protected readonly debeUsarWebgl = computed(
     () =>
@@ -68,36 +69,56 @@ export class LienzoEscenario {
   private async sincronizarMotor(
     lienzo: HTMLCanvasElement,
     calidad: 'alta' | 'media',
-    escenaId: 'bienvenida-ayde' | 'cielo-nocturno',
+    escenaId: IdentificadorEscena,
   ): Promise<void> {
     if (typeof WebGL2RenderingContext === 'undefined') {
       this.webglFallido.set(true);
       return;
     }
 
-    if (!this.motor && !this.cargandoMotor) {
-      this.cargandoMotor = true;
-      try {
-        const { MotorWebgl } = await import('./motor-webgl');
-        this.motor = new MotorWebgl(lienzo, calidad);
-      } catch {
-        this.webglFallido.set(true);
-        return;
-      } finally {
-        this.cargandoMotor = false;
-      }
-    }
-
-    if (!this.motor) {
+    const motor = await this.obtenerOCrearMotor(lienzo, calidad);
+    if (!motor) {
       return;
     }
 
-    await this.motor.cambiarCalidad(calidad);
-    await this.motor.activarEscena(escenaId);
+    const calidadActual = this.servicioTema.calidadGrafica();
+    const escenaActual = this.servicioEscenario.escenaActiva();
+    if (calidadActual === 'baja' || !escenaActual) {
+      this.liberarMotor();
+      return;
+    }
+
+    await motor.cambiarCalidad(calidadActual);
+    await motor.activarEscena(escenaActual ?? escenaId);
+  }
+
+  private obtenerOCrearMotor(
+    lienzo: HTMLCanvasElement,
+    calidad: 'alta' | 'media',
+  ): Promise<MotorWebgl | null> {
+    if (this.motor) {
+      return Promise.resolve(this.motor);
+    }
+    if (!this.promesaMotor) {
+      this.promesaMotor = import('./motor-webgl')
+        .then(({ MotorWebgl }) => {
+          this.motor = new MotorWebgl(lienzo, calidad);
+          return this.motor;
+        })
+        .catch(() => {
+          this.webglFallido.set(true);
+          return null;
+        })
+        .finally(() => {
+          this.promesaMotor = null;
+        });
+    }
+    return this.promesaMotor;
   }
 
   private liberarMotor(): void {
     this.motor?.liberar();
     this.motor = null;
+    this.promesaMotor = null;
   }
 }

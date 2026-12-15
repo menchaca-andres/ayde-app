@@ -1,7 +1,11 @@
 import type { NivelCalidadGrafica } from '@ayde/tokens-diseno';
 import type * as THREE from 'three';
 
-export type IdentificadorEscena = 'bienvenida-ayde' | 'cielo-nocturno';
+export type IdentificadorEscena =
+  | 'bienvenida-ayde'
+  | 'cielo-nocturno'
+  | 'faroles'
+  | 'tulipanes';
 
 export interface ContextoEscena {
   readonly escena: THREE.Scene;
@@ -28,4 +32,16 @@ export const REGISTRO_ESCENAS: Record<IdentificadorEscena, CargadorEscena> = {
     import('./escenas/escena-bienvenida-ayde').then((m) => ({
       crearEscena: m.crearEscenaBienvenidaAyde,
     })),
+  faroles: () =>
+    import('./escenas/escena-faroles').then((m) => ({
+      crearEscena: m.crearEscenaFaroles,
+    })),
+  tulipanes: () =>
+    import('./escenas/escena-tulipanes').then((m) => ({
+      crearEscena: m.crearEscenaTulipanes,
+    })),
 };
+
+export function esIdentificadorEscenaValido(valor: string): valor is IdentificadorEscena {
+  return valor in REGISTRO_ESCENAS;
+}

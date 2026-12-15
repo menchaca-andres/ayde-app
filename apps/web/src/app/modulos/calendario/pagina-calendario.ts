@@ -181,7 +181,7 @@ export class PaginaCalendario {
   });
 
   constructor() {
-    this.escenario.activarEscena('cielo-nocturno');
+    this.escenario.restaurarEscenaPreferida();
     void this.inicializar();
   }
 

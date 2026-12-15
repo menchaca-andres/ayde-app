@@ -9,6 +9,7 @@ import { BotonBubu } from '../../compartido/boton-bubu/boton-bubu';
 import { IconoSf } from '../../compartido/icono-sf/icono-sf';
 import type { Cuento } from '../../dominio/entidades/cuento';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
+import { esIdentificadorEscenaValido } from '../../graficos/registro';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
 import { ServicioCuentos } from '../../nucleo/servicio-cuentos';
 
@@ -100,7 +101,7 @@ export class PaginaCuentos {
   });
 
   constructor() {
-    this.escenario.activarEscena('cielo-nocturno');
+    this.escenario.restaurarEscenaPreferida();
     void this.servicioCuentos.cargar();
 
     effect(() => {
@@ -128,8 +129,17 @@ export class PaginaCuentos {
     effect(() => {
       if (this.modoLectura()) {
         this.escenario.desactivarEscena();
+        return;
+      }
+      const bloqueEscena = this.capituloActual()?.bloques.find((b) => b.tipo === 'escena3d');
+      if (
+        bloqueEscena &&
+        bloqueEscena.tipo === 'escena3d' &&
+        esIdentificadorEscenaValido(bloqueEscena.escenaId)
+      ) {
+        this.escenario.activarEscena(bloqueEscena.escenaId);
       } else {
-        this.escenario.activarEscena('cielo-nocturno');
+        this.escenario.restaurarEscenaPreferida();
       }
     });
   }
@@ -222,6 +232,10 @@ export class PaginaCuentos {
             : { tipo: 'separador' };
 
     this.bloquesEdicion.update((lista) => [...lista, nuevo]);
+  }
+
+  protected agregarEscena3d(escenaId: 'faroles' | 'tulipanes'): void {
+    this.bloquesEdicion.update((lista) => [...lista, { tipo: 'escena3d', escenaId }]);
   }
 
   protected actualizarTextoBloque(indice: number, valor: string): void {
