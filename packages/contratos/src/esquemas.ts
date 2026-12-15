@@ -184,3 +184,68 @@ export const esquemaGuardarCapitulo = z.object({
   bloques: z.array(esquemaBloqueCuento).max(100),
 });
 export type GuardarCapituloEntrada = z.infer<typeof esquemaGuardarCapitulo>;
+
+export const esquemaCategoriaEvento = z.enum([
+  'cita',
+  'viaje',
+  'aniversario',
+  'especial',
+  'recordatorio',
+]);
+export type CategoriaEventoCalendario = z.infer<typeof esquemaCategoriaEvento>;
+
+export const esquemaEstadoRecordatorio = z.enum([
+  'ninguno',
+  'pendiente',
+  'enviando',
+  'enviado',
+  'fallido',
+]);
+export type EstadoRecordatorioEvento = z.infer<typeof esquemaEstadoRecordatorio>;
+
+export const esquemaGuardarEventoCalendario = z
+  .object({
+    titulo: z
+      .string()
+      .trim()
+      .min(1, 'Escribe un título para esta cita o fecha.')
+      .max(140, 'El título no puede superar 140 caracteres.'),
+    descripcion: z.string().trim().max(2000).default(''),
+    todoElDia: z.boolean().default(false),
+    fecha: esquemaFechaPura.nullable().optional(),
+    iniciaEn: z.string().datetime({ offset: true }).nullable().optional(),
+    terminaEn: z.string().datetime({ offset: true }).nullable().optional(),
+    zonaHoraria: z.string().trim().min(1).max(80).default('UTC'),
+    rrule: z.string().trim().max(240).nullable().optional(),
+    minutosRecordatorio: z.number().int().min(0).max(43200).nullable().optional(),
+    categoria: esquemaCategoriaEvento.default('cita'),
+  })
+  .superRefine((datos, ctx) => {
+    if (datos.todoElDia && !datos.fecha) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['fecha'],
+        message: 'Elige la fecha para este evento de día completo.',
+      });
+    }
+    if (!datos.todoElDia && !datos.iniciaEn) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['iniciaEn'],
+        message: 'Elige fecha y hora de inicio para este evento.',
+      });
+    }
+    if (
+      !datos.todoElDia &&
+      datos.iniciaEn &&
+      datos.terminaEn &&
+      new Date(datos.terminaEn).getTime() < new Date(datos.iniciaEn).getTime()
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['terminaEn'],
+        message: 'La hora de fin no puede ser anterior a la hora de inicio.',
+      });
+    }
+  });
+export type GuardarEventoCalendarioEntrada = z.infer<typeof esquemaGuardarEventoCalendario>;

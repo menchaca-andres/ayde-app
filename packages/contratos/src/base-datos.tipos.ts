@@ -337,6 +337,68 @@ export interface BaseDatos {
         };
         Relationships: [];
       };
+      eventos_calendario: {
+        Row: {
+          id: string;
+          relacion_id: string;
+          creado_por: string;
+          titulo: string;
+          descripcion: string;
+          todo_el_dia: boolean;
+          fecha: string | null;
+          inicia_en: string | null;
+          termina_en: string | null;
+          zona_horaria: string;
+          rrule: string | null;
+          minutos_recordatorio: number | null;
+          proximo_recordatorio_en: string | null;
+          estado_recordatorio: 'ninguno' | 'pendiente' | 'enviando' | 'enviado' | 'fallido';
+          intentos_recordatorio: number;
+          categoria: 'cita' | 'viaje' | 'aniversario' | 'especial' | 'recordatorio';
+          creado_en: string;
+          actualizado_en: string;
+          eliminado_en: string | null;
+        };
+        Insert: {
+          id?: string;
+          relacion_id: string;
+          creado_por?: string;
+          titulo: string;
+          descripcion?: string;
+          todo_el_dia?: boolean;
+          fecha?: string | null;
+          inicia_en?: string | null;
+          termina_en?: string | null;
+          zona_horaria?: string;
+          rrule?: string | null;
+          minutos_recordatorio?: number | null;
+          proximo_recordatorio_en?: string | null;
+          estado_recordatorio?: 'ninguno' | 'pendiente' | 'enviando' | 'enviado' | 'fallido';
+          intentos_recordatorio?: number;
+          categoria?: 'cita' | 'viaje' | 'aniversario' | 'especial' | 'recordatorio';
+          creado_en?: string;
+          actualizado_en?: string;
+          eliminado_en?: string | null;
+        };
+        Update: {
+          titulo?: string;
+          descripcion?: string;
+          todo_el_dia?: boolean;
+          fecha?: string | null;
+          inicia_en?: string | null;
+          termina_en?: string | null;
+          zona_horaria?: string;
+          rrule?: string | null;
+          minutos_recordatorio?: number | null;
+          proximo_recordatorio_en?: string | null;
+          estado_recordatorio?: 'ninguno' | 'pendiente' | 'enviando' | 'enviado' | 'fallido';
+          intentos_recordatorio?: number;
+          categoria?: 'cita' | 'viaje' | 'aniversario' | 'especial' | 'recordatorio';
+          actualizado_en?: string;
+          eliminado_en?: string | null;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -384,6 +446,8 @@ export interface BaseDatos {
       estado_notificacion: 'enviado' | 'fallido' | 'sin_suscripciones';
       estado_cuento: 'borrador' | 'publicado';
       tipo_recurso_multimedia: 'imagen' | 'modelo3d';
+      categoria_evento_calendario: 'cita' | 'viaje' | 'aniversario' | 'especial' | 'recordatorio';
+      estado_recordatorio_evento: 'ninguno' | 'pendiente' | 'enviando' | 'enviado' | 'fallido';
     };
     CompositeTypes: Record<string, never>;
   };

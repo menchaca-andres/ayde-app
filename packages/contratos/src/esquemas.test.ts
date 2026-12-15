@@ -6,6 +6,7 @@ import {
   esquemaCrearMensaje,
   esquemaCredencialesAcceso,
   esquemaGuardarCapitulo,
+  esquemaGuardarEventoCalendario,
   esquemaRelacion,
   esquemaResumenContadorRpc,
   esquemaSuscripcionPushEntrada,
@@ -132,5 +133,31 @@ describe('Contratos base de AYDE', () => {
       recursoId: 'no-es-uuid',
     });
     expect(bloqueInvalido.success).toBe(false);
+  });
+
+  it('valida eventos de calendario de día completo y con hora en zona IANA', () => {
+    const todoElDia = esquemaGuardarEventoCalendario.safeParse({
+      titulo: 'Nuestro aniversario',
+      todoElDia: true,
+      fecha: '2027-02-14',
+      zonaHoraria: 'America/La_Paz',
+      rrule: 'FREQ=YEARLY;INTERVAL=1',
+      categoria: 'aniversario',
+    });
+    expect(todoElDia.success).toBe(true);
+
+    const sinFecha = esquemaGuardarEventoCalendario.safeParse({
+      titulo: 'Inválido',
+      todoElDia: true,
+    });
+    expect(sinFecha.success).toBe(false);
+
+    const rangoInvertido = esquemaGuardarEventoCalendario.safeParse({
+      titulo: 'Cena invertida',
+      todoElDia: false,
+      iniciaEn: '2026-12-20T22:00:00Z',
+      terminaEn: '2026-12-20T20:00:00Z',
+    });
+    expect(rangoInvertido.success).toBe(false);
   });
 });

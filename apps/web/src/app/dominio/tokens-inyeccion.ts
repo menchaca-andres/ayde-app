@@ -1,5 +1,6 @@
 import { InjectionToken } from '@angular/core';
 import type { RepositorioAutenticacion } from './puertos/repositorio-autenticacion';
+import type { RepositorioCalendario } from './puertos/repositorio-calendario';
 import type { RepositorioCuentos } from './puertos/repositorio-cuentos';
 import type { RepositorioHitos } from './puertos/repositorio-hitos';
 import type { RepositorioMensajes } from './puertos/repositorio-mensajes';
@@ -29,4 +30,8 @@ export const REPOSITORIO_CUENTOS = new InjectionToken<RepositorioCuentos>('REPOS
 
 export const REPOSITORIO_MULTIMEDIA = new InjectionToken<RepositorioMultimedia>(
   'REPOSITORIO_MULTIMEDIA',
+);
+
+export const REPOSITORIO_CALENDARIO = new InjectionToken<RepositorioCalendario>(
+  'REPOSITORIO_CALENDARIO',
 );
