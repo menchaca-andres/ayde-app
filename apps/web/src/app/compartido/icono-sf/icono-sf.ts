@@ -20,6 +20,9 @@ export type NombreIconoSf =
   | 'flor'
   | 'brujula'
   | 'usuarios'
+  | 'usuario'
+  | 'candado'
+  | 'escudo'
   | 'destello';
 
 @Component({

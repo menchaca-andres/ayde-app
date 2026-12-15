@@ -15,13 +15,35 @@
   --tinta-oscura: #241b18;
   --kuromi: #9b8ec4;
 
-  /* Superficies y texto (contraste AA verificado sobre fondos oscuros) */
-  --fondo-principal: linear-gradient(180deg, #1b3152 0%, #142540 52%, #0f1b30 100%);
-  --superficie-barra: rgba(66, 94, 126, 0.34);
-  --superficie-vidrio: rgba(45, 70, 102, 0.42);
-  --superficie-vidrio-ligera: rgba(29, 46, 74, 0.86);
-  --borde-vidrio: rgba(255, 250, 242, 0.16);
-  --brillo-vidrio: rgba(255, 250, 242, 0.28);
+  /* Superficies Liquid Glass 3D (refracción especular + degradación ligera en calidad media/baja) */
+  --fondo-principal:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(74, 124, 186, 0.32) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 45% at 85% 95%, rgba(92, 146, 206, 0.16) 0%, transparent 60%),
+    linear-gradient(180deg, #102443 0%, #0d1d36 52%, #091428 100%);
+  --superficie-barra: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.17) 0%,
+    rgba(148, 192, 240, 0.09) 45%,
+    rgba(24, 48, 84, 0.34) 100%
+  );
+  --superficie-vidrio: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(154, 198, 244, 0.08) 42%,
+    rgba(22, 46, 82, 0.32) 100%
+  );
+  --superficie-vidrio-ligera: linear-gradient(
+    155deg,
+    rgba(48, 78, 118, 0.86) 0%,
+    rgba(25, 45, 76, 0.92) 100%
+  );
+  --borde-vidrio: rgba(255, 255, 255, 0.28);
+  --brillo-vidrio: rgba(255, 255, 255, 0.52);
+  --sombra-vidrio:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1.5px 2px rgba(154, 204, 255, 0.22),
+    inset 1px 0 1px rgba(255, 255, 255, 0.16),
+    0 22px 48px rgba(4, 10, 24, 0.48);
   --texto-principal: #fffaf2;
   --texto-secundario: #dde2ee;
   --texto-atenuado: #aeb6ca;

@@ -5,10 +5,17 @@
 .boton-dudu {
   position: relative;
   min-height: var(--area-tactil-minima);
-  padding: 0 1.35rem;
-  border: 1px solid rgba(255, 240, 224, 0.28);
-  border-radius: 1.05rem;
-  background: linear-gradient(180deg, #cf986c 0%, #b57b4e 100%);
+  padding: 0 1.4rem;
+  border: 1.5px solid rgba(255, 232, 206, 0.58);
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(228, 174, 124, 0.9) 0%,
+    rgba(174, 114, 68, 0.86) 56%,
+    rgba(208, 150, 102, 0.9) 100%
+  );
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
   color: #fffaf2;
   font-size: 0.94rem;
   font-weight: 600;
@@ -19,34 +26,41 @@
   cursor: pointer;
   overflow: visible;
   box-shadow:
-    inset 0 1px 0 rgba(255, 244, 232, 0.35),
-    0 10px 22px rgba(10, 16, 30, 0.28);
+    inset 0 2px 2px rgba(255, 246, 234, 0.65),
+    inset 0 -2px 5px rgba(108, 60, 28, 0.45),
+    0 12px 26px rgba(4, 10, 24, 0.36);
   transition: transform var(--transicion-rapida), filter var(--transicion-rapida);
 
   &::before,
   &::after {
     content: '';
     position: absolute;
-    top: -0.48rem;
-    width: 1.15rem;
-    height: 1.15rem;
+    top: -0.46rem;
+    width: 1.2rem;
+    height: 1.2rem;
     border-radius: 50%;
-    background: radial-gradient(circle at center, var(--caramelo-oscuro) 38%, #bd8255 42%);
-    box-shadow: 0 2px 4px rgba(10, 16, 30, 0.24);
+    border: 1.5px solid rgba(255, 232, 206, 0.62);
+    background: radial-gradient(
+      circle at 46% 48%,
+      rgba(116, 66, 34, 0.85) 34%,
+      rgba(208, 148, 98, 0.88) 44%,
+      rgba(246, 206, 168, 0.92) 100%
+    );
+    box-shadow: inset 0 1px 2px rgba(255, 246, 234, 0.6);
     pointer-events: none;
   }
 
   &::before {
-    left: -0.25rem;
+    left: -0.2rem;
   }
 
   &::after {
-    right: -0.25rem;
+    right: -0.2rem;
   }
 
   &:hover:not(:disabled) {
-    transform: translateY(-1px);
-    filter: brightness(1.05);
+    transform: translateY(-2px);
+    filter: brightness(1.06);
   }
 
   &:active:not(:disabled) {
