@@ -229,6 +229,114 @@ export interface BaseDatos {
         Update: Record<string, never>;
         Relationships: [];
       };
+      recursos_multimedia: {
+        Row: {
+          id: string;
+          relacion_id: string;
+          propietario_id: string;
+          tipo: 'imagen' | 'modelo3d';
+          ruta_almacenamiento: string;
+          mime: string;
+          ancho: number | null;
+          alto: number | null;
+          blurhash: string | null;
+          variantes: Json;
+          creado_en: string;
+          eliminado_en: string | null;
+        };
+        Insert: {
+          id?: string;
+          relacion_id: string;
+          propietario_id: string;
+          tipo?: 'imagen' | 'modelo3d';
+          ruta_almacenamiento: string;
+          mime: string;
+          ancho?: number | null;
+          alto?: number | null;
+          blurhash?: string | null;
+          variantes?: Json;
+          creado_en?: string;
+          eliminado_en?: string | null;
+        };
+        Update: {
+          ruta_almacenamiento?: string;
+          ancho?: number | null;
+          alto?: number | null;
+          blurhash?: string | null;
+          variantes?: Json;
+          eliminado_en?: string | null;
+        };
+        Relationships: [];
+      };
+      cuentos: {
+        Row: {
+          id: string;
+          relacion_id: string;
+          autor_id: string;
+          titulo: string;
+          slug: string;
+          resumen: string | null;
+          portada_recurso_id: string | null;
+          tema_id: 'romantico' | 'divertido' | 'arcade';
+          estado: 'borrador' | 'publicado';
+          publicado_en: string | null;
+          creado_en: string;
+          actualizado_en: string;
+          eliminado_en: string | null;
+        };
+        Insert: {
+          id?: string;
+          relacion_id: string;
+          autor_id: string;
+          titulo: string;
+          slug: string;
+          resumen?: string | null;
+          portada_recurso_id?: string | null;
+          tema_id?: 'romantico' | 'divertido' | 'arcade';
+          estado?: 'borrador' | 'publicado';
+          publicado_en?: string | null;
+          creado_en?: string;
+          actualizado_en?: string;
+          eliminado_en?: string | null;
+        };
+        Update: {
+          titulo?: string;
+          slug?: string;
+          resumen?: string | null;
+          portada_recurso_id?: string | null;
+          tema_id?: 'romantico' | 'divertido' | 'arcade';
+          estado?: 'borrador' | 'publicado';
+          publicado_en?: string | null;
+          actualizado_en?: string;
+          eliminado_en?: string | null;
+        };
+        Relationships: [];
+      };
+      capitulos_cuento: {
+        Row: {
+          id: string;
+          cuento_id: string;
+          posicion: number;
+          titulo: string;
+          bloques: Json;
+          actualizado_en: string;
+        };
+        Insert: {
+          id?: string;
+          cuento_id: string;
+          posicion: number;
+          titulo: string;
+          bloques?: Json;
+          actualizado_en?: string;
+        };
+        Update: {
+          posicion?: number;
+          titulo?: string;
+          bloques?: Json;
+          actualizado_en?: string;
+        };
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -263,6 +371,10 @@ export interface BaseDatos {
         Args: { p_mensaje_id: string };
         Returns: BaseDatos['public']['Tables']['mensajes']['Row'];
       };
+      publicar_cuento: {
+        Args: { p_cuento_id: string };
+        Returns: BaseDatos['public']['Tables']['cuentos']['Row'];
+      };
     };
     Enums: {
       modo_conteo_relacion: 'dia_0' | 'dia_1';
@@ -270,6 +382,8 @@ export interface BaseDatos {
       tipo_mensaje: 'instantaneo' | 'programado' | 'recurrente' | 'buzon';
       estado_mensaje: 'borrador' | 'programado' | 'enviando' | 'enviado' | 'leido' | 'fallido';
       estado_notificacion: 'enviado' | 'fallido' | 'sin_suscripciones';
+      estado_cuento: 'borrador' | 'publicado';
+      tipo_recurso_multimedia: 'imagen' | 'modelo3d';
     };
     CompositeTypes: Record<string, never>;
   };

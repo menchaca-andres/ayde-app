@@ -1,8 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 import {
+  esquemaBloqueCuento,
+  esquemaCrearCuento,
   esquemaCrearHito,
   esquemaCrearMensaje,
   esquemaCredencialesAcceso,
+  esquemaGuardarCapitulo,
   esquemaRelacion,
   esquemaResumenContadorRpc,
   esquemaSuscripcionPushEntrada,
@@ -102,5 +105,32 @@ describe('Contratos base de AYDE', () => {
       agenteUsuario: 'Safari iOS',
     });
     expect(valida.success).toBe(true);
+  });
+
+  it('valida cuentos y bloques heterogéneos de capítulos', () => {
+    const cuento = esquemaCrearCuento.safeParse({
+      titulo: 'El campo de tulipanes',
+      resumen: 'Una tarde dorada juntos.',
+      temaId: 'romantico',
+    });
+    expect(cuento.success).toBe(true);
+
+    const capitulo = esquemaGuardarCapitulo.safeParse({
+      titulo: 'Capítulo 1: El comienzo',
+      posicion: 1,
+      bloques: [
+        { tipo: 'texto', markdown: 'Había una vez...' },
+        { tipo: 'cita', texto: 'Siempre contigo.' },
+        { tipo: 'efecto', nombre: 'petalos' },
+        { tipo: 'separador' },
+      ],
+    });
+    expect(capitulo.success).toBe(true);
+
+    const bloqueInvalido = esquemaBloqueCuento.safeParse({
+      tipo: 'imagen',
+      recursoId: 'no-es-uuid',
+    });
+    expect(bloqueInvalido.success).toBe(false);
   });
 });

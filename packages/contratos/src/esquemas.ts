@@ -118,3 +118,69 @@ export const esquemaSuscripcionPushEntrada = z.object({
   agenteUsuario: z.string().trim().max(300).nullable().optional(),
 });
 export type SuscripcionPushEntrada = z.infer<typeof esquemaSuscripcionPushEntrada>;
+
+export const esquemaEstadoCuento = z.enum(['borrador', 'publicado']);
+export type EstadoCuento = z.infer<typeof esquemaEstadoCuento>;
+
+export const esquemaVarianteMultimedia = z.object({
+  ancho: z.number().int().min(16).max(4096),
+  alto: z.number().int().min(16).max(4096).optional(),
+  ruta: z.string().trim().min(3).max(512),
+  mime: z.string().trim().min(3).max(120).optional(),
+});
+export type VarianteMultimedia = z.infer<typeof esquemaVarianteMultimedia>;
+
+export const esquemaBloqueCuento = z.discriminatedUnion('tipo', [
+  z.object({
+    tipo: z.literal('texto'),
+    markdown: z.string().trim().min(1, 'El bloque de texto no puede quedar vacío.').max(6000),
+  }),
+  z.object({
+    tipo: z.literal('imagen'),
+    recursoId: z.string().uuid(),
+    pie: z.string().trim().max(240).optional(),
+  }),
+  z.object({
+    tipo: z.literal('galeria'),
+    recursosIds: z.array(z.string().uuid()).min(1).max(12),
+  }),
+  z.object({
+    tipo: z.literal('cita'),
+    texto: z.string().trim().min(1, 'Escribe el texto de la cita.').max(600),
+  }),
+  z.object({
+    tipo: z.literal('escena3d'),
+    escenaId: z.string().trim().min(1).max(60),
+    parametros: z.record(z.string(), z.unknown()).optional(),
+  }),
+  z.object({
+    tipo: z.literal('efecto'),
+    nombre: z.enum(['petalos', 'luciernagas', 'brillo']),
+  }),
+  z.object({
+    tipo: z.literal('separador'),
+  }),
+]);
+export type BloqueCuento = z.infer<typeof esquemaBloqueCuento>;
+
+export const esquemaCrearCuento = z.object({
+  titulo: z
+    .string()
+    .trim()
+    .min(1, 'Escribe un título para el cuento.')
+    .max(140, 'El título no puede superar 140 caracteres.'),
+  resumen: z.string().trim().max(400).nullable().optional(),
+  temaId: esquemaTemaId.default('romantico'),
+});
+export type CrearCuentoEntrada = z.infer<typeof esquemaCrearCuento>;
+
+export const esquemaGuardarCapitulo = z.object({
+  titulo: z
+    .string()
+    .trim()
+    .min(1, 'Escribe un título para el capítulo.')
+    .max(140, 'El título del capítulo no puede superar 140 caracteres.'),
+  posicion: z.number().int().min(1).max(500),
+  bloques: z.array(esquemaBloqueCuento).max(100),
+});
+export type GuardarCapituloEntrada = z.infer<typeof esquemaGuardarCapitulo>;
