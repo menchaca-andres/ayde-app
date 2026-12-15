@@ -10,12 +10,13 @@ import { IconoSf } from '../../compartido/icono-sf/icono-sf';
 import type { Cuento } from '../../dominio/entidades/cuento';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
 import { esIdentificadorEscenaValido } from '../../graficos/registro';
+import { VisorEscena3d } from '../../graficos/visor/visor-escena-3d';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
 import { ServicioCuentos } from '../../nucleo/servicio-cuentos';
 
 @Component({
   selector: 'ayde-pagina-cuentos',
-  imports: [FormsModule, BotonBubu, IconoSf],
+  imports: [FormsModule, BotonBubu, IconoSf, VisorEscena3d],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-cuentos.html',
   styleUrl: './pagina-cuentos.scss',

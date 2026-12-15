@@ -224,6 +224,10 @@
                   }
                 </figure>
               }
+            } @else if (bloque.tipo === 'escena3d') {
+              @if (!modoLectura()) {
+                <ayde-visor-escena-3d class="revelar-scroll" [escenaId]="bloque.escenaId" />
+              }
             } @else if (bloque.tipo === 'separador') {
               <hr class="separador-editorial" />
             }

@@ -1,0 +1,13 @@
+<figure class="diorama-3d" (pointerdown)="alTocar($event)">
+  <div class="escenario-diorama">
+    @if (usarWebgl()) {
+      <canvas #lienzo class="lienzo-diorama" aria-hidden="true"></canvas>
+    } @else {
+      <div class="respaldo-diorama" aria-hidden="true"></div>
+    }
+  </div>
+  <figcaption class="pie-diorama">
+    <span>Escena 3D · {{ etiquetaEscena() }}</span>
+    <span class="pista-toque">Toca para interactuar</span>
+  </figcaption>
+</figure>
