@@ -18,6 +18,7 @@ export interface MensajeReclamado {
 export interface EventoCalendarioReclamado {
   readonly id: string;
   readonly relacion_id: string;
+  readonly creado_por?: string | null;
   readonly titulo: string;
   readonly descripcion: string;
   readonly todo_el_dia: boolean;
@@ -53,6 +54,7 @@ export interface RepositorioDespacho {
   listarMiembrosRelacion(relacionId: string): Promise<readonly string[]>;
   listarSuscripcionesUsuario(usuarioId: string): Promise<readonly SuscripcionRegistrada[]>;
   obtenerZonaHorariaUsuario(usuarioId: string): Promise<string>;
+  obtenerUrlAvatarUsuario(usuarioId: string): Promise<string | null>;
   eliminarSuscripcionPush(suscripcionId: string): Promise<void>;
   registrarNotificacion(entrada: RegistroAuditoriaPush): Promise<void>;
   marcarMensajeEnviado(mensajeId: string, siguienteProgramadoEn: string | null): Promise<void>;
@@ -135,6 +137,7 @@ export async function ejecutarDespachoNotificaciones(
 
     let alMenosUnoEnviado = false;
     let huboErrorTransitorio = false;
+    const iconoRemitente = await repositorio.obtenerUrlAvatarUsuario(mensaje.remitente_id);
 
     for (const suscripcion of suscripciones) {
       const resultado = await pasarelaPush.enviarNotificacionPush(suscripcion, {
@@ -142,6 +145,7 @@ export async function ejecutarDespachoNotificaciones(
         cuerpo: mensaje.cuerpo,
         url: `/mensajes?abrir=${mensaje.id}`,
         ocultarVistaPrevia: mensaje.ocultar_vista_previa,
+        iconoUrl: iconoRemitente,
       });
 
       await repositorio.registrarNotificacion({
@@ -198,6 +202,9 @@ export async function ejecutarDespachoNotificaciones(
 
     let alMenosUnoEnviado = false;
     let huboErrorTransitorio = false;
+    const iconoAutor = evento.creado_por
+      ? await repositorio.obtenerUrlAvatarUsuario(evento.creado_por)
+      : null;
 
     for (const usuarioId of miembros) {
       const suscripciones = await repositorio.listarSuscripcionesUsuario(usuarioId);
@@ -222,6 +229,7 @@ export async function ejecutarDespachoNotificaciones(
             'Tienes una cita o fecha especial próxima en nuestro calendario.',
           url: `/calendario?evento=${evento.id}`,
           ocultarVistaPrevia: false,
+          iconoUrl: iconoAutor,
         });
 
         await repositorio.registrarNotificacion({

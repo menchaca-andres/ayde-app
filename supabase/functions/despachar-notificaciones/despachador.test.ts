@@ -40,6 +40,7 @@ function crearEventoBase(
   return {
     id: 'evt-1',
     relacion_id: 'rel-1',
+    creado_por: 'usr-1',
     titulo: 'Cena Romántica',
     descripcion: 'Reserva junto a la ventana',
     todo_el_dia: false,
@@ -69,6 +70,9 @@ function crearRepositorioBase(parcial: Partial<RepositorioDespacho> = {}): Repos
     },
     async obtenerZonaHorariaUsuario() {
       return 'UTC';
+    },
+    async obtenerUrlAvatarUsuario() {
+      return null;
     },
     async eliminarSuscripcionPush() {},
     async registrarNotificacion() {},
@@ -153,6 +157,9 @@ describe('Despachador de notificaciones Web Push', () => {
       async obtenerZonaHorariaUsuario() {
         return 'America/La_Paz';
       },
+      async obtenerUrlAvatarUsuario(usuarioId) {
+        return `https://signed.ayde.test/avatares/${usuarioId}-320.webp`;
+      },
       async eliminarSuscripcionPush(id) {
         eliminadas.push(id);
       },
@@ -202,6 +209,7 @@ describe('Despachador de notificaciones Web Push', () => {
     expect(eliminadas).toEqual(['sub-expirada']);
     expect(auditoria).toHaveLength(2);
     expect(cargasEnviadas[0]?.ocultarVistaPrevia).toBe(true);
+    expect(cargasEnviadas[0]?.iconoUrl).toBe('https://signed.ayde.test/avatares/usr-1-320.webp');
     expect(marcadosEnviados).toEqual([
       { id: 'msg-1', siguiente: '2026-12-16T12:00:00.000Z' },
     ]);
@@ -276,6 +284,9 @@ describe('Despachador de notificaciones Web Push', () => {
       async listarMiembrosRelacion() {
         return ['usr-1', 'usr-2'];
       },
+      async obtenerUrlAvatarUsuario(usuarioId) {
+        return `https://signed.ayde.test/avatares/${usuarioId}-320.webp`;
+      },
       async listarSuscripcionesUsuario(usuarioId) {
         return [
           {
@@ -312,30 +323,35 @@ describe('Despachador de notificaciones Web Push', () => {
     expect(resumen.eventosEnviados).toBe(1);
     expect(cargas).toHaveLength(2);
     expect(cargas[0]?.url).toBe('/calendario?evento=evt-recurrente');
+    expect(cargas[0]?.iconoUrl).toBe('https://signed.ayde.test/avatares/usr-1-320.webp');
     expect(auditoria.every((a) => a.tipo === 'calendario' && a.estado === 'enviado')).toBe(true);
     expect(eventosMarcados).toEqual([
       { id: 'evt-recurrente', proximo: '2027-01-03T00:30:00.000Z' },
     ]);
   });
 
-  it('oculta el contenido real en pantalla de bloqueo cuando ocultarVistaPrevia es true', () => {
+  it('oculta el contenido real en pantalla de bloqueo cuando ocultarVistaPrevia es true e incluye la foto de perfil si existe', () => {
     const privado = construirCuerpoPublicoPush({
       titulo: 'Secreto',
       cuerpo: 'Te espero en el parque a las 7',
       url: '/mensajes?abrir=msg-9',
       ocultarVistaPrevia: true,
+      iconoUrl: 'https://signed.ayde.test/avatares/ella-320.webp',
     });
     const visible = construirCuerpoPublicoPush({
       titulo: 'Buenos días',
       cuerpo: 'Que tengas un día hermoso',
       url: '/mensajes?abrir=msg-10',
       ocultarVistaPrevia: false,
+      iconoUrl: null,
     });
 
     expect(privado['titulo']).toBe('AYDE');
     expect(privado['cuerpo']).toBe('Tienes un mensajito nuevo en AYDE.');
     expect(privado['url']).toBe('/mensajes?abrir=msg-9');
+    expect(privado['icono']).toBe('https://signed.ayde.test/avatares/ella-320.webp');
     expect(visible['titulo']).toBe('Buenos días');
     expect(visible['cuerpo']).toBe('Que tengas un día hermoso');
+    expect(visible['icono']).toBe('/iconos/icono-192.png');
   });
 });

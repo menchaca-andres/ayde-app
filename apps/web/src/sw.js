@@ -30,9 +30,18 @@ self.addEventListener('push', (evento) => {
     : (carga.cuerpo || 'Abre la aplicación para verlo.');
 
   const urlDestino = typeof carga.url === 'string' && carga.url.startsWith('/') ? carga.url : '/mensajes';
+  const iconoValido =
+    typeof carga.icono === 'string' &&
+    (carga.icono.startsWith('/iconos/') ||
+      carga.icono.startsWith('https://') ||
+      carga.icono.startsWith('http://127.0.0.1') ||
+      carga.icono.startsWith('http://localhost'))
+      ? carga.icono
+      : '/iconos/icono-192.png';
+
   const opciones = {
     body: cuerpo,
-    icon: '/iconos/icono-192.png',
+    icon: iconoValido,
     badge: '/iconos/icono-192.png',
     tag: urlDestino,
     renotify: true,
