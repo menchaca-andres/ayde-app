@@ -35,10 +35,9 @@
 }
 
 .fecha-origen {
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--rosa-tulipan);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: var(--miel-luciernaga);
 }
 
 .numero-dias {
@@ -107,7 +106,7 @@
 .barra-relleno {
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--rosa-tulipan) 0%, #ffd7a8 100%);
+  background: var(--miel-luciernaga);
   transition: width var(--transicion-media);
 }
 
@@ -139,8 +138,8 @@
   min-height: var(--area-tactil-minima);
   padding: 0 1rem;
   border-radius: var(--radio-sm);
-  border: 1px solid rgba(255, 143, 184, 0.45);
-  background: rgba(255, 143, 184, 0.12);
+  border: 1px solid rgba(245, 208, 138, 0.42);
+  background: rgba(245, 208, 138, 0.12);
   color: var(--crema);
   font-size: 0.9rem;
   font-weight: 500;
@@ -220,8 +219,8 @@
   min-height: var(--area-tactil-minima);
   border: 0;
   border-radius: var(--radio-sm);
-  background: linear-gradient(135deg, var(--rosa-tulipan) 0%, var(--lavanda) 100%);
-  color: var(--azul-noche);
+  background: var(--crema);
+  color: var(--tinta-oscura);
   font-weight: 600;
   cursor: pointer;
 }
@@ -251,9 +250,9 @@
   height: 2.5rem;
   flex: none;
   border-radius: 999px;
-  border: 1px solid rgba(255, 143, 184, 0.4);
-  background: rgba(255, 143, 184, 0.12);
-  color: var(--rosa-tulipan);
+  border: 1px solid rgba(245, 208, 138, 0.36);
+  background: rgba(245, 208, 138, 0.1);
+  color: var(--miel-luciernaga);
   display: grid;
   place-items: center;
 }

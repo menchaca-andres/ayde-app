@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 30 248 206" role="img" aria-label="Bubu sosteniendo un ramo de tulipanes">
+  <!-- Orejas redondas negras enteras de Bubu -->
+  <g fill="#111111">
+    <ellipse cx="47" cy="90" rx="17" ry="16" transform="rotate(-18 47 90)" />
+    <ellipse cx="145" cy="85" rx="17" ry="16" transform="rotate(16 145 85)" />
+  </g>
+
+  <!-- Cuerpo y bracitos originales de Bubu -->
+  <path
+    d="M 52 178 C 34 184, 24 196, 32 206 C 40 214, 54 208, 60 202 L 56 226 L 138 226 L 139 202 L 158 200 C 170 199, 176 189, 170 181 C 164 174, 148 176, 138 178 Z"
+    fill="#ffffff"
+    stroke="#462519"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+    stroke-linecap="round"
+  />
+
+  <!-- Cabeza mochi con cachetes bien regordetes (más ancha abajo que arriba, fiel a Bubu) -->
+  <path
+    d="M 22 142 C 26 94, 54 74, 96 74 C 138 74, 166 94, 170 142 C 173 168, 146 183, 96 183 C 46 183, 19 168, 22 142 Z"
+    fill="#ffffff"
+    stroke="#462519"
+    stroke-width="4.5"
+    stroke-linejoin="round"
+  />
+
+  <!-- Mejillas rosadas amplias en los cachetes regordetes -->
+  <ellipse cx="50" cy="157" rx="17.5" ry="14" fill="#fcb8b8" />
+  <ellipse cx="143" cy="155" rx="17.5" ry="14" fill="#fcb8b8" />
+
+  <!-- Ojos redondos bajos y separados en café chocolate original -->
+  <circle cx="76" cy="142" r="7.4" fill="#462519" />
+  <circle cx="121" cy="141" r="7.4" fill="#462519" />
+
+  <!-- Boquita pequeña tipo w entre los ojos -->
+  <path
+    d="M 92 144 Q 95.5 149 99 145 Q 102.5 149 106 144"
+    fill="none"
+    stroke="#462519"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Listón café original en el cuello con moñito colgante -->
+  <path
+    d="M 52 179 Q 96 193 142 177"
+    fill="none"
+    stroke="#462519"
+    stroke-width="6.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M 98 182 C 86 184, 84 200, 94 201 C 98 201, 100 196, 101 192 C 102 196, 104 201, 108 201 C 118 200, 116 184, 104 182 Z"
+    fill="#462519"
+  />
+
+  <!-- Ramo de 3 tulipanes a color -->
+  <g stroke="#462519" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Tallos verdes (contorno café + centro verde como la referencia) -->
+    <path d="M 167 206 L 207 84" fill="none" stroke="#462519" stroke-width="6.5" />
+    <path d="M 167 206 L 207 84" fill="none" stroke="#8ab04c" stroke-width="2.6" />
+    <path d="M 174 182 Q 178 138 183 96" fill="none" stroke="#462519" stroke-width="5.6" />
+    <path d="M 174 182 Q 178 138 183 96" fill="none" stroke="#8ab04c" stroke-width="2.2" />
+    <path d="M 178 180 Q 208 140 228 106" fill="none" stroke="#462519" stroke-width="5.6" />
+    <path d="M 178 180 Q 208 140 228 106" fill="none" stroke="#8ab04c" stroke-width="2.2" />
+
+    <!-- Hojas verdes de tulipán -->
+    <path
+      d="M 186 154 C 204 146, 222 145, 236 151 C 222 159, 205 162, 184 160 Z"
+      fill="#8ab04c"
+      stroke-width="3"
+    />
+    <path
+      d="M 180 156 C 172 139, 169 124, 174 112 C 181 124, 185 138, 184 154 Z"
+      fill="#73993b"
+      stroke-width="2.8"
+    />
+
+    <!-- Tulipán izquierdo (rosa pastel) -->
+    <g transform="translate(183 88) rotate(4)">
+      <path
+        d="M -14 -4 C -16 -19, -6.5 -26, 0 -19.5 C 6.5 -26, 16 -19, 14 -4 C 13 6.5, 6.5 10.5, 0 10.5 C -6.5 10.5, -13 6.5, -14 -4 Z"
+        fill="#ffb3ca"
+        stroke-width="3.6"
+      />
+      <path d="M -6.5 -19 C -2.5 -10, -2 0, 0 9.5" fill="none" stroke="#e5789c" stroke-width="2.2" />
+      <path d="M 6.5 -19 C 2.5 -10, 2 0, 0 9.5" fill="none" stroke="#e5789c" stroke-width="2.2" />
+      <path d="M -9 -14 C -8 -8, -6 -2, -3 3" fill="none" stroke="#ffe0ea" stroke-width="2" />
+    </g>
+
+    <!-- Tulipán derecho (rosa suave) -->
+    <g transform="translate(231 100) rotate(36)">
+      <path
+        d="M -14 -4 C -16 -19, -6.5 -26, 0 -19.5 C 6.5 -26, 16 -19, 14 -4 C 13 6.5, 6.5 10.5, 0 10.5 C -6.5 10.5, -13 6.5, -14 -4 Z"
+        fill="#ffa0be"
+        stroke-width="3.6"
+      />
+      <path d="M -6.5 -19 C -2.5 -10, -2 0, 0 9.5" fill="none" stroke="#df6c92" stroke-width="2.2" />
+      <path d="M 6.5 -19 C 2.5 -10, 2 0, 0 9.5" fill="none" stroke="#df6c92" stroke-width="2.2" />
+      <path d="M -9 -14 C -8 -8, -6 -2, -3 3" fill="none" stroke="#ffd8e4" stroke-width="2" />
+    </g>
+
+    <!-- Tulipán central protagonista (rosa tulipán cálido) -->
+    <g transform="translate(211 72) rotate(20)">
+      <path
+        d="M -17 -5 C -19 -23, -7.5 -31, 0 -23.5 C 7.5 -31, 19 -23, 17 -5 C 15.5 7.5, 7.5 12.5, 0 12.5 C -7.5 12.5, -15.5 7.5, -17 -5 Z"
+        fill="#ff8fb4"
+        stroke-width="3.8"
+      />
+      <path d="M -7.5 -23 C -3 -12, -2 0, 0 11.5" fill="none" stroke="#d85b86" stroke-width="2.4" />
+      <path d="M 7.5 -23 C 3 -12, 2 0, 0 11.5" fill="none" stroke="#d85b86" stroke-width="2.4" />
+      <path d="M -10.5 -17 C -9.5 -9, -7 -2, -3.5 4" fill="none" stroke="#ffd5e3" stroke-width="2.2" />
+    </g>
+
+    <!-- Papel kraft crema del ramo + moñito rosado -->
+    <path
+      d="M 164 152 L 214 168 L 176 212 L 156 205 Z"
+      fill="#f6e7d4"
+      stroke-width="3.6"
+    />
+    <path d="M 172 155 L 185 174 L 205 165" fill="#ebd5ba" stroke-width="2.5" />
+    <path d="M 183 188 C 196 186, 196 200, 181 191 Z" fill="#f07a9b" stroke-width="2.2" />
+    <circle cx="179" cy="187" r="4.2" fill="#f07a9b" stroke-width="2.2" />
+  </g>
+
+  <!-- Patita derecha de Bubu agarrando el ramo por delante -->
+  <ellipse
+    cx="166"
+    cy="190"
+    rx="12.5"
+    ry="10.5"
+    transform="rotate(-14 166 190)"
+    fill="#ffffff"
+    stroke="#462519"
+    stroke-width="4.2"
+  />
+</svg>

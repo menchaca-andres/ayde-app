@@ -36,6 +36,13 @@
               }
             ],
             "styles": [
+              "node_modules/@fontsource/playfair-display/latin-400.css",
+              "node_modules/@fontsource/playfair-display/latin-500.css",
+              "node_modules/@fontsource/playfair-display/latin-600.css",
+              "node_modules/@fontsource/playfair-display/latin-400-italic.css",
+              "node_modules/@fontsource/inter/latin-400.css",
+              "node_modules/@fontsource/inter/latin-500.css",
+              "node_modules/@fontsource/inter/latin-600.css",
               "../../packages/tokens-diseno/src/tokens.css",
               "src/styles.scss"
             ]

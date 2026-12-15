@@ -1,44 +1,44 @@
 <main class="contenedor-inicio">
   <header class="barra-superior">
-    <div>
-      <p class="saludo">Bienvenida a</p>
-      <h1 class="marca">AYDE</h1>
-    </div>
+    <h1 class="marca">AYDE</h1>
 
     <div class="acciones-barra">
-      <a routerLink="/bienvenida" class="enlace-bienvenida">Ver AYDE</a>
-      <button type="button" class="boton-salir" (click)="cerrarSesion()">Cerrar sesión</button>
+      <a routerLink="/bienvenida" class="enlace-suave">Bienvenida</a>
+      <button type="button" class="boton-suave" (click)="cerrarSesion()">Salir</button>
     </div>
   </header>
 
   <ayde-tarjeta-vidrio>
     <section class="resumen-portada" aria-label="Resumen de nuestra historia">
-      <p class="etiqueta-resumen">Nuestra historia</p>
       @if (servicioContador.resumen(); as resumen) {
+        <p class="fecha-pequena">Nuestra historia</p>
         <p class="cifra-portada">{{ resumen.diasTotales }} días juntos</p>
         <p class="detalle-portada">
-          Próximo momento especial: {{ resumen.proximoHitoTitulo }} ({{ resumen.porcentajeProgreso }}%)
+          Próximo momento: {{ resumen.proximoHitoTitulo }} · {{ resumen.porcentajeProgreso }}%
         </p>
       } @else {
+        <p class="fecha-pequena">Nuestra historia</p>
         <p class="cifra-portada">Cada día cuenta</p>
-        <p class="detalle-portada">Explora nuestro contador, aniversarios y recuerdos guardados.</p>
+        <p class="detalle-portada">Abre el contador para ver nuestros recuerdos y fechas especiales.</p>
       }
-      <a routerLink="/contador" class="boton-ir-contador">Abrir contador y recuerdos</a>
+      <a routerLink="/contador" class="boton-principal">Ver contador y recuerdos</a>
     </section>
   </ayde-tarjeta-vidrio>
 
-  <section class="cuadricula-modulos" aria-label="Próximos módulos de AYDE">
+  <section class="lista-espacios" aria-label="Próximos apartados">
     @for (modulo of modulos; track modulo.titulo) {
-      <ayde-tarjeta-vidrio>
-        <span class="etiqueta-fase">{{ modulo.estado }}</span>
-        <h2 class="titulo-modulo">{{ modulo.titulo }}</h2>
-        <p class="descripcion-modulo">{{ modulo.descripcion }}</p>
-      </ayde-tarjeta-vidrio>
+      <article class="fila-espacio">
+        <div>
+          <h2 class="titulo-espacio">{{ modulo.titulo }}</h2>
+          <p class="descripcion-espacio">{{ modulo.descripcion }}</p>
+        </div>
+        <span class="estado-espacio">{{ modulo.estado }}</span>
+      </article>
     }
   </section>
 
   <footer class="barra-calidad" aria-label="Calidad visual del fondo">
-    <span class="texto-calidad">Calidad visual:</span>
+    <span class="texto-calidad">Fondo animado</span>
     <div class="botones-calidad">
       @for (nivel of nivelesCalidad; track nivel) {
         <button

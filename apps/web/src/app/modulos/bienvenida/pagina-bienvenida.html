@@ -1,12 +1,11 @@
 <main class="contenedor-bienvenida">
   <header class="encabezado">
-    <p class="eyebrow">Hecho para ti</p>
-    <h1 class="titulo">Descubre cada letra</h1>
+    <h1 class="titulo">A · Y · D · E</h1>
     <p class="indicacion">
       @if (todasDescubiertas()) {
-        Has descubierto las cuatro letras de nuestro espacio.
+        Has descubierto las cuatro letras de nuestro rincón.
       } @else {
-        Toca cada letra para revelar su significado ({{ descubiertas().size }} de 4).
+        Toca cada letra para leer lo que guarda ({{ descubiertas().size }} de 4)
       }
     </p>
   </header>
@@ -28,7 +27,7 @@
         (click)="seleccionarLetra(item, $event)"
       >
         <span class="glifo">{{ item.letra }}</span>
-        <span class="punto-estado" aria-hidden="true"></span>
+        <span class="trazo-estado" aria-hidden="true"></span>
       </button>
     }
   </section>
@@ -36,8 +35,9 @@
   <div class="zona-dedicatoria" aria-live="polite">
     @if (letraSeleccionada(); as actual) {
       <ayde-tarjeta-vidrio>
-        <p class="etiqueta-letra">Letra {{ actual.letra }}</p>
+        <p class="etiqueta-letra">{{ actual.letra }}</p>
         <h2 class="palabra-revelada">{{ actual.palabra }}</h2>
+        <div class="divisor" aria-hidden="true"></div>
         <p class="dedicatoria">“{{ actual.dedicatoria }}”</p>
       </ayde-tarjeta-vidrio>
     } @else {
@@ -56,7 +56,7 @@
       [class.boton-continuar--destacado]="todasDescubiertas()"
       (click)="continuarAlInicio()"
     >
-      {{ todasDescubiertas() ? 'Entrar a nuestro espacio' : 'Continuar al inicio' }}
+      {{ todasDescubiertas() ? 'Entrar' : 'Ir al inicio' }}
     </button>
   </footer>
 </main>

@@ -1,93 +1,204 @@
-.contenedor-acceso {
+.pantalla-acceso {
+  position: relative;
   min-height: 100dvh;
+  width: 100%;
   display: grid;
-  place-content: center;
-  gap: 1.5rem;
-  padding: 1.5rem;
-  max-width: 26rem;
-  margin-inline: auto;
+  justify-items: center;
+  align-items: end;
+  padding: clamp(16rem, 42vh, 23rem) 1.25rem max(1.5rem, env(safe-area-inset-bottom));
+  background-color: var(--azul-crepusculo);
+  background-image: url('/imagenes/fondo-acceso-movil.jpg');
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+
+@media (min-width: 820px) {
+  .pantalla-acceso {
+    justify-items: start;
+    align-items: center;
+    padding: 2.5rem 2.5rem 2.5rem clamp(3.5rem, 13.5vw, 15.5rem);
+    background-image: url('/imagenes/fondo-acceso-escritorio.jpg');
+    background-position: right center;
+    background-size: cover;
+  }
+}
+
+.velo-fondo {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(27, 32, 45, 0.04) 0%,
+    rgba(27, 32, 45, 0.14) 55%,
+    rgba(20, 24, 35, 0.28) 100%
+  );
+}
+
+.panel-cristal {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 34rem);
+  min-height: 55dvh;
+  padding: 2.5rem 2rem;
+  border-radius: 1.9rem;
+  background: rgba(27, 32, 45, 0.46);
+  backdrop-filter: blur(22px) saturate(135%);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(255, 250, 242, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 242, 0.32),
+    0 28px 64px rgba(12, 15, 24, 0.44);
+  display: grid;
+  align-content: center;
+  gap: 2rem;
+}
+
+@media (min-width: 820px) {
+  .panel-cristal {
+    width: min(100%, 42rem);
+    min-height: min(76dvh, 42rem);
+    padding: 3.5rem 3.5rem;
+    border-radius: 2.25rem;
+    gap: 2.35rem;
+  }
+}
+
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .encabezado {
   text-align: center;
   display: grid;
-  gap: 0.4rem;
+  justify-items: center;
+  gap: 0.75rem;
 }
 
-.insignia {
-  margin: 0;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--azul-cielo);
-}
-
-.titulo-marca {
-  margin: 0;
-  font-size: clamp(2.5rem, 8vw, 3.25rem);
-  letter-spacing: 0.14em;
-  background: linear-gradient(
-    135deg,
-    var(--crema) 0%,
-    var(--rosa-tulipan) 55%,
-    var(--azul-cielo) 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.logo-bubu {
+  width: clamp(7.25rem, 10vw, 9.25rem);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 8px 18px rgba(12, 15, 24, 0.28));
 }
 
 .subtitulo {
   margin: 0;
   color: var(--texto-secundario);
-  font-size: 0.95rem;
+  font-size: 1.02rem;
+  font-weight: 400;
 }
 
 .formulario {
   display: grid;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .campo {
   display: grid;
-  gap: 0.4rem;
+  gap: 0.55rem;
 
   label {
-    font-size: 0.88rem;
-    color: var(--texto-secundario);
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--crema);
+    letter-spacing: 0.01em;
   }
 
   input {
-    min-height: var(--area-tactil-minima);
-    padding: 0.75rem 0.9rem;
-    border-radius: var(--radio-sm);
-    border: 1px solid var(--borde-vidrio);
-    background: rgba(15, 24, 66, 0.55);
-    color: var(--texto-principal);
+    width: 100%;
+    min-height: 3.7rem;
+    padding: 0.95rem 1.2rem;
+    border-radius: 1rem;
+    border: 1px solid rgba(255, 250, 242, 0.24);
+    background: rgba(20, 24, 35, 0.5);
+    color: var(--crema);
+    font-size: 1.05rem;
+    transition:
+      border-color var(--transicion-rapida),
+      background-color var(--transicion-rapida);
+
+    &::placeholder {
+      color: rgba(221, 226, 238, 0.58);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--miel-luciernaga);
+      background: rgba(20, 24, 35, 0.72);
+    }
+  }
+}
+
+.envoltura-contrasena {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    padding-inline-end: 3.6rem;
+  }
+}
+
+.boton-ojo {
+  position: absolute;
+  inset-inline-end: 0.35rem;
+  min-width: var(--area-tactil-minima);
+  min-height: var(--area-tactil-minima);
+  border: 0;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--texto-secundario);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: color var(--transicion-rapida);
+
+  &:hover {
+    color: var(--crema);
   }
 }
 
 .mensaje-error {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.92rem;
   color: var(--color-error);
 }
 
-.boton-principal {
-  min-height: var(--area-tactil-minima);
-  margin-top: 0.35rem;
+.boton-entrar {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 3.7rem;
+  margin-top: 0.5rem;
   border: 0;
-  border-radius: var(--radio-sm);
-  background: linear-gradient(135deg, var(--azul-cielo) 0%, var(--kuromi) 100%);
-  color: var(--crema);
+  border-radius: 1rem;
+  background: var(--crema);
+  color: var(--tinta-oscura);
+  font-size: 1.05rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
+  box-shadow: 0 12px 26px rgba(15, 18, 28, 0.28);
   transition:
     transform var(--transicion-rapida),
+    background-color var(--transicion-rapida),
     opacity var(--transicion-rapida);
 
+  &:hover {
+    background: #fff3df;
+  }
+
   &:active {
-    transform: scale(0.98);
+    transform: scale(0.985);
   }
 
   &:disabled {

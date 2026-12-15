@@ -2,23 +2,33 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { esquemaCredencialesAcceso } from '@ayde/contratos';
-import { TarjetaVidrio } from '../../compartido/tarjeta-vidrio/tarjeta-vidrio';
+import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
 
 @Component({
   selector: 'ayde-pagina-acceso',
-  imports: [FormsModule, TarjetaVidrio],
+  imports: [FormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-acceso.html',
   styleUrl: './pagina-acceso.scss',
 })
 export class PaginaAcceso {
   protected readonly servicioAutenticacion = inject(ServicioAutenticacion);
+  private readonly escenario = inject(ServicioEscenario);
   private readonly enrutador = inject(Router);
 
   protected readonly correo = signal('');
   protected readonly contrasena = signal('');
+  protected readonly mostrarContrasena = signal(false);
   protected readonly errorValidacion = signal<string | null>(null);
+
+  constructor() {
+    this.escenario.desactivarEscena();
+  }
+
+  protected alternarContrasena(): void {
+    this.mostrarContrasena.update((visible) => !visible);
+  }
 
   protected errorVisible(): string | null {
     return this.errorValidacion() ?? this.servicioAutenticacion.error();

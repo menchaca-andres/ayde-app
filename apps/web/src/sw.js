@@ -31,8 +31,8 @@ self.addEventListener('push', (evento) => {
 
   const opciones = {
     body: cuerpo,
-    icon: '/iconos/icono-ayde.svg',
-    badge: '/iconos/icono-ayde.svg',
+    icon: '/iconos/logo-bubu-tulipanes.svg',
+    badge: '/iconos/logo-bubu-tulipanes.svg',
     data: {
       url: typeof carga.url === 'string' ? carga.url : '/',
     },

@@ -32,18 +32,18 @@ export class PaginaInicio {
   protected readonly modulos: readonly ModuloResumen[] = [
     {
       titulo: 'Mensajitos',
-      descripcion: 'Notas instantáneas, programadas y recurrentes con notificación push.',
-      estado: 'Fase 2',
+      descripcion: 'Notas cortas para llegar en el momento justo.',
+      estado: 'Próximamente',
     },
     {
       titulo: 'Cuentos',
-      descripcion: 'Historias ilustradas con escenas 3D y lectura offline.',
-      estado: 'Fase 3',
+      descripcion: 'Historias ilustradas para leer sin prisas.',
+      estado: 'Próximamente',
     },
     {
-      titulo: 'Calendario compartido',
-      descripcion: 'Citas, fechas especiales y recordatorios sincronizados.',
-      estado: 'Fase 4',
+      titulo: 'Calendario',
+      descripcion: 'Nuestras citas, viajes y fechas importantes.',
+      estado: 'Próximamente',
     },
   ];
 
