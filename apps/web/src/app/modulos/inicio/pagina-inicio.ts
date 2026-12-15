@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CALIDADES_GRAFICAS } from '@ayde/tokens-diseno';
-import { TarjetaVidrio } from '../../compartido/tarjeta-vidrio/tarjeta-vidrio';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
 import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
@@ -13,9 +12,29 @@ interface ModuloResumen {
   readonly estado: string;
 }
 
+function formatearFechaCorta(fechaIso: string): string {
+  const [anioTexto, mesTexto, diaTexto] = fechaIso.split('-');
+  const anio = Number(anioTexto);
+  const mes = Number(mesTexto);
+  const dia = Number(diaTexto);
+  if (!anio || !mes || !dia) {
+    return fechaIso;
+  }
+
+  const fecha = new Date(Date.UTC(anio, mes - 1, dia));
+  return new Intl.DateTimeFormat('es', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+    .format(fecha)
+    .replace(/\./g, '');
+}
+
 @Component({
   selector: 'ayde-pagina-inicio',
-  imports: [RouterLink, TarjetaVidrio],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-inicio.html',
   styleUrl: './pagina-inicio.scss',
@@ -28,6 +47,14 @@ export class PaginaInicio {
   private readonly enrutador = inject(Router);
 
   protected readonly nivelesCalidad = CALIDADES_GRAFICAS;
+
+  protected readonly rangoFechas = computed(() => {
+    const resumen = this.servicioContador.resumen();
+    if (!resumen) {
+      return null;
+    }
+    return `${formatearFechaCorta(resumen.fechaInicio)} — ${formatearFechaCorta(resumen.fechaActualLocal)}`;
+  });
 
   protected readonly modulos: readonly ModuloResumen[] = [
     {

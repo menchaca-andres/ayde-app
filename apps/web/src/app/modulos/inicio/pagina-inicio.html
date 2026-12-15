@@ -1,55 +1,81 @@
-<main class="contenedor-inicio">
-  <header class="barra-superior">
-    <h1 class="marca">AYDE</h1>
+<main class="pagina-inicio">
+  <section class="portada-hero" aria-label="Portada del contador de nuestra historia">
+    <img
+      class="imagen-portada"
+      src="/imagenes/portada-contador.jpg"
+      alt="Dudu y Bubu abrazando sus peluches bajo el cielo crepuscular"
+      fetchpriority="high"
+      decoding="async"
+    />
+    <div class="velo-portada" aria-hidden="true"></div>
 
-    <div class="acciones-barra">
-      <a routerLink="/bienvenida" class="enlace-suave">Bienvenida</a>
-      <button type="button" class="boton-suave" (click)="cerrarSesion()">Salir</button>
-    </div>
-  </header>
+    <header class="barra-superior">
+      <div class="barra-superior-interior">
+        <h1 class="marca">AYDE</h1>
 
-  <ayde-tarjeta-vidrio>
-    <section class="resumen-portada" aria-label="Resumen de nuestra historia">
+        <div class="acciones-barra">
+          <a routerLink="/bienvenida" class="enlace-suave">Bienvenida</a>
+          <button type="button" class="boton-suave" (click)="cerrarSesion()">Salir</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="superposicion-portada">
       @if (servicioContador.resumen(); as resumen) {
-        <p class="fecha-pequena">Nuestra historia</p>
-        <p class="cifra-portada">{{ resumen.diasTotales }} días juntos</p>
+        <p class="rango-fechas">{{ rangoFechas() }}</p>
+        <p class="contador-portada" aria-live="polite">
+          <span class="cifra-contador">{{ resumen.diasTotales }}</span>
+          <span class="unidad-contador">días</span>
+        </p>
+      } @else {
+        <p class="rango-fechas">Nuestra historia</p>
+        <p class="contador-portada">
+          <span class="cifra-contador">···</span>
+        </p>
+      }
+    </div>
+  </section>
+
+  <div class="contenido-inicio">
+    <section class="barra-progreso-portada" aria-label="Próximo hito y acceso al contador">
+      @if (servicioContador.resumen(); as resumen) {
         <p class="detalle-portada">
           Próximo momento: {{ resumen.proximoHitoTitulo }} · {{ resumen.porcentajeProgreso }}%
         </p>
       } @else {
-        <p class="fecha-pequena">Nuestra historia</p>
-        <p class="cifra-portada">Cada día cuenta</p>
-        <p class="detalle-portada">Abre el contador para ver nuestros recuerdos y fechas especiales.</p>
+        <p class="detalle-portada">
+          Abre el contador para ver nuestros recuerdos y fechas especiales.
+        </p>
       }
       <a routerLink="/contador" class="boton-principal">Ver contador y recuerdos</a>
     </section>
-  </ayde-tarjeta-vidrio>
 
-  <section class="lista-espacios" aria-label="Próximos apartados">
-    @for (modulo of modulos; track modulo.titulo) {
-      <article class="fila-espacio">
-        <div>
-          <h2 class="titulo-espacio">{{ modulo.titulo }}</h2>
-          <p class="descripcion-espacio">{{ modulo.descripcion }}</p>
-        </div>
-        <span class="estado-espacio">{{ modulo.estado }}</span>
-      </article>
-    }
-  </section>
-
-  <footer class="barra-calidad" aria-label="Calidad visual del fondo">
-    <span class="texto-calidad">Fondo animado</span>
-    <div class="botones-calidad">
-      @for (nivel of nivelesCalidad; track nivel) {
-        <button
-          type="button"
-          class="chip-calidad"
-          [class.chip-calidad--activo]="servicioTema.calidadGrafica() === nivel"
-          (click)="servicioTema.establecerCalidadGrafica(nivel)"
-        >
-          {{ nivel }}
-        </button>
+    <section class="lista-espacios" aria-label="Próximos apartados">
+      @for (modulo of modulos; track modulo.titulo) {
+        <article class="fila-espacio">
+          <div>
+            <h2 class="titulo-espacio">{{ modulo.titulo }}</h2>
+            <p class="descripcion-espacio">{{ modulo.descripcion }}</p>
+          </div>
+          <span class="estado-espacio">{{ modulo.estado }}</span>
+        </article>
       }
-    </div>
-  </footer>
+    </section>
+
+    <footer class="barra-calidad" aria-label="Calidad visual del fondo">
+      <span class="texto-calidad">Fondo animado</span>
+      <div class="botones-calidad">
+        @for (nivel of nivelesCalidad; track nivel) {
+          <button
+            type="button"
+            class="chip-calidad"
+            [class.chip-calidad--activo]="servicioTema.calidadGrafica() === nivel"
+            (click)="servicioTema.establecerCalidadGrafica(nivel)"
+          >
+            {{ nivel }}
+          </button>
+        }
+      </div>
+    </footer>
+  </div>
 </main>
