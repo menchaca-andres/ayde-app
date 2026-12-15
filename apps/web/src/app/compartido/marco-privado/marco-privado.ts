@@ -1,7 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { EstrategiaReusoPestanas } from '../../nucleo/estrategia-reuso-pestanas';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
+import { ServicioCalendario } from '../../nucleo/servicio-calendario';
+import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
+import { ServicioCuentos } from '../../nucleo/servicio-cuentos';
 import { ServicioMensajes } from '../../nucleo/servicio-mensajes';
+import { ServicioNotificacionesPush } from '../../nucleo/servicio-notificaciones-push';
 import { IconoSf, type NombreIconoSf } from '../icono-sf/icono-sf';
 
 interface EnlaceNavegacion {
@@ -56,15 +61,26 @@ const ENLACES_NAVEGACION: readonly EnlaceNavegacion[] = [
 export class MarcoPrivado {
   protected readonly servicioMensajes = inject(ServicioMensajes);
   private readonly servicioAutenticacion = inject(ServicioAutenticacion);
+  private readonly servicioContador = inject(ServicioContadorHitos);
+  private readonly servicioCuentos = inject(ServicioCuentos);
+  private readonly servicioCalendario = inject(ServicioCalendario);
+  private readonly servicioPush = inject(ServicioNotificacionesPush);
+  private readonly reusoPestanas = inject(EstrategiaReusoPestanas);
   private readonly enrutador = inject(Router);
 
   protected readonly enlaces = ENLACES_NAVEGACION;
 
   constructor() {
+    // Precarga una sola vez al entrar a la app; Realtime mantiene todo al día sin recargas.
+    void this.servicioContador.cargar();
     void this.servicioMensajes.cargar();
+    void this.servicioCuentos.cargar();
+    void this.servicioCalendario.cargar();
+    void this.servicioPush.verificarEstado();
   }
 
   protected async cerrarSesion(): Promise<void> {
+    this.reusoPestanas.limpiarCache();
     await this.servicioAutenticacion.cerrarSesion();
     await this.enrutador.navigateByUrl('/acceso');
   }

@@ -188,17 +188,17 @@
         </div>
 
         <div class="fichas-calendario">
-          @if (proximosEventos().length > 0) {
-            @for (evento of proximosEventos(); track evento.id) {
+          @if (proximasMisiones().length > 0) {
+            @for (oc of proximasMisiones(); track oc.clave) {
               <div class="ficha-vidrio">
-                <ayde-icono-sf [nombre]="iconoHito(evento.icono)" [tamano]="16" />
-                <span>{{ evento.titulo }}</span>
+                <ayde-icono-sf [nombre]="iconoCategoriaEvento(oc.evento.categoria)" [tamano]="16" />
+                <span>{{ oc.evento.titulo }}</span>
               </div>
             }
           } @else {
             <div class="ficha-vidrio">
               <ayde-icono-sf nombre="estrella" [tamano]="16" />
-              <span>Citas y viajes · Fase 4</span>
+              <span>Abrir calendario compartido</span>
             </div>
           }
         </div>

@@ -42,7 +42,7 @@
     <router-outlet />
   </div>
 
-  <nav class="barra-inferior-movil vidrio-liquido" aria-label="Navegación móvil">
+  <nav class="barra-inferior-movil" aria-label="Navegación móvil">
     @for (enlace of enlaces; track enlace.ruta) {
       <a
         [routerLink]="enlace.ruta"

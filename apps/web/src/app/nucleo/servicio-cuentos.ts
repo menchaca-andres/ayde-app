@@ -8,6 +8,7 @@ import { ServicioAutenticacion } from './servicio-autenticacion';
 import { ServicioContadorHitos } from './servicio-contador-hitos';
 
 const CLAVE_IDB_CUENTOS = 'ayde:cache:cuentos:v1';
+const VIGENCIA_CACHE_MS = 60_000;
 
 interface CacheCuentos {
   readonly cuentos: readonly Cuento[];
@@ -48,6 +49,9 @@ export class ServicioCuentos {
   private cancelarRealtime: (() => void) | null = null;
   private relacionSuscrita: string | null = null;
   private readonly recursosEnProceso = new Set<string>();
+  private cargaEnCurso: Promise<void> | null = null;
+  private ultimaCargaMs = 0;
+  private readonly capitulosCargadosMs = new Map<string, number>();
 
   constructor() {
     void this.hidratarDesdeIndexedDb();
@@ -61,30 +65,53 @@ export class ServicioCuentos {
     });
   }
 
-  async cargar(): Promise<void> {
-    this.estadoCargando.set(true);
-    this.estadoError.set(null);
-
-    try {
-      const lista = await this.repoCuentos.listarCuentos();
-      this.estadoCuentos.set(lista);
-      await this.persistirCache();
-
-      const relacionId = lista[0]?.relacionId ?? this.contador.resumen()?.relacionId ?? null;
-      if (relacionId && relacionId !== this.relacionSuscrita) {
-        this.conectarRealtime(relacionId);
-      }
-    } catch {
-      this.estadoError.set('No pudimos cargar los cuentos en este momento.');
-    } finally {
-      this.estadoCargando.set(false);
+  async cargar(forzar = false): Promise<void> {
+    if (!forzar && this.cargaEnCurso) {
+      return this.cargaEnCurso;
     }
+    if (!forzar && this.ultimaCargaMs > 0 && Date.now() - this.ultimaCargaMs < VIGENCIA_CACHE_MS) {
+      return;
+    }
+
+    const tarea = (async () => {
+      if (this.estadoCuentos().length === 0) {
+        this.estadoCargando.set(true);
+      }
+      this.estadoError.set(null);
+
+      try {
+        const lista = await this.repoCuentos.listarCuentos();
+        this.estadoCuentos.set(lista);
+        this.ultimaCargaMs = Date.now();
+        await this.persistirCache();
+
+        const relacionId = lista[0]?.relacionId ?? this.contador.resumen()?.relacionId ?? null;
+        if (relacionId && relacionId !== this.relacionSuscrita) {
+          this.conectarRealtime(relacionId);
+        }
+      } catch {
+        this.estadoError.set('No pudimos cargar los cuentos en este momento.');
+      } finally {
+        this.estadoCargando.set(false);
+        this.cargaEnCurso = null;
+      }
+    })();
+
+    this.cargaEnCurso = tarea;
+    return tarea;
   }
 
-  async cargarCapitulos(cuentoId: string): Promise<readonly CapituloCuento[]> {
+  async cargarCapitulos(cuentoId: string, forzar = false): Promise<readonly CapituloCuento[]> {
+    const ultima = this.capitulosCargadosMs.get(cuentoId) ?? 0;
+    const existentes = this.estadoCapitulos()[cuentoId];
+    if (!forzar && existentes && ultima > 0 && Date.now() - ultima < VIGENCIA_CACHE_MS) {
+      return existentes;
+    }
+
     try {
       const capitulos = await this.repoCuentos.listarCapitulos(cuentoId);
       this.estadoCapitulos.update((mapa) => ({ ...mapa, [cuentoId]: capitulos }));
+      this.capitulosCargadosMs.set(cuentoId, Date.now());
       await this.persistirCache();
       return capitulos;
     } catch {
@@ -237,7 +264,7 @@ export class ServicioCuentos {
     this.desconectarRealtime();
     this.relacionSuscrita = relacionId;
     this.cancelarRealtime = this.repoCuentos.suscribirCambios(relacionId, () => {
-      void this.cargar();
+      void this.cargar(true);
     });
   }
 

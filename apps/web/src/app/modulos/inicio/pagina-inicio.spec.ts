@@ -2,6 +2,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { ResumenContador } from '../../dominio/entidades/resumen-contador';
 import type { RepositorioAutenticacion } from '../../dominio/puertos/repositorio-autenticacion';
+import type { RepositorioCalendario } from '../../dominio/puertos/repositorio-calendario';
 import type { RepositorioCuentos } from '../../dominio/puertos/repositorio-cuentos';
 import type { RepositorioHitos } from '../../dominio/puertos/repositorio-hitos';
 import type { RepositorioMensajes } from '../../dominio/puertos/repositorio-mensajes';
@@ -9,6 +10,7 @@ import type { RepositorioMultimedia } from '../../dominio/puertos/repositorio-mu
 import type { RepositorioNotificaciones } from '../../dominio/puertos/repositorio-notificaciones';
 import {
   REPOSITORIO_AUTENTICACION,
+  REPOSITORIO_CALENDARIO,
   REPOSITORIO_CUENTOS,
   REPOSITORIO_HITOS,
   REPOSITORIO_MENSAJES,
@@ -121,6 +123,22 @@ describe('PaginaInicio', () => {
       },
     };
 
+    const repositorioCalendarioFalso: RepositorioCalendario = {
+      async listarEventos() {
+        return [];
+      },
+      async crearEvento() {
+        throw new Error('No usado');
+      },
+      async actualizarEvento() {
+        throw new Error('No usado');
+      },
+      async eliminarEvento() {},
+      suscribirCambios() {
+        return () => undefined;
+      },
+    };
+
     TestBed.configureTestingModule({
       imports: [PaginaInicio],
       providers: [
@@ -131,6 +149,7 @@ describe('PaginaInicio', () => {
         { provide: REPOSITORIO_NOTIFICACIONES, useValue: repositorioPushFalso },
         { provide: REPOSITORIO_CUENTOS, useValue: repositorioCuentosFalso },
         { provide: REPOSITORIO_MULTIMEDIA, useValue: repositorioMultimediaFalso },
+        { provide: REPOSITORIO_CALENDARIO, useValue: repositorioCalendarioFalso },
       ],
     });
 

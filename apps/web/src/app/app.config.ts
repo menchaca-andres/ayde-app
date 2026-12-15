@@ -4,9 +4,15 @@ import {
   provideBrowserGlobalErrorListeners,
   provideZonelessChangeDetection,
 } from '@angular/core';
-import { provideRouter, withViewTransitions } from '@angular/router';
+import {
+  PreloadAllModules,
+  RouteReuseStrategy,
+  provideRouter,
+  withPreloading,
+} from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { AdaptadorAutenticacionSupabase } from './datos/adaptador-autenticacion-supabase';
+import { AdaptadorCalendarioSupabase } from './datos/adaptador-calendario-supabase';
 import { AdaptadorCuentosSupabase } from './datos/adaptador-cuentos-supabase';
 import { AdaptadorHitosSupabase } from './datos/adaptador-hitos-supabase';
 import { AdaptadorMensajesSupabase } from './datos/adaptador-mensajes-supabase';
@@ -15,6 +21,7 @@ import { AdaptadorNotificacionesSupabase } from './datos/adaptador-notificacione
 import { AdaptadorRelacionSupabase } from './datos/adaptador-relacion-supabase';
 import {
   REPOSITORIO_AUTENTICACION,
+  REPOSITORIO_CALENDARIO,
   REPOSITORIO_CUENTOS,
   REPOSITORIO_HITOS,
   REPOSITORIO_MENSAJES,
@@ -22,13 +29,18 @@ import {
   REPOSITORIO_NOTIFICACIONES,
   REPOSITORIO_RELACION,
 } from './dominio/tokens-inyeccion';
+import { EstrategiaReusoPestanas } from './nucleo/estrategia-reuso-pestanas';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(routes, withViewTransitions()),
+    provideRouter(routes, withPreloading(PreloadAllModules)),
+    {
+      provide: RouteReuseStrategy,
+      useExisting: EstrategiaReusoPestanas,
+    },
     provideServiceWorker('sw.js', {
       enabled: !isDevMode(),
       registrationStrategy: 'registerWhenStable:30000',
@@ -60,6 +72,10 @@ export const appConfig: ApplicationConfig = {
     {
       provide: REPOSITORIO_MULTIMEDIA,
       useExisting: AdaptadorMultimediaSupabase,
+    },
+    {
+      provide: REPOSITORIO_CALENDARIO,
+      useExisting: AdaptadorCalendarioSupabase,
     },
   ],
 };

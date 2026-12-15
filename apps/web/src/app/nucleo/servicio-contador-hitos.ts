@@ -6,6 +6,7 @@ import { REPOSITORIO_HITOS } from '../dominio/tokens-inyeccion';
 import { guardarAlmacenLocal, leerAlmacenLocal } from './almacen-local';
 
 const CLAVE_CACHE_CONTADOR = 'ayde:cache:contador-hitos:v1';
+const VIGENCIA_CACHE_MS = 60_000;
 
 interface InstantaneaCache {
   readonly resumen: ResumenContador | null;
@@ -35,34 +36,53 @@ export class ServicioContadorHitos {
   );
 
   private cancelarRealtime: (() => void) | null = null;
+  private relacionSuscrita: string | null = null;
+  private cargaEnCurso: Promise<void> | null = null;
+  private ultimaCargaMs = 0;
 
   constructor() {
     this.hidratarDesdeCacheLocal();
     this.referenciaDestruccion.onDestroy(() => this.desconectarRealtime());
   }
 
-  async cargar(zonaHoraria = this.detectarZonaHoraria()): Promise<void> {
-    this.estadoCargando.set(true);
-    this.estadoError.set(null);
-
-    try {
-      const [resumen, hitos] = await Promise.all([
-        this.repositorio.obtenerResumenContador(zonaHoraria),
-        this.repositorio.listarHitos(),
-      ]);
-
-      this.estadoResumen.set(resumen);
-      this.estadoHitos.set(hitos);
-      this.guardarEnCacheLocal({ resumen, hitos });
-
-      if (resumen) {
-        this.conectarRealtime(resumen.relacionId, zonaHoraria);
-      }
-    } catch {
-      this.estadoError.set('No pudimos actualizar el contador en este momento.');
-    } finally {
-      this.estadoCargando.set(false);
+  async cargar(zonaHoraria = this.detectarZonaHoraria(), forzar = false): Promise<void> {
+    if (!forzar && this.cargaEnCurso) {
+      return this.cargaEnCurso;
     }
+    if (!forzar && this.ultimaCargaMs > 0 && Date.now() - this.ultimaCargaMs < VIGENCIA_CACHE_MS) {
+      return;
+    }
+
+    const tarea = (async () => {
+      if (!this.estadoResumen()) {
+        this.estadoCargando.set(true);
+      }
+      this.estadoError.set(null);
+
+      try {
+        const [resumen, hitos] = await Promise.all([
+          this.repositorio.obtenerResumenContador(zonaHoraria),
+          this.repositorio.listarHitos(),
+        ]);
+
+        this.estadoResumen.set(resumen);
+        this.estadoHitos.set(hitos);
+        this.ultimaCargaMs = Date.now();
+        this.guardarEnCacheLocal({ resumen, hitos });
+
+        if (resumen && resumen.relacionId !== this.relacionSuscrita) {
+          this.conectarRealtime(resumen.relacionId, zonaHoraria);
+        }
+      } catch {
+        this.estadoError.set('No pudimos actualizar el contador en este momento.');
+      } finally {
+        this.estadoCargando.set(false);
+        this.cargaEnCurso = null;
+      }
+    })();
+
+    this.cargaEnCurso = tarea;
+    return tarea;
   }
 
   async crearHitoPersonalizado(entrada: CrearHitoEntrada): Promise<boolean> {
@@ -109,8 +129,9 @@ export class ServicioContadorHitos {
 
   private conectarRealtime(relacionId: string, zonaHoraria: string): void {
     this.desconectarRealtime();
+    this.relacionSuscrita = relacionId;
     this.cancelarRealtime = this.repositorio.suscribirCambios(relacionId, () => {
-      void this.cargar(zonaHoraria);
+      void this.cargar(zonaHoraria, true);
     });
   }
 
@@ -119,6 +140,7 @@ export class ServicioContadorHitos {
       this.cancelarRealtime();
       this.cancelarRealtime = null;
     }
+    this.relacionSuscrita = null;
   }
 
   private detectarZonaHoraria(): string {

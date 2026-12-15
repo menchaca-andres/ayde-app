@@ -28,33 +28,33 @@ export const routes: Routes = [
         path: '',
         pathMatch: 'full',
         canActivate: [guardiaPrimeraBienvenida],
+        data: { reutilizarPestana: 'inicio' },
         loadComponent: () =>
           import('./modulos/inicio/pagina-inicio').then((m) => m.PaginaInicio),
       },
       {
         path: 'contador',
+        data: { reutilizarPestana: 'contador' },
         loadComponent: () =>
           import('./modulos/contador/pagina-contador').then((m) => m.PaginaContador),
       },
       {
         path: 'mensajes',
+        data: { reutilizarPestana: 'mensajes' },
         loadComponent: () =>
           import('./modulos/mensajes/pagina-mensajes').then((m) => m.PaginaMensajes),
       },
       {
         path: 'cuentos',
+        data: { reutilizarPestana: 'cuentos' },
         loadComponent: () =>
           import('./modulos/cuentos/pagina-cuentos').then((m) => m.PaginaCuentos),
       },
       {
         path: 'calendario',
-        data: {
-          titulo: 'Calendario Compartido',
-          descripcion: 'Aquí organizaremos nuestras citas, viajes y fechas importantes con recordatorios puntuales.',
-          icono: 'calendario',
-        },
+        data: { reutilizarPestana: 'calendario' },
         loadComponent: () =>
-          import('./modulos/proximamente/pagina-proximamente').then((m) => m.PaginaProximamente),
+          import('./modulos/calendario/pagina-calendario').then((m) => m.PaginaCalendario),
       },
     ],
   },

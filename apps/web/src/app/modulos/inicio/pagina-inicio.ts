@@ -1,9 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import type { CategoriaEventoCalendario } from '@ayde/contratos';
 import { CALIDADES_GRAFICAS } from '@ayde/tokens-diseno';
 import { IconoSf, type NombreIconoSf } from '../../compartido/icono-sf/icono-sf';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
+import { EstrategiaReusoPestanas } from '../../nucleo/estrategia-reuso-pestanas';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
+import { ServicioCalendario } from '../../nucleo/servicio-calendario';
 import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
 import { ServicioCuentos } from '../../nucleo/servicio-cuentos';
 import { ServicioMensajes } from '../../nucleo/servicio-mensajes';
@@ -69,11 +72,13 @@ function construirMesActual(): { nombreMes: string; celdas: readonly DiaCalendar
 })
 export class PaginaInicio {
   protected readonly servicioContador = inject(ServicioContadorHitos);
+  protected readonly servicioCalendario = inject(ServicioCalendario);
   protected readonly servicioCuentos = inject(ServicioCuentos);
   protected readonly servicioMensajes = inject(ServicioMensajes);
   protected readonly servicioPush = inject(ServicioNotificacionesPush);
   protected readonly servicioTema = inject(ServicioTema);
   private readonly servicioAutenticacion = inject(ServicioAutenticacion);
+  private readonly reusoPestanas = inject(EstrategiaReusoPestanas);
   private readonly escenario = inject(ServicioEscenario);
   private readonly enrutador = inject(Router);
 
@@ -112,8 +117,8 @@ export class PaginaInicio {
     () => this.servicioCuentos.publicados()[0] ?? this.servicioCuentos.cuentos()[0] ?? null,
   );
 
-  protected readonly proximosEventos = computed(() =>
-    this.servicioContador.hitosProximos().slice(0, 3),
+  protected readonly proximasMisiones = computed(() =>
+    this.servicioCalendario.proximasOcurrencias().slice(0, 3),
   );
 
   constructor() {
@@ -121,7 +126,24 @@ export class PaginaInicio {
     void this.servicioContador.cargar();
     void this.servicioMensajes.cargar();
     void this.servicioCuentos.cargar();
+    void this.servicioCalendario.cargar();
     void this.servicioPush.verificarEstado();
+  }
+
+  protected iconoCategoriaEvento(categoria: CategoriaEventoCalendario): NombreIconoSf {
+    if (categoria === 'viaje') {
+      return 'avion';
+    }
+    if (categoria === 'aniversario') {
+      return 'trofeo';
+    }
+    if (categoria === 'especial') {
+      return 'estrella';
+    }
+    if (categoria === 'recordatorio') {
+      return 'campana';
+    }
+    return 'corazon';
   }
 
   protected iconoHito(icono: string): NombreIconoSf {
@@ -147,6 +169,7 @@ export class PaginaInicio {
   }
 
   protected async cerrarSesion(): Promise<void> {
+    this.reusoPestanas.limpiarCache();
     await this.servicioAutenticacion.cerrarSesion();
     await this.enrutador.navigateByUrl('/acceso');
   }

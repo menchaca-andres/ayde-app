@@ -6,6 +6,7 @@ import { guardarInstantaneaIdb, leerInstantaneaIdb } from './almacen-indexeddb';
 import { ServicioAutenticacion } from './servicio-autenticacion';
 
 const CLAVE_IDB_MENSAJES = 'ayde:cache:mensajes:v1';
+const VIGENCIA_CACHE_MS = 60_000;
 
 @Injectable({ providedIn: 'root' })
 export class ServicioMensajes {
@@ -46,10 +47,12 @@ export class ServicioMensajes {
   private cancelarRealtime: (() => void) | null = null;
   private relacionSuscrita: string | null = null;
   private escuchandoVisibilidad = false;
+  private cargaEnCurso: Promise<void> | null = null;
+  private ultimaCargaMs = 0;
 
   private readonly alCambiarVisibilidad = (): void => {
     if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
-      void this.cargar();
+      void this.cargar(undefined, true);
     }
   };
 
@@ -64,24 +67,40 @@ export class ServicioMensajes {
     });
   }
 
-  async cargar(relacionIdOpcional?: string): Promise<void> {
-    this.estadoCargando.set(true);
-    this.estadoError.set(null);
-
-    try {
-      const lista = await this.repositorio.listarMensajes();
-      this.estadoMensajes.set(lista);
-      await guardarInstantaneaIdb(CLAVE_IDB_MENSAJES, lista);
-
-      const relacionId = relacionIdOpcional ?? lista[0]?.relacionId ?? null;
-      if (relacionId && relacionId !== this.relacionSuscrita) {
-        this.conectarRealtime(relacionId);
-      }
-    } catch {
-      this.estadoError.set('No pudimos actualizar los mensajitos en este momento.');
-    } finally {
-      this.estadoCargando.set(false);
+  async cargar(relacionIdOpcional?: string, forzar = false): Promise<void> {
+    if (!forzar && this.cargaEnCurso) {
+      return this.cargaEnCurso;
     }
+    if (!forzar && this.ultimaCargaMs > 0 && Date.now() - this.ultimaCargaMs < VIGENCIA_CACHE_MS) {
+      return;
+    }
+
+    const tarea = (async () => {
+      if (this.estadoMensajes().length === 0) {
+        this.estadoCargando.set(true);
+      }
+      this.estadoError.set(null);
+
+      try {
+        const lista = await this.repositorio.listarMensajes();
+        this.estadoMensajes.set(lista);
+        this.ultimaCargaMs = Date.now();
+        await guardarInstantaneaIdb(CLAVE_IDB_MENSAJES, lista);
+
+        const relacionId = relacionIdOpcional ?? lista[0]?.relacionId ?? null;
+        if (relacionId && relacionId !== this.relacionSuscrita) {
+          this.conectarRealtime(relacionId);
+        }
+      } catch {
+        this.estadoError.set('No pudimos actualizar los mensajitos en este momento.');
+      } finally {
+        this.estadoCargando.set(false);
+        this.cargaEnCurso = null;
+      }
+    })();
+
+    this.cargaEnCurso = tarea;
+    return tarea;
   }
 
   async enviarMensaje(entrada: CrearMensajeEntrada): Promise<Mensaje | null> {
@@ -179,7 +198,7 @@ export class ServicioMensajes {
     this.desconectarRealtime();
     this.relacionSuscrita = relacionId;
     this.cancelarRealtime = this.repositorio.suscribirCambios(relacionId, () => {
-      void this.cargar(relacionId);
+      void this.cargar(relacionId, true);
     });
   }
 
