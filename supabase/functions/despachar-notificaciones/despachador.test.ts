@@ -1,0 +1,235 @@
+import { describe, expect, it } from 'bun:test';
+import {
+  ejecutarDespachoNotificaciones,
+  type MensajeReclamado,
+  type RegistroAuditoriaPush,
+  type RepositorioDespacho,
+  type SuscripcionRegistrada,
+} from '../_compartido/despachador-nucleo.ts';
+import {
+  construirCuerpoPublicoPush,
+  type CargaNotificacionPush,
+  type PasarelaPush,
+  type ResultadoEnvioPush,
+  type SuscripcionPush,
+} from '../_compartido/pasarela-push.ts';
+import { calcularSiguienteOcurrencia } from '../_compartido/recurrencia.ts';
+import { validarSecretoCron } from '../_compartido/validar-secreto-cron.ts';
+
+function crearMensajeBase(parcial: Partial<MensajeReclamado> = {}): MensajeReclamado {
+  return {
+    id: 'msg-1',
+    relacion_id: 'rel-1',
+    remitente_id: 'usr-1',
+    destinatario_id: 'usr-2',
+    tipo: 'instantaneo',
+    titulo: 'Para ti',
+    cuerpo: 'Te quiero mucho',
+    ocultar_vista_previa: false,
+    programado_en: '2026-12-15T12:00:00.000Z',
+    recurrencia: null,
+    intentos: 1,
+    ...parcial,
+  };
+}
+
+describe('Despachador de notificaciones Web Push', () => {
+  it('valida x-cron-secret en tiempo constante', () => {
+    const valida = new Request('https://local.test', {
+      method: 'POST',
+      headers: { 'x-cron-secret': 'secreto-super-seguro' },
+    });
+    const invalida = new Request('https://local.test', {
+      method: 'POST',
+      headers: { 'x-cron-secret': 'secreto-incorrecto!!' },
+    });
+
+    expect(validarSecretoCron(valida, 'secreto-super-seguro')).toBe(true);
+    expect(validarSecretoCron(invalida, 'secreto-super-seguro')).toBe(false);
+    expect(validarSecretoCron(valida, undefined)).toBe(false);
+  });
+
+  it('calcula la siguiente ocurrencia recurrente respetando la zona horaria', () => {
+    const siguienteDiaria = calcularSiguienteOcurrencia(
+      '2026-12-15T12:00:00.000Z',
+      'FREQ=DAILY;INTERVAL=1',
+      'America/La_Paz',
+      new Date('2026-12-15T12:01:00.000Z'),
+    );
+    expect(siguienteDiaria).toBe('2026-12-16T12:00:00.000Z');
+
+    const siguienteMensual = calcularSiguienteOcurrencia(
+      '2026-01-31T13:00:00.000Z',
+      'FREQ=MONTHLY;INTERVAL=1',
+      'UTC',
+      new Date('2026-01-31T13:05:00.000Z'),
+    );
+    expect(siguienteMensual).toBe('2026-02-28T13:00:00.000Z');
+  });
+
+  it('envia push, limpia suscripciones 410 expiradas y reprograma mensajes recurrentes', async () => {
+    const auditoria: RegistroAuditoriaPush[] = [];
+    const eliminadas: string[] = [];
+    const marcadosEnviados: Array<{ id: string; siguiente: string | null }> = [];
+    const cargasEnviadas: CargaNotificacionPush[] = [];
+
+    const suscripciones: SuscripcionRegistrada[] = [
+      {
+        id: 'sub-expirada',
+        usuario_id: 'usr-2',
+        endpoint: 'https://push.test/expirada',
+        p256dh: 'p256dh-1',
+        auth: 'auth-1',
+      },
+      {
+        id: 'sub-activa',
+        usuario_id: 'usr-2',
+        endpoint: 'https://push.test/activa',
+        p256dh: 'p256dh-2',
+        auth: 'auth-2',
+      },
+    ];
+
+    const repositorio: RepositorioDespacho = {
+      async reclamarMensajesPendientes() {
+        return [
+          crearMensajeBase({
+            tipo: 'recurrente',
+            ocultar_vista_previa: true,
+            recurrencia: 'FREQ=DAILY;INTERVAL=1',
+          }),
+        ];
+      },
+      async listarSuscripcionesUsuario() {
+        return suscripciones;
+      },
+      async obtenerZonaHorariaUsuario() {
+        return 'America/La_Paz';
+      },
+      async eliminarSuscripcionPush(id) {
+        eliminadas.push(id);
+      },
+      async registrarNotificacion(entrada) {
+        auditoria.push(entrada);
+      },
+      async marcarMensajeEnviado(id, siguiente) {
+        marcadosEnviados.push({ id, siguiente });
+      },
+      async marcarMensajeReintentoOFallido() {
+        throw new Error('No deberia fallar en este caso');
+      },
+    };
+
+    const pasarela: PasarelaPush = {
+      async enviarNotificacionPush(
+        suscripcion: SuscripcionPush,
+        carga: CargaNotificacionPush,
+      ): Promise<ResultadoEnvioPush> {
+        cargasEnviadas.push(carga);
+        if (suscripcion.endpoint.includes('expirada')) {
+          return {
+            enviado: false,
+            codigoHttp: 410,
+            suscripcionExpirada: true,
+            detalleError: 'Gone',
+          };
+        }
+        return { enviado: true, codigoHttp: 201, suscripcionExpirada: false };
+      },
+    };
+
+    const resumen = await ejecutarDespachoNotificaciones(
+      repositorio,
+      pasarela,
+      new Date('2026-12-15T12:01:00.000Z'),
+    );
+
+    expect(resumen).toEqual({
+      procesados: 1,
+      enviados: 1,
+      reintentosOFallidos: 0,
+      suscripcionesEliminadas: 1,
+    });
+    expect(eliminadas).toEqual(['sub-expirada']);
+    expect(auditoria).toHaveLength(2);
+    expect(cargasEnviadas[0]?.ocultarVistaPrevia).toBe(true);
+    expect(marcadosEnviados).toEqual([
+      { id: 'msg-1', siguiente: '2026-12-16T12:00:00.000Z' },
+    ]);
+  });
+
+  it('reintenta con backoff ante errores 503 transitorios', async () => {
+    const reintentos: Array<{ id: string; intentos: number; proximo: string }> = [];
+
+    const repositorio: RepositorioDespacho = {
+      async reclamarMensajesPendientes() {
+        return [crearMensajeBase({ intentos: 2 })];
+      },
+      async listarSuscripcionesUsuario() {
+        return [
+          {
+            id: 'sub-1',
+            usuario_id: 'usr-2',
+            endpoint: 'https://push.test/ok',
+            p256dh: 'p256dh',
+            auth: 'auth',
+          },
+        ];
+      },
+      async obtenerZonaHorariaUsuario() {
+        return 'UTC';
+      },
+      async eliminarSuscripcionPush() {},
+      async registrarNotificacion() {},
+      async marcarMensajeEnviado() {
+        throw new Error('No debe marcarse enviado si fallo con 503');
+      },
+      async marcarMensajeReintentoOFallido(id, intentos, _max, proximo) {
+        reintentos.push({ id, intentos, proximo });
+      },
+    };
+
+    const pasarela: PasarelaPush = {
+      async enviarNotificacionPush() {
+        return {
+          enviado: false,
+          codigoHttp: 503,
+          suscripcionExpirada: false,
+          detalleError: 'Service Unavailable',
+        };
+      },
+    };
+
+    const resumen = await ejecutarDespachoNotificaciones(
+      repositorio,
+      pasarela,
+      new Date('2026-12-15T12:00:00.000Z'),
+    );
+
+    expect(resumen.reintentosOFallidos).toBe(1);
+    expect(reintentos).toEqual([
+      { id: 'msg-1', intentos: 2, proximo: '2026-12-15T12:02:00.000Z' },
+    ]);
+  });
+
+  it('oculta el contenido real en pantalla de bloqueo cuando ocultarVistaPrevia es true', () => {
+    const privado = construirCuerpoPublicoPush({
+      titulo: 'Secreto',
+      cuerpo: 'Te espero en el parque a las 7',
+      url: '/mensajes?abrir=msg-9',
+      ocultarVistaPrevia: true,
+    });
+    const visible = construirCuerpoPublicoPush({
+      titulo: 'Buenos días',
+      cuerpo: 'Que tengas un día hermoso',
+      url: '/mensajes?abrir=msg-10',
+      ocultarVistaPrevia: false,
+    });
+
+    expect(privado['titulo']).toBe('AYDE');
+    expect(privado['cuerpo']).toBe('Tienes un mensajito nuevo en AYDE.');
+    expect(privado['url']).toBe('/mensajes?abrir=msg-9');
+    expect(visible['titulo']).toBe('Buenos días');
+    expect(visible['cuerpo']).toBe('Que tengas un día hermoso');
+  });
+});

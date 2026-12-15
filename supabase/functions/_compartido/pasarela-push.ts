@@ -28,3 +28,14 @@ export interface PasarelaPush {
     carga: CargaNotificacionPush,
   ): Promise<ResultadoEnvioPush>;
 }
+
+const TEXTO_PRIVADO_PANTALLA_BLOQUEO = 'Tienes un mensajito nuevo en AYDE.';
+
+export function construirCuerpoPublicoPush(carga: CargaNotificacionPush): Record<string, unknown> {
+  return {
+    titulo: carga.ocultarVistaPrevia ? 'AYDE' : carga.titulo,
+    cuerpo: carga.ocultarVistaPrevia ? TEXTO_PRIVADO_PANTALLA_BLOQUEO : carga.cuerpo,
+    url: carga.url,
+    ocultarVistaPrevia: carga.ocultarVistaPrevia,
+  };
+}
