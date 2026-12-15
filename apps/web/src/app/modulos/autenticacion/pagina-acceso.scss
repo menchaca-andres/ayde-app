@@ -2,6 +2,8 @@
   position: relative;
   min-height: 100dvh;
   width: 100%;
+  font-family: var(--fuente-acceso);
+  letter-spacing: 0.03em;
   display: grid;
   justify-items: center;
   align-items: end;
@@ -175,34 +177,99 @@
 }
 
 .boton-entrar {
+  position: relative;
   appearance: none;
   -webkit-appearance: none;
-  min-height: 3.7rem;
-  margin-top: 0.5rem;
-  border: 0;
-  border-radius: 1rem;
-  background: var(--crema);
-  color: var(--tinta-oscura);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  width: 100%;
+  min-height: 4.25rem;
+  margin-top: 1.1rem;
+  padding: 0.45rem 1.75rem;
+  border: 2.5px solid #111111;
+  border-radius: 0.65rem 0.65rem 1.35rem 1.35rem;
+  background: #ffffff;
+  color: #111111;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.75rem;
   cursor: pointer;
-  box-shadow: 0 12px 26px rgba(15, 18, 28, 0.28);
+  overflow: visible;
+  box-shadow: 0 12px 26px rgba(12, 15, 24, 0.3);
   transition:
     transform var(--transicion-rapida),
-    background-color var(--transicion-rapida),
+    box-shadow var(--transicion-rapida),
     opacity var(--transicion-rapida);
 
-  &:hover {
-    background: #fff3df;
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: -0.92rem;
+    width: 1.95rem;
+    height: 1.95rem;
+    border-radius: 50%;
+    background: #111111;
+    pointer-events: none;
   }
 
-  &:active {
-    transform: scale(0.985);
+  &::before {
+    left: -0.92rem;
+  }
+
+  &::after {
+    right: -0.92rem;
+  }
+
+  &:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(12, 15, 24, 0.38);
+
+    .ojo-bubu {
+      transform: scale(1.08);
+    }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--miel-luciernaga);
+    outline-offset: 6px;
   }
 
   &:disabled {
-    opacity: 0.65;
+    opacity: 0.68;
     cursor: progress;
   }
+}
+
+.ojo-bubu {
+  justify-self: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  background: #111111;
+  transition: transform var(--transicion-rapida);
+}
+
+.centro-bubu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+}
+
+.texto-entrar {
+  font-family: var(--fuente-acceso);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #111111;
+}
+
+.boca-bubu {
+  display: block;
 }
