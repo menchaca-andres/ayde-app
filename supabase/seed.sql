@@ -118,3 +118,49 @@ ON CONFLICT (id) DO NOTHING;
 
 -- Genera automaticamente los hitos de prueba para que el contador tenga contenido desde el primer ingreso.
 SELECT public.verificar_hitos();
+
+-- Mensajitos ficticios de ejemplo para desarrollo local.
+INSERT INTO public.mensajes (
+  id,
+  relacion_id,
+  remitente_id,
+  destinatario_id,
+  tipo,
+  titulo,
+  cuerpo,
+  ocultar_vista_previa,
+  programado_en,
+  estado,
+  enviado_en,
+  leido_en
+)
+VALUES
+  (
+    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1',
+    '11111111-1111-4111-8111-111111111111',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2',
+    'instantaneo',
+    'Buenos días',
+    'Que tengas un día precioso hoy. Te pienso en cada pausa.',
+    false,
+    now() - interval '3 hours',
+    'enviado',
+    now() - interval '3 hours',
+    NULL
+  ),
+  (
+    'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2',
+    '11111111-1111-4111-8111-111111111111',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1',
+    'instantaneo',
+    'Nota de ayer',
+    'Gracias por construir este rincón tan bonito para nosotros.',
+    false,
+    now() - interval '1 day',
+    'leido',
+    now() - interval '1 day',
+    now() - interval '22 hours'
+  )
+ON CONFLICT (id) DO NOTHING;
