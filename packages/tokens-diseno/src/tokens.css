@@ -29,6 +29,8 @@
   --fuente-ui: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
   --fuente-cuento: "Playfair Display", Georgia, serif;
   --fuente-titulo: "Playfair Display", Georgia, serif;
+  --fuente-contador: "Bitcount Grid Double", monospace;
+  --fuente-acceso: "Chewy", system-ui, sans-serif;
   --fuente-pixel: "Press Start 2P", monospace;
 
   /* Espaciado, radios y accesibilidad táctil */
