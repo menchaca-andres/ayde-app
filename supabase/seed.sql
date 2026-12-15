@@ -164,3 +164,64 @@ VALUES
     now() - interval '22 hours'
   )
 ON CONFLICT (id) DO NOTHING;
+
+-- Cuento ilustrado de ejemplo para desarrollo local.
+INSERT INTO public.cuentos (
+  id,
+  relacion_id,
+  autor_id,
+  titulo,
+  slug,
+  resumen,
+  tema_id,
+  estado,
+  publicado_en
+)
+VALUES (
+  'cccccccc-cccc-4ccc-8ccc-ccccccccccc1',
+  '11111111-1111-4111-8111-111111111111',
+  'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1',
+  'Nuestra Historia',
+  'nuestra-historia',
+  'Tres capítulos breves sobre cómo empezó nuestro rincón favorito.',
+  'romantico',
+  'publicado',
+  now() - interval '2 days'
+)
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO public.capitulos_cuento (id, cuento_id, posicion, titulo, bloques)
+VALUES
+  (
+    'cccccccc-cccc-4ccc-8ccc-cccccccccc11',
+    'cccccccc-cccc-4ccc-8ccc-ccccccccccc1',
+    1,
+    'Capítulo 1: El comienzo',
+    '[
+      {"tipo":"texto","markdown":"Había una vez un día común que decidió quedarse para siempre en la memoria. Bastó una conversación sin prisa para entender que el tiempo corría distinto cuando estábamos juntos."},
+      {"tipo":"cita","texto":"Hay personas que no llegan a llenar un espacio, sino a convertirlo en hogar."},
+      {"tipo":"separador"}
+    ]'::jsonb
+  ),
+  (
+    'cccccccc-cccc-4ccc-8ccc-cccccccccc12',
+    'cccccccc-cccc-4ccc-8ccc-ccccccccccc1',
+    2,
+    'Capítulo 2: Primer café',
+    '[
+      {"tipo":"texto","markdown":"Afuera caía la tarde y adentro el café se enfriaba porque ninguno quería interrumpir las risas. Ahí empezó nuestra costumbre de guardar cada pequeño detalle."},
+      {"tipo":"efecto","nombre":"petalos"}
+    ]'::jsonb
+  ),
+  (
+    'cccccccc-cccc-4ccc-8ccc-cccccccccc13',
+    'cccccccc-cccc-4ccc-8ccc-ccccccccccc1',
+    3,
+    'Capítulo 3: El campo de tulipanes',
+    '[
+      {"tipo":"texto","markdown":"Bajo el cielo dorado de la tarde, un campo de flores donde el tiempo se detuvo por un instante. Cada paso juntos se sintió como una promesa tranquila y luminosa."},
+      {"tipo":"cita","texto":"Si pudiera elegir otra vez, volvería a caminar este mismo sendero contigo."},
+      {"tipo":"escena3d","escenaId":"cielo-nocturno"}
+    ]'::jsonb
+  )
+ON CONFLICT (id) DO NOTHING;
