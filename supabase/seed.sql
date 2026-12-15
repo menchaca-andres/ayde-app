@@ -225,3 +225,92 @@ VALUES
     ]'::jsonb
   )
 ON CONFLICT (id) DO NOTHING;
+
+-- Eventos compartidos de ejemplo para desarrollo local.
+INSERT INTO public.eventos_calendario (
+  id,
+  relacion_id,
+  creado_por,
+  titulo,
+  descripcion,
+  todo_el_dia,
+  fecha,
+  inicia_en,
+  termina_en,
+  zona_horaria,
+  rrule,
+  minutos_recordatorio,
+  proximo_recordatorio_en,
+  estado_recordatorio,
+  categoria
+)
+VALUES
+  (
+    'dddddddd-dddd-4ddd-8ddd-ddddddddddd1',
+    '11111111-1111-4111-8111-111111111111',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1',
+    'Cena Romántica',
+    'Velas, música tranquila y nuestro postre favorito.',
+    false,
+    NULL,
+    '2026-12-20T00:00:00Z',
+    '2026-12-20T02:00:00Z',
+    'America/La_Paz',
+    NULL,
+    60,
+    '2026-12-19T23:00:00Z',
+    'pendiente',
+    'cita'
+  ),
+  (
+    'dddddddd-dddd-4ddd-8ddd-ddddddddddd2',
+    '11111111-1111-4111-8111-111111111111',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2',
+    'Escapada de fin de semana',
+    'Cámara lista, abrigos suaves y café para el camino.',
+    false,
+    NULL,
+    '2026-12-26T14:00:00Z',
+    '2026-12-27T22:00:00Z',
+    'America/La_Paz',
+    NULL,
+    120,
+    '2026-12-26T12:00:00Z',
+    'pendiente',
+    'viaje'
+  ),
+  (
+    'dddddddd-dddd-4ddd-8ddd-ddddddddddd3',
+    '11111111-1111-4111-8111-111111111111',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1',
+    'Noche de cine en casa',
+    'Manta, palomitas y película elegida entre los dos.',
+    false,
+    NULL,
+    '2026-12-28T01:00:00Z',
+    '2026-12-28T03:00:00Z',
+    'America/La_Paz',
+    'FREQ=WEEKLY;INTERVAL=2',
+    30,
+    '2026-12-28T00:30:00Z',
+    'pendiente',
+    'especial'
+  ),
+  (
+    'dddddddd-dddd-4ddd-8ddd-ddddddddddd4',
+    '11111111-1111-4111-8111-111111111111',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1',
+    'Nuestro aniversario',
+    'Celebrando cada año caminando juntos.',
+    true,
+    '2025-02-14',
+    NULL,
+    NULL,
+    'America/La_Paz',
+    'FREQ=YEARLY;INTERVAL=1',
+    1440,
+    '2027-02-13T13:00:00Z',
+    'pendiente',
+    'aniversario'
+  )
+ON CONFLICT (id) DO NOTHING;
