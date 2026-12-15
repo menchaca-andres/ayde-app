@@ -39,6 +39,7 @@ export interface BaseDatos {
           nombre_visible: string;
           zona_horaria: string;
           avatar_recurso_id: string | null;
+          fecha_nacimiento: string | null;
           creado_en: string;
         };
         Insert: {
@@ -47,12 +48,14 @@ export interface BaseDatos {
           nombre_visible: string;
           zona_horaria?: string;
           avatar_recurso_id?: string | null;
+          fecha_nacimiento?: string | null;
           creado_en?: string;
         };
         Update: {
           nombre_visible?: string;
           zona_horaria?: string;
           avatar_recurso_id?: string | null;
+          fecha_nacimiento?: string | null;
         };
         Relationships: [
           {
@@ -436,6 +439,13 @@ export interface BaseDatos {
       publicar_cuento: {
         Args: { p_cuento_id: string };
         Returns: BaseDatos['public']['Tables']['cuentos']['Row'];
+      };
+      actualizar_relacion: {
+        Args: {
+          p_fecha_inicio: string;
+          p_modo_conteo?: 'dia_0' | 'dia_1' | null;
+        };
+        Returns: BaseDatos['public']['Tables']['relaciones']['Row'];
       };
     };
     Enums: {

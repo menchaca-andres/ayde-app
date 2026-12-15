@@ -21,9 +21,27 @@ export const esquemaPerfil = z.object({
   nombreVisible: z.string().trim().min(1).max(60),
   zonaHoraria: z.string().trim().min(1).max(80),
   avatarRecursoId: z.string().uuid().nullable(),
+  fechaNacimiento: esquemaFechaPura.nullable().optional(),
   creadoEn: z.string().datetime({ offset: true }),
 });
 export type PerfilContrato = z.infer<typeof esquemaPerfil>;
+
+export const esquemaActualizarPerfil = z.object({
+  nombreVisible: z
+    .string()
+    .trim()
+    .min(1, 'Escribe tu nombre visible.')
+    .max(60, 'El nombre no puede superar 60 caracteres.'),
+  fechaNacimiento: esquemaFechaPura.nullable().optional(),
+  zonaHoraria: z.string().trim().min(1).max(80).optional(),
+});
+export type ActualizarPerfilEntrada = z.infer<typeof esquemaActualizarPerfil>;
+
+export const esquemaActualizarRelacion = z.object({
+  fechaInicio: esquemaFechaPura,
+  modoConteo: esquemaModoConteo,
+});
+export type ActualizarRelacionEntrada = z.infer<typeof esquemaActualizarRelacion>;
 
 export const esquemaCredencialesAcceso = z.object({
   correo: z.string().trim().email('Ingresa un correo electrónico válido.'),

@@ -110,10 +110,10 @@ INSERT INTO public.relaciones (id, fecha_inicio, modo_conteo)
 VALUES ('11111111-1111-4111-8111-111111111111', '2025-02-14', 'dia_1')
 ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO public.perfiles (id, relacion_id, nombre_visible, zona_horaria)
+INSERT INTO public.perfiles (id, relacion_id, nombre_visible, zona_horaria, fecha_nacimiento)
 VALUES
-  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1', '11111111-1111-4111-8111-111111111111', 'Él (Prueba)', 'America/La_Paz'),
-  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2', '11111111-1111-4111-8111-111111111111', 'Ayde (Prueba)', 'America/La_Paz')
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1', '11111111-1111-4111-8111-111111111111', 'Él (Prueba)', 'America/La_Paz', '1999-05-18'),
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2', '11111111-1111-4111-8111-111111111111', 'Ayde (Prueba)', 'America/La_Paz', '2000-09-24')
 ON CONFLICT (id) DO NOTHING;
 
 -- Genera automaticamente los hitos de prueba para que el contador tenga contenido desde el primer ingreso.
