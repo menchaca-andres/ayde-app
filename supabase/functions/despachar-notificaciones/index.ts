@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import {
   ejecutarDespachoNotificaciones,
+  type EventoCalendarioReclamado,
   type MensajeReclamado,
   type RegistroAuditoriaPush,
   type RepositorioDespacho,
@@ -20,6 +21,32 @@ function crearRepositorioSupabase(cliente: SupabaseClient): RepositorioDespacho 
         throw new Error(`No se pudieron reclamar mensajes pendientes: ${error.message}`);
       }
       return (data ?? []) as MensajeReclamado[];
+    },
+
+    async reclamarRecordatoriosCalendario(
+      limite: number,
+      maxIntentos: number,
+    ): Promise<readonly EventoCalendarioReclamado[]> {
+      const { data, error } = await cliente.rpc('reclamar_recordatorios_calendario', {
+        p_limite: limite,
+        p_max_intentos: maxIntentos,
+      });
+      if (error) {
+        throw new Error(`No se pudieron reclamar recordatorios de calendario: ${error.message}`);
+      }
+      return (data ?? []) as EventoCalendarioReclamado[];
+    },
+
+    async listarMiembrosRelacion(relacionId: string): Promise<readonly string[]> {
+      const { data, error } = await cliente
+        .from('perfiles')
+        .select('id')
+        .eq('relacion_id', relacionId);
+
+      if (error) {
+        throw new Error(`No se pudieron listar los miembros de la relación: ${error.message}`);
+      }
+      return (data ?? []).map((fila: { id: string }) => fila.id);
     },
 
     async listarSuscripcionesUsuario(usuarioId: string): Promise<readonly SuscripcionRegistrada[]> {
@@ -100,6 +127,47 @@ function crearRepositorioSupabase(cliente: SupabaseClient): RepositorioDespacho 
             : { estado: 'programado', programado_en: proximoIntentoEn },
         )
         .eq('id', mensajeId);
+    },
+
+    async marcarRecordatorioCalendarioEnviado(
+      eventoId: string,
+      proximoRecordatorioEn: string | null,
+    ): Promise<void> {
+      if (proximoRecordatorioEn) {
+        await cliente
+          .from('eventos_calendario')
+          .update({
+            estado_recordatorio: 'pendiente',
+            proximo_recordatorio_en: proximoRecordatorioEn,
+            intentos_recordatorio: 0,
+          })
+          .eq('id', eventoId);
+        return;
+      }
+
+      await cliente
+        .from('eventos_calendario')
+        .update({
+          estado_recordatorio: 'enviado',
+        })
+        .eq('id', eventoId);
+    },
+
+    async marcarRecordatorioCalendarioReintentoOFallido(
+      eventoId: string,
+      intentos: number,
+      maxIntentos: number,
+      proximoIntentoEn: string,
+    ): Promise<void> {
+      const agotado = intentos >= maxIntentos;
+      await cliente
+        .from('eventos_calendario')
+        .update(
+          agotado
+            ? { estado_recordatorio: 'fallido' }
+            : { estado_recordatorio: 'pendiente', proximo_recordatorio_en: proximoIntentoEn },
+        )
+        .eq('id', eventoId);
     },
   };
 }

@@ -15,6 +15,20 @@ export interface MensajeReclamado {
   readonly intentos: number;
 }
 
+export interface EventoCalendarioReclamado {
+  readonly id: string;
+  readonly relacion_id: string;
+  readonly titulo: string;
+  readonly descripcion: string;
+  readonly todo_el_dia: boolean;
+  readonly fecha: string | null;
+  readonly inicia_en: string | null;
+  readonly zona_horaria: string;
+  readonly rrule: string | null;
+  readonly proximo_recordatorio_en: string;
+  readonly intentos_recordatorio: number;
+}
+
 export interface SuscripcionRegistrada extends SuscripcionPush {
   readonly id: string;
   readonly usuario_id: string;
@@ -32,6 +46,11 @@ export interface RegistroAuditoriaPush {
 
 export interface RepositorioDespacho {
   reclamarMensajesPendientes(limite: number, maxIntentos: number): Promise<readonly MensajeReclamado[]>;
+  reclamarRecordatoriosCalendario(
+    limite: number,
+    maxIntentos: number,
+  ): Promise<readonly EventoCalendarioReclamado[]>;
+  listarMiembrosRelacion(relacionId: string): Promise<readonly string[]>;
   listarSuscripcionesUsuario(usuarioId: string): Promise<readonly SuscripcionRegistrada[]>;
   obtenerZonaHorariaUsuario(usuarioId: string): Promise<string>;
   eliminarSuscripcionPush(suscripcionId: string): Promise<void>;
@@ -43,6 +62,16 @@ export interface RepositorioDespacho {
     maxIntentos: number,
     proximoIntentoEn: string,
   ): Promise<void>;
+  marcarRecordatorioCalendarioEnviado(
+    eventoId: string,
+    proximoRecordatorioEn: string | null,
+  ): Promise<void>;
+  marcarRecordatorioCalendarioReintentoOFallido(
+    eventoId: string,
+    intentos: number,
+    maxIntentos: number,
+    proximoIntentoEn: string,
+  ): Promise<void>;
 }
 
 export interface ResumenDespacho {
@@ -50,6 +79,8 @@ export interface ResumenDespacho {
   readonly enviados: number;
   readonly reintentosOFallidos: number;
   readonly suscripcionesEliminadas: number;
+  readonly eventosProcesados: number;
+  readonly eventosEnviados: number;
 }
 
 export const LIMITE_LOTE_DESPACHO = 20;
@@ -147,10 +178,93 @@ export async function ejecutarDespachoNotificaciones(
     }
   }
 
+  const eventos = await repositorio.reclamarRecordatoriosCalendario(
+    LIMITE_LOTE_DESPACHO,
+    MAX_INTENTOS_DESPACHO,
+  );
+
+  let eventosEnviados = 0;
+
+  for (const evento of eventos) {
+    const miembros = await repositorio.listarMiembrosRelacion(evento.relacion_id);
+    const siguienteRecordatorio = evento.rrule
+      ? calcularSiguienteOcurrencia(
+          evento.proximo_recordatorio_en,
+          evento.rrule,
+          evento.zona_horaria || 'UTC',
+          ahora,
+        )
+      : null;
+
+    let alMenosUnoEnviado = false;
+    let huboErrorTransitorio = false;
+
+    for (const usuarioId of miembros) {
+      const suscripciones = await repositorio.listarSuscripcionesUsuario(usuarioId);
+      if (suscripciones.length === 0) {
+        await repositorio.registrarNotificacion({
+          tipo: 'calendario',
+          objetivoId: evento.id,
+          usuarioDestinoId: usuarioId,
+          suscripcionId: null,
+          estado: 'sin_suscripciones',
+          codigoHttp: null,
+          error: null,
+        });
+        continue;
+      }
+
+      for (const suscripcion of suscripciones) {
+        const resultado = await pasarelaPush.enviarNotificacionPush(suscripcion, {
+          titulo: `Recordatorio: ${evento.titulo}`,
+          cuerpo:
+            evento.descripcion.trim() ||
+            'Tienes una cita o fecha especial próxima en nuestro calendario.',
+          url: `/calendario?evento=${evento.id}`,
+          ocultarVistaPrevia: false,
+        });
+
+        await repositorio.registrarNotificacion({
+          tipo: 'calendario',
+          objetivoId: evento.id,
+          usuarioDestinoId: usuarioId,
+          suscripcionId: suscripcion.id,
+          estado: resultado.enviado ? 'enviado' : 'fallido',
+          codigoHttp: resultado.codigoHttp || null,
+          error: resultado.detalleError ?? null,
+        });
+
+        if (resultado.enviado) {
+          alMenosUnoEnviado = true;
+        } else if (resultado.suscripcionExpirada) {
+          await repositorio.eliminarSuscripcionPush(suscripcion.id);
+          suscripcionesEliminadas += 1;
+        } else {
+          huboErrorTransitorio = true;
+        }
+      }
+    }
+
+    if (alMenosUnoEnviado || !huboErrorTransitorio) {
+      await repositorio.marcarRecordatorioCalendarioEnviado(evento.id, siguienteRecordatorio);
+      eventosEnviados += 1;
+    } else {
+      await repositorio.marcarRecordatorioCalendarioReintentoOFallido(
+        evento.id,
+        evento.intentos_recordatorio,
+        MAX_INTENTOS_DESPACHO,
+        calcularBackoffIso(evento.intentos_recordatorio, ahora),
+      );
+      reintentosOFallidos += 1;
+    }
+  }
+
   return {
     procesados: mensajes.length,
     enviados,
     reintentosOFallidos,
     suscripcionesEliminadas,
+    eventosProcesados: eventos.length,
+    eventosEnviados,
   };
 }

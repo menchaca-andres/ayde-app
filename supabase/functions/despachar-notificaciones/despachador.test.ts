@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import {
   ejecutarDespachoNotificaciones,
+  type EventoCalendarioReclamado,
   type MensajeReclamado,
   type RegistroAuditoriaPush,
   type RepositorioDespacho,
@@ -29,6 +30,52 @@ function crearMensajeBase(parcial: Partial<MensajeReclamado> = {}): MensajeRecla
     programado_en: '2026-12-15T12:00:00.000Z',
     recurrencia: null,
     intentos: 1,
+    ...parcial,
+  };
+}
+
+function crearEventoBase(
+  parcial: Partial<EventoCalendarioReclamado> = {},
+): EventoCalendarioReclamado {
+  return {
+    id: 'evt-1',
+    relacion_id: 'rel-1',
+    titulo: 'Cena Romántica',
+    descripcion: 'Reserva junto a la ventana',
+    todo_el_dia: false,
+    fecha: null,
+    inicia_en: '2026-12-20T00:00:00.000Z',
+    zona_horaria: 'America/La_Paz',
+    rrule: null,
+    proximo_recordatorio_en: '2026-12-19T23:00:00.000Z',
+    intentos_recordatorio: 1,
+    ...parcial,
+  };
+}
+
+function crearRepositorioBase(parcial: Partial<RepositorioDespacho> = {}): RepositorioDespacho {
+  return {
+    async reclamarMensajesPendientes() {
+      return [];
+    },
+    async reclamarRecordatoriosCalendario() {
+      return [];
+    },
+    async listarMiembrosRelacion() {
+      return ['usr-1', 'usr-2'];
+    },
+    async listarSuscripcionesUsuario() {
+      return [];
+    },
+    async obtenerZonaHorariaUsuario() {
+      return 'UTC';
+    },
+    async eliminarSuscripcionPush() {},
+    async registrarNotificacion() {},
+    async marcarMensajeEnviado() {},
+    async marcarMensajeReintentoOFallido() {},
+    async marcarRecordatorioCalendarioEnviado() {},
+    async marcarRecordatorioCalendarioReintentoOFallido() {},
     ...parcial,
   };
 }
@@ -90,7 +137,7 @@ describe('Despachador de notificaciones Web Push', () => {
       },
     ];
 
-    const repositorio: RepositorioDespacho = {
+    const repositorio = crearRepositorioBase({
       async reclamarMensajesPendientes() {
         return [
           crearMensajeBase({
@@ -118,7 +165,7 @@ describe('Despachador de notificaciones Web Push', () => {
       async marcarMensajeReintentoOFallido() {
         throw new Error('No deberia fallar en este caso');
       },
-    };
+    });
 
     const pasarela: PasarelaPush = {
       async enviarNotificacionPush(
@@ -149,6 +196,8 @@ describe('Despachador de notificaciones Web Push', () => {
       enviados: 1,
       reintentosOFallidos: 0,
       suscripcionesEliminadas: 1,
+      eventosProcesados: 0,
+      eventosEnviados: 0,
     });
     expect(eliminadas).toEqual(['sub-expirada']);
     expect(auditoria).toHaveLength(2);
@@ -161,7 +210,7 @@ describe('Despachador de notificaciones Web Push', () => {
   it('reintenta con backoff ante errores 503 transitorios', async () => {
     const reintentos: Array<{ id: string; intentos: number; proximo: string }> = [];
 
-    const repositorio: RepositorioDespacho = {
+    const repositorio = crearRepositorioBase({
       async reclamarMensajesPendientes() {
         return [crearMensajeBase({ intentos: 2 })];
       },
@@ -176,18 +225,13 @@ describe('Despachador de notificaciones Web Push', () => {
           },
         ];
       },
-      async obtenerZonaHorariaUsuario() {
-        return 'UTC';
-      },
-      async eliminarSuscripcionPush() {},
-      async registrarNotificacion() {},
       async marcarMensajeEnviado() {
         throw new Error('No debe marcarse enviado si fallo con 503');
       },
       async marcarMensajeReintentoOFallido(id, intentos, _max, proximo) {
         reintentos.push({ id, intentos, proximo });
       },
-    };
+    });
 
     const pasarela: PasarelaPush = {
       async enviarNotificacionPush() {
@@ -209,6 +253,68 @@ describe('Despachador de notificaciones Web Push', () => {
     expect(resumen.reintentosOFallidos).toBe(1);
     expect(reintentos).toEqual([
       { id: 'msg-1', intentos: 2, proximo: '2026-12-15T12:02:00.000Z' },
+    ]);
+  });
+
+  it('despacha recordatorios recurrentes de calendario a ambos miembros y avanza proximo_recordatorio_en', async () => {
+    const auditoria: RegistroAuditoriaPush[] = [];
+    const cargas: CargaNotificacionPush[] = [];
+    const eventosMarcados: Array<{ id: string; proximo: string | null }> = [];
+
+    const repositorio = crearRepositorioBase({
+      async reclamarRecordatoriosCalendario() {
+        return [
+          crearEventoBase({
+            id: 'evt-recurrente',
+            titulo: 'Noche de cine',
+            rrule: 'FREQ=WEEKLY;INTERVAL=2',
+            zona_horaria: 'America/La_Paz',
+            proximo_recordatorio_en: '2026-12-20T00:30:00.000Z',
+          }),
+        ];
+      },
+      async listarMiembrosRelacion() {
+        return ['usr-1', 'usr-2'];
+      },
+      async listarSuscripcionesUsuario(usuarioId) {
+        return [
+          {
+            id: `sub-${usuarioId}`,
+            usuario_id: usuarioId,
+            endpoint: `https://push.test/${usuarioId}`,
+            p256dh: 'p256dh',
+            auth: 'auth',
+          },
+        ];
+      },
+      async registrarNotificacion(entrada) {
+        auditoria.push(entrada);
+      },
+      async marcarRecordatorioCalendarioEnviado(id, proximo) {
+        eventosMarcados.push({ id, proximo });
+      },
+    });
+
+    const pasarela: PasarelaPush = {
+      async enviarNotificacionPush(_sub, carga) {
+        cargas.push(carga);
+        return { enviado: true, codigoHttp: 201, suscripcionExpirada: false };
+      },
+    };
+
+    const resumen = await ejecutarDespachoNotificaciones(
+      repositorio,
+      pasarela,
+      new Date('2026-12-20T00:31:00.000Z'),
+    );
+
+    expect(resumen.eventosProcesados).toBe(1);
+    expect(resumen.eventosEnviados).toBe(1);
+    expect(cargas).toHaveLength(2);
+    expect(cargas[0]?.url).toBe('/calendario?evento=evt-recurrente');
+    expect(auditoria.every((a) => a.tipo === 'calendario' && a.estado === 'enviado')).toBe(true);
+    expect(eventosMarcados).toEqual([
+      { id: 'evt-recurrente', proximo: '2027-01-03T00:30:00.000Z' },
     ]);
   });
 
