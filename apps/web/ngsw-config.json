@@ -33,6 +33,8 @@
         "https://*.supabase.co/rest/v1/relaciones*",
         "https://*.supabase.co/rest/v1/hitos*",
         "https://*.supabase.co/rest/v1/mensajes*",
+        "https://*.supabase.co/rest/v1/cuentos*",
+        "https://*.supabase.co/rest/v1/capitulos_cuento*",
         "https://*.supabase.co/rest/v1/eventos_calendario*"
       ],
       "cacheConfig": {

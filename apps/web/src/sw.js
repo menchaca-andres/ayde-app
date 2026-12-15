@@ -32,8 +32,8 @@ self.addEventListener('push', (evento) => {
   const urlDestino = typeof carga.url === 'string' && carga.url.startsWith('/') ? carga.url : '/mensajes';
   const opciones = {
     body: cuerpo,
-    icon: '/iconos/logo-bubu-tulipanes.svg',
-    badge: '/iconos/logo-bubu-tulipanes.svg',
+    icon: '/iconos/icono-192.png',
+    badge: '/iconos/icono-192.png',
     tag: urlDestino,
     renotify: true,
     data: {
