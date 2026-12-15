@@ -3,9 +3,13 @@ import { provideRouter } from '@angular/router';
 import type { ResumenContador } from '../../dominio/entidades/resumen-contador';
 import type { RepositorioAutenticacion } from '../../dominio/puertos/repositorio-autenticacion';
 import type { RepositorioHitos } from '../../dominio/puertos/repositorio-hitos';
+import type { RepositorioMensajes } from '../../dominio/puertos/repositorio-mensajes';
+import type { RepositorioNotificaciones } from '../../dominio/puertos/repositorio-notificaciones';
 import {
   REPOSITORIO_AUTENTICACION,
   REPOSITORIO_HITOS,
+  REPOSITORIO_MENSAJES,
+  REPOSITORIO_NOTIFICACIONES,
 } from '../../dominio/tokens-inyeccion';
 import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
 import { PaginaInicio } from './pagina-inicio';
@@ -26,7 +30,7 @@ const RESUMEN_FALSO: ResumenContador = {
 };
 
 describe('PaginaInicio', () => {
-  it('muestra la portada con el rango de fechas y el contador de días', async () => {
+  it('muestra el dashboard Bento con el contador, rango de fechas y tarjeta postal de Mensajitos', async () => {
     const repositorioHitosFalso: RepositorioHitos = {
       async obtenerResumenContador() {
         return RESUMEN_FALSO;
@@ -46,14 +50,36 @@ describe('PaginaInicio', () => {
       async iniciarSesion() {
         return { usuario: null, error: null };
       },
-      async cerrarSesion() {
-        return;
-      },
+      async cerrarSesion() {},
       async obtenerUsuarioActual() {
         return { id: 'usuario-1', correo: 'ella@ejemplo.ayde' };
       },
       suscribirCambiosSesion() {
         return () => undefined;
+      },
+    };
+
+    const repositorioMensajesFalso: RepositorioMensajes = {
+      async listarMensajes() {
+        return [];
+      },
+      async programarMensaje() {
+        throw new Error('No usado');
+      },
+      async marcarLeido() {
+        throw new Error('No usado');
+      },
+      async eliminarMensaje() {},
+      suscribirCambios() {
+        return () => undefined;
+      },
+    };
+
+    const repositorioPushFalso: RepositorioNotificaciones = {
+      async guardarSuscripcion() {},
+      async eliminarSuscripcionPorEndpoint() {},
+      async tieneSuscripcionActiva() {
+        return false;
       },
     };
 
@@ -63,6 +89,8 @@ describe('PaginaInicio', () => {
         provideRouter([]),
         { provide: REPOSITORIO_HITOS, useValue: repositorioHitosFalso },
         { provide: REPOSITORIO_AUTENTICACION, useValue: repositorioAuthFalso },
+        { provide: REPOSITORIO_MENSAJES, useValue: repositorioMensajesFalso },
+        { provide: REPOSITORIO_NOTIFICACIONES, useValue: repositorioPushFalso },
       ],
     });
 
@@ -72,14 +100,14 @@ describe('PaginaInicio', () => {
     fixture.detectChanges();
 
     const elemento = fixture.nativeElement as HTMLElement;
-    const imagen = elemento.querySelector<HTMLImageElement>('.imagen-portada');
+    const texto = elemento.textContent ?? '';
     const rango = elemento.querySelector('.rango-fechas')?.textContent?.trim() ?? '';
-    const contador = elemento.querySelector('.contador-portada')?.textContent ?? '';
 
-    expect(imagen?.getAttribute('src')).toBe('/imagenes/portada-contador.jpg');
     expect(rango).toContain('14 feb 2025');
     expect(rango).toContain('15 dic 2026');
-    expect(contador).toContain('670');
-    expect(contador).toContain('días');
+    expect(texto).toContain('670');
+    expect(texto).toContain('Contador de Días');
+    expect(texto).toContain('Mensajitos');
+    expect(elemento.querySelector('.tarjeta-postal')).not.toBeNull();
   });
 });

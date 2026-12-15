@@ -1,7 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { esquemaCrearHito } from '@ayde/contratos';
+import { BotonDudu } from '../../compartido/boton-dudu/boton-dudu';
+import { IconoSf, type NombreIconoSf } from '../../compartido/icono-sf/icono-sf';
 import { TarjetaVidrio } from '../../compartido/tarjeta-vidrio/tarjeta-vidrio';
 import {
   calcularContadorRelacion,
@@ -19,9 +20,29 @@ const OPCIONES_ICONO: readonly { readonly id: IconoHito; readonly etiqueta: stri
   { id: 'brujula', etiqueta: 'Viaje' },
 ];
 
+function formatearFechaCorta(fechaIso: string): string {
+  const [anioTexto, mesTexto, diaTexto] = fechaIso.split('-');
+  const anio = Number(anioTexto);
+  const mes = Number(mesTexto);
+  const dia = Number(diaTexto);
+  if (!anio || !mes || !dia) {
+    return fechaIso;
+  }
+
+  const fecha = new Date(Date.UTC(anio, mes - 1, dia));
+  return new Intl.DateTimeFormat('es', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+    .format(fecha)
+    .replace(/\./g, '');
+}
+
 @Component({
   selector: 'ayde-pagina-contador',
-  imports: [FormsModule, RouterLink, TarjetaVidrio],
+  imports: [FormsModule, BotonDudu, IconoSf, TarjetaVidrio],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-contador.html',
   styleUrl: './pagina-contador.scss',
@@ -57,9 +78,21 @@ export class PaginaContador {
     });
   });
 
+  protected readonly rangoFechas = computed(() => {
+    const r = this.resumenVisible();
+    return `${formatearFechaCorta(r.fechaInicio)} — ${formatearFechaCorta(r.fechaActualLocal)}`;
+  });
+
   constructor() {
     this.escenario.activarEscena('cielo-nocturno');
     void this.servicioContador.cargar();
+  }
+
+  protected iconoHito(icono: string): NombreIconoSf {
+    if (icono === 'corazon' || icono === 'flor' || icono === 'brujula' || icono === 'estrella') {
+      return icono;
+    }
+    return 'trofeo';
   }
 
   protected alternarFormulario(): void {

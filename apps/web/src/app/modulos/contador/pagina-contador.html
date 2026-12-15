@@ -1,226 +1,184 @@
-<main class="contenedor-contador">
-  <nav class="navegacion-superior" aria-label="Navegación de contador">
-    <a routerLink="/" class="enlace-volver">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path
-          d="M15 18L9 12L15 6"
-          stroke="currentColor"
-          stroke-width="1.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
-      <span>Volver al inicio</span>
-    </a>
-  </nav>
-
+<main class="pagina-contador">
   @if (resumenVisible(); as resumen) {
-    <ayde-tarjeta-vidrio>
-      <section class="hero-contador" aria-label="Tiempo juntos">
-        <p class="fecha-origen">Desde el {{ formatearFecha(resumen.fechaInicio) }}</p>
-        <p class="numero-dias">{{ resumen.diasTotales }}</p>
+    <section class="portada-contador-hero" aria-label="Portada del tiempo juntos">
+      <img
+        class="imagen-portada"
+        src="/imagenes/portada-contador.jpg"
+        alt="Dudu y Bubu abrazando sus peluches bajo el cielo crepuscular"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="velo-portada" aria-hidden="true"></div>
+
+      <div class="superposicion-portada">
+        <p class="rango-fechas">{{ rangoFechas() }}</p>
+        <p class="cifra-principal">
+          <span class="numero-dias">{{ resumen.diasTotales }}</span>
+          <span class="unidad-dias">días</span>
+        </p>
         <p class="etiqueta-dias">
           {{ resumen.diasTotales === 1 ? 'día caminando juntos' : 'días caminando juntos' }}
         </p>
+      </div>
+    </section>
 
-        <div class="desglose" aria-label="Desglose en años, meses y días">
-          <div class="celda-tiempo">
-            <span class="valor">{{ resumen.anios }}</span>
-            <span class="unidad">{{ resumen.anios === 1 ? 'año' : 'años' }}</span>
-          </div>
-          <div class="celda-tiempo">
-            <span class="valor">{{ resumen.meses }}</span>
-            <span class="unidad">{{ resumen.meses === 1 ? 'mes' : 'meses' }}</span>
-          </div>
-          <div class="celda-tiempo">
-            <span class="valor">{{ resumen.diasRestantes }}</span>
-            <span class="unidad">{{ resumen.diasRestantes === 1 ? 'día' : 'días' }}</span>
-          </div>
-        </div>
-
-        <div class="progreso-bloque">
-          <div class="progreso-encabezado">
-            <span>Próximo momento: {{ resumen.proximoHitoTitulo }}</span>
-            <span>{{ resumen.porcentajeProgreso }}%</span>
-          </div>
-          <div
-            class="barra-fondo"
-            role="progressbar"
-            [attr.aria-valuenow]="resumen.porcentajeProgreso"
-            aria-valuemin="0"
-            aria-valuemax="100"
-          >
-            <div class="barra-relleno" [style.width.%]="resumen.porcentajeProgreso"></div>
-          </div>
-          <p class="faltantes">
-            Faltan {{ Math.max(0, resumen.proximoHitoDias - resumen.diasTotales) }} días
-          </p>
-        </div>
-      </section>
-    </ayde-tarjeta-vidrio>
-  }
-
-  <section class="seccion-recuerdos">
-    <div class="cabecera-seccion">
-      <h2>Nuestros recuerdos y fechas</h2>
-      <button
-        type="button"
-        class="boton-agregar"
-        (click)="alternarFormulario()"
-        [attr.aria-expanded]="mostrarFormulario()"
-      >
-        {{ mostrarFormulario() ? 'Cancelar' : 'Guardar recuerdo' }}
-      </button>
-    </div>
-
-    @if (avisoExito()) {
-      <p class="aviso-exito" role="status">{{ avisoExito() }}</p>
-    }
-
-    @if (mostrarFormulario()) {
+    <div class="contenido-contador">
       <ayde-tarjeta-vidrio>
-        <form class="formulario-hito" (ngSubmit)="guardarRecuerdo()" novalidate>
-          <div class="campo">
-            <label for="titulo-recuerdo">Título del momento</label>
-            <input
-              id="titulo-recuerdo"
-              name="titulo"
-              type="text"
-              maxlength="120"
-              required
-              [ngModel]="titulo()"
-              (ngModelChange)="titulo.set($event)"
-              placeholder="Ej. Nuestro primer viaje"
-            />
-          </div>
-
-          <div class="campo">
-            <label for="descripcion-recuerdo">Nota breve (opcional)</label>
-            <textarea
-              id="descripcion-recuerdo"
-              name="descripcion"
-              rows="2"
-              maxlength="400"
-              [ngModel]="descripcion()"
-              (ngModelChange)="descripcion.set($event)"
-              placeholder="Un detalle que no queremos olvidar..."
-            ></textarea>
-          </div>
-
-          <div class="campo">
-            <label for="fecha-recuerdo">Fecha (opcional)</label>
-            <input
-              id="fecha-recuerdo"
-              name="fechaObjetivo"
-              type="date"
-              [ngModel]="fechaObjetivo()"
-              (ngModelChange)="fechaObjetivo.set($event)"
-            />
-          </div>
-
-          <fieldset class="selector-iconos">
-            <legend>Símbolo</legend>
-            <div class="lista-iconos">
-              @for (opcion of opcionesIcono; track opcion.id) {
-                <button
-                  type="button"
-                  class="chip-icono"
-                  [class.chip-icono--activo]="iconoSeleccionado() === opcion.id"
-                  (click)="iconoSeleccionado.set(opcion.id)"
-                >
-                  {{ opcion.etiqueta }}
-                </button>
-              }
+        <section class="resumen-progreso" aria-label="Desglose y próximo hito">
+          <div class="desglose">
+            <div class="celda-tiempo">
+              <span class="valor">{{ resumen.anios }}</span>
+              <span class="unidad">{{ resumen.anios === 1 ? 'año' : 'años' }}</span>
             </div>
-          </fieldset>
+            <div class="celda-tiempo">
+              <span class="valor">{{ resumen.meses }}</span>
+              <span class="unidad">{{ resumen.meses === 1 ? 'mes' : 'meses' }}</span>
+            </div>
+            <div class="celda-tiempo">
+              <span class="valor">{{ resumen.diasRestantes }}</span>
+              <span class="unidad">{{ resumen.diasRestantes === 1 ? 'día' : 'días' }}</span>
+            </div>
+          </div>
 
-          @if (errorFormulario()) {
-            <p class="mensaje-error" role="alert">{{ errorFormulario() }}</p>
-          }
-
-          <button type="submit" class="boton-guardar">Guardar momento especial</button>
-        </form>
+          <div class="progreso-bloque">
+            <div class="progreso-encabezado">
+              <span>Próximo momento: {{ resumen.proximoHitoTitulo }}</span>
+              <span>{{ resumen.porcentajeProgreso }}%</span>
+            </div>
+            <div
+              class="barra-fondo"
+              role="progressbar"
+              [attr.aria-valuenow]="resumen.porcentajeProgreso"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div class="barra-relleno" [style.width.%]="resumen.porcentajeProgreso"></div>
+            </div>
+            <p class="faltantes">
+              Faltan {{ Math.max(0, resumen.proximoHitoDias - resumen.diasTotales) }} días
+            </p>
+          </div>
+        </section>
       </ayde-tarjeta-vidrio>
-    }
 
-    @if (servicioContador.hitos().length === 0) {
-      <ayde-tarjeta-vidrio>
-        <p class="estado-vacio">
-          Aquí aparecerán nuestros aniversarios, mesiversarios y cada recuerdo que guardemos juntos.
-        </p>
-      </ayde-tarjeta-vidrio>
-    } @else {
-      <ul class="lista-hitos">
-        @for (hito of servicioContador.hitos(); track hito.id) {
-          <li>
-            <ayde-tarjeta-vidrio>
-              <article class="tarjeta-hito">
-                <div class="emblema" aria-hidden="true">
-                  @switch (hito.icono) {
-                    @case ('corazon') {
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M12 21C12 21 4 15.6 4 9.5C4 6.5 6.4 4.5 9 4.5C10.6 4.5 11.7 5.3 12 6.2C12.3 5.3 13.4 4.5 15 4.5C17.6 4.5 20 6.5 20 9.5C20 15.6 12 21 12 21Z"
-                          stroke="currentColor"
-                          stroke-width="1.7"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
-                    }
-                    @case ('flor') {
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <circle cx="12" cy="12" r="2.5" stroke="currentColor" stroke-width="1.7" />
-                        <path
-                          d="M12 4.5C13.6 4.5 14.5 6.2 13.8 7.8M19.5 12C19.5 13.6 17.8 14.5 16.2 13.8M12 19.5C10.4 19.5 9.5 17.8 10.2 16.2M4.5 12C4.5 10.4 6.2 9.5 7.8 10.2"
-                          stroke="currentColor"
-                          stroke-width="1.7"
-                          stroke-linecap="round"
-                        />
-                      </svg>
-                    }
-                    @case ('brujula') {
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.7" />
-                        <path
-                          d="M15.5 8.5L13.5 13.5L8.5 15.5L10.5 10.5L15.5 8.5Z"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
-                    }
-                    @default {
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M12 3.5L14.3 9.2L20.5 9.8L15.8 13.9L17.2 20L12 16.7L6.8 20L8.2 13.9L3.5 9.8L9.7 9.2L12 3.5Z"
-                          stroke="currentColor"
-                          stroke-width="1.7"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
-                    }
-                  }
-                </div>
+      <section class="seccion-recuerdos">
+        <div class="cabecera-seccion">
+          <h2>Nuestros recuerdos y fechas</h2>
+          <ayde-boton-dudu
+            [etiqueta]="mostrarFormulario() ? 'Cancelar' : 'Guardar recuerdo'"
+            [icono]="mostrarFormulario() ? 'corazon' : 'mas'"
+            (pulsado)="alternarFormulario()"
+          />
+        </div>
 
-                <div class="contenido-hito">
-                  <div class="fila-titulo-hito">
-                    <h3>{{ hito.titulo }}</h3>
-                    <span class="insignia-estado">
-                      {{ hito.desbloqueadoEn ? 'Vivido' : 'Próximo' }}
-                    </span>
-                  </div>
-                  @if (hito.descripcion) {
-                    <p class="descripcion-hito">{{ hito.descripcion }}</p>
-                  }
-                  @if (hito.fechaObjetivo) {
-                    <p class="fecha-hito">{{ formatearFecha(hito.fechaObjetivo) }}</p>
-                  }
-                </div>
-              </article>
-            </ayde-tarjeta-vidrio>
-          </li>
+        @if (avisoExito()) {
+          <p class="aviso-exito" role="status">{{ avisoExito() }}</p>
         }
-      </ul>
-    }
-  </section>
+
+        @if (mostrarFormulario()) {
+          <ayde-tarjeta-vidrio>
+            <form class="formulario-hito" (ngSubmit)="guardarRecuerdo()" novalidate>
+              <div class="campo">
+                <label for="titulo-recuerdo">Título del momento</label>
+                <input
+                  id="titulo-recuerdo"
+                  name="titulo"
+                  type="text"
+                  maxlength="120"
+                  required
+                  [ngModel]="titulo()"
+                  (ngModelChange)="titulo.set($event)"
+                  placeholder="Ej. Nuestro primer viaje"
+                />
+              </div>
+
+              <div class="campo">
+                <label for="descripcion-recuerdo">Nota breve (opcional)</label>
+                <textarea
+                  id="descripcion-recuerdo"
+                  name="descripcion"
+                  rows="2"
+                  maxlength="400"
+                  [ngModel]="descripcion()"
+                  (ngModelChange)="descripcion.set($event)"
+                  placeholder="Un detalle que no queremos olvidar..."
+                ></textarea>
+              </div>
+
+              <div class="campo">
+                <label for="fecha-recuerdo">Fecha (opcional)</label>
+                <input
+                  id="fecha-recuerdo"
+                  name="fechaObjetivo"
+                  type="date"
+                  [ngModel]="fechaObjetivo()"
+                  (ngModelChange)="fechaObjetivo.set($event)"
+                />
+              </div>
+
+              <fieldset class="selector-iconos">
+                <legend>Símbolo</legend>
+                <div class="lista-iconos">
+                  @for (opcion of opcionesIcono; track opcion.id) {
+                    <button
+                      type="button"
+                      class="chip-icono"
+                      [class.chip-icono--activo]="iconoSeleccionado() === opcion.id"
+                      (click)="iconoSeleccionado.set(opcion.id)"
+                    >
+                      <ayde-icono-sf [nombre]="opcion.id" [tamano]="15" />
+                      <span>{{ opcion.etiqueta }}</span>
+                    </button>
+                  }
+                </div>
+              </fieldset>
+
+              @if (errorFormulario()) {
+                <p class="mensaje-error" role="alert">{{ errorFormulario() }}</p>
+              }
+
+              <button type="submit" class="boton-guardar">Guardar momento especial</button>
+            </form>
+          </ayde-tarjeta-vidrio>
+        }
+
+        @if (servicioContador.hitos().length === 0) {
+          <ayde-tarjeta-vidrio>
+            <p class="estado-vacio">
+              Aquí aparecerán nuestros aniversarios, mesiversarios y cada recuerdo que guardemos juntos.
+            </p>
+          </ayde-tarjeta-vidrio>
+        } @else {
+          <ul class="lista-hitos">
+            @for (hito of servicioContador.hitos(); track hito.id) {
+              <li>
+                <ayde-tarjeta-vidrio>
+                  <article class="tarjeta-hito">
+                    <div class="emblema" aria-hidden="true">
+                      <ayde-icono-sf [nombre]="iconoHito(hito.icono)" [tamano]="20" />
+                    </div>
+
+                    <div class="contenido-hito">
+                      <div class="fila-titulo-hito">
+                        <h3>{{ hito.titulo }}</h3>
+                        <span class="insignia-estado">
+                          {{ hito.desbloqueadoEn ? 'Vivido' : 'Próximo' }}
+                        </span>
+                      </div>
+                      @if (hito.descripcion) {
+                        <p class="descripcion-hito">{{ hito.descripcion }}</p>
+                      }
+                      @if (hito.fechaObjetivo) {
+                        <p class="fecha-hito">{{ formatearFecha(hito.fechaObjetivo) }}</p>
+                      }
+                    </div>
+                  </article>
+                </ayde-tarjeta-vidrio>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  }
 </main>

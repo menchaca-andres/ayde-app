@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { BotonBubu } from '../../compartido/boton-bubu/boton-bubu';
 import { TarjetaVidrio } from '../../compartido/tarjeta-vidrio/tarjeta-vidrio';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
 import { CLAVE_BIENVENIDA_VISTA, guardarAlmacenLocal } from '../../nucleo/almacen-local';
@@ -7,7 +8,7 @@ import { SIGNIFICADOS_AYDE, type SignificadoLetra } from './significados-ayde';
 
 @Component({
   selector: 'ayde-pagina-bienvenida',
-  imports: [TarjetaVidrio],
+  imports: [BotonBubu, TarjetaVidrio],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-bienvenida.html',
   styleUrl: './pagina-bienvenida.scss',

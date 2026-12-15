@@ -1,9 +1,14 @@
 <main class="contenedor-bienvenida">
   <header class="encabezado">
-    <h1 class="titulo">A · Y · D · E</h1>
+    <h1 class="titulo-metalico">A · Y · D · E</h1>
+    <p class="linea-significados">
+      @for (item of significados; track item.letra) {
+        <span>{{ item.letra }} · {{ item.palabra }}</span>
+      }
+    </p>
     <p class="indicacion">
       @if (todasDescubiertas()) {
-        Has descubierto las cuatro letras de nuestro rincón.
+        Nuestro espacio privado · Hola, Ayde &amp; Él
       } @else {
         Toca cada letra para leer lo que guarda ({{ descubiertas().size }} de 4)
       }
@@ -35,28 +40,27 @@
   <div class="zona-dedicatoria" aria-live="polite">
     @if (letraSeleccionada(); as actual) {
       <ayde-tarjeta-vidrio>
-        <p class="etiqueta-letra">{{ actual.letra }}</p>
-        <h2 class="palabra-revelada">{{ actual.palabra }}</h2>
-        <div class="divisor" aria-hidden="true"></div>
+        <p class="etiqueta-letra">{{ actual.letra }} · {{ actual.palabra }}</p>
         <p class="dedicatoria">“{{ actual.dedicatoria }}”</p>
       </ayde-tarjeta-vidrio>
     } @else {
-      <ayde-tarjeta-vidrio>
-        <p class="dedicatoria-espera">
-          Cada letra guarda una parte de lo que significas para mí.
-        </p>
-      </ayde-tarjeta-vidrio>
+      <figure class="vineta-ositos">
+        <img
+          src="/imagenes/portada-contador.jpg"
+          alt="Dudu y Bubu bajo las estrellas"
+          class="imagen-ositos"
+        />
+      </figure>
     }
   </div>
 
   <footer class="acciones">
-    <button
-      type="button"
-      class="boton-continuar"
-      [class.boton-continuar--destacado]="todasDescubiertas()"
-      (click)="continuarAlInicio()"
-    >
-      {{ todasDescubiertas() ? 'Entrar' : 'Ir al inicio' }}
-    </button>
+    <div class="envoltura-bubu">
+      <ayde-boton-bubu
+        [etiqueta]="todasDescubiertas() ? 'Entrar' : 'Entrar'"
+        (pulsado)="continuarAlInicio()"
+      />
+    </div>
+    <p class="pie-instalable">Nuestro espacio privado · Ayde &amp; Él</p>
   </footer>
 </main>

@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { CALIDADES_GRAFICAS } from '@ayde/tokens-diseno';
+import { IconoSf, type NombreIconoSf } from '../../compartido/icono-sf/icono-sf';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
 import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
+import { ServicioMensajes } from '../../nucleo/servicio-mensajes';
+import { ServicioNotificacionesPush } from '../../nucleo/servicio-notificaciones-push';
 import { ServicioTema } from '../../temas/servicio-tema';
 
-interface ModuloResumen {
-  readonly titulo: string;
-  readonly descripcion: string;
-  readonly estado: string;
+interface DiaCalendarioMini {
+  readonly clave: string;
+  readonly numero: number | null;
+  readonly esHoy: boolean;
 }
 
 function formatearFechaCorta(fechaIso: string): string {
@@ -32,21 +35,50 @@ function formatearFechaCorta(fechaIso: string): string {
     .replace(/\./g, '');
 }
 
+function construirMesActual(): { nombreMes: string; celdas: readonly DiaCalendarioMini[] } {
+  const ahora = new Date();
+  const anio = ahora.getFullYear();
+  const mes = ahora.getMonth();
+  const hoy = ahora.getDate();
+
+  const nombreMes = new Intl.DateTimeFormat('es', { month: 'long' })
+    .format(new Date(anio, mes, 1))
+    .toUpperCase();
+
+  const primerDiaSemana = (new Date(anio, mes, 1).getDay() + 6) % 7; // Lunes = 0
+  const totalDias = new Date(anio, mes + 1, 0).getDate();
+
+  const celdas: DiaCalendarioMini[] = [];
+  for (let i = 0; i < primerDiaSemana; i++) {
+    celdas.push({ clave: `vacio-${i}`, numero: null, esHoy: false });
+  }
+  for (let dia = 1; dia <= totalDias; dia++) {
+    celdas.push({ clave: `dia-${dia}`, numero: dia, esHoy: dia === hoy });
+  }
+
+  return { nombreMes, celdas };
+}
+
 @Component({
   selector: 'ayde-pagina-inicio',
-  imports: [RouterLink],
+  imports: [RouterLink, IconoSf],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-inicio.html',
   styleUrl: './pagina-inicio.scss',
 })
 export class PaginaInicio {
   protected readonly servicioContador = inject(ServicioContadorHitos);
+  protected readonly servicioMensajes = inject(ServicioMensajes);
+  protected readonly servicioPush = inject(ServicioNotificacionesPush);
   protected readonly servicioTema = inject(ServicioTema);
   private readonly servicioAutenticacion = inject(ServicioAutenticacion);
   private readonly escenario = inject(ServicioEscenario);
   private readonly enrutador = inject(Router);
 
+  protected readonly Math = Math;
   protected readonly nivelesCalidad = CALIDADES_GRAFICAS;
+  protected readonly diasSemana = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+  protected readonly calendarioActual = construirMesActual();
 
   protected readonly rangoFechas = computed(() => {
     const resumen = this.servicioContador.resumen();
@@ -56,27 +88,55 @@ export class PaginaInicio {
     return `${formatearFechaCorta(resumen.fechaInicio)} — ${formatearFechaCorta(resumen.fechaActualLocal)}`;
   });
 
-  protected readonly modulos: readonly ModuloResumen[] = [
-    {
-      titulo: 'Mensajitos',
-      descripcion: 'Notas cortas para llegar en el momento justo.',
-      estado: 'Próximamente',
-    },
-    {
-      titulo: 'Cuentos',
-      descripcion: 'Historias ilustradas para leer sin prisas.',
-      estado: 'Próximamente',
-    },
-    {
-      titulo: 'Calendario',
-      descripcion: 'Nuestras citas, viajes y fechas importantes.',
-      estado: 'Próximamente',
-    },
-  ];
+  protected readonly logrosDestacados = computed(() =>
+    this.servicioContador.hitosDesbloqueados().slice(0, 3),
+  );
+
+  protected readonly mensajeDestacado = computed(() => {
+    const recibidos = this.servicioMensajes.recibidos();
+    if (recibidos.length > 0) {
+      return recibidos[0] ?? null;
+    }
+    return this.servicioMensajes.mensajes()[0] ?? null;
+  });
+
+  protected readonly proximoProgramado = computed(() =>
+    this.servicioMensajes
+      .enviados()
+      .find((m) => m.estado === 'programado' && m.tipo !== 'instantaneo') ?? null,
+  );
+
+  protected readonly proximosEventos = computed(() =>
+    this.servicioContador.hitosProximos().slice(0, 3),
+  );
 
   constructor() {
     this.escenario.activarEscena('cielo-nocturno');
     void this.servicioContador.cargar();
+    void this.servicioMensajes.cargar();
+    void this.servicioPush.verificarEstado();
+  }
+
+  protected iconoHito(icono: string): NombreIconoSf {
+    if (icono === 'corazon' || icono === 'flor' || icono === 'brujula' || icono === 'estrella') {
+      return icono;
+    }
+    return 'trofeo';
+  }
+
+  protected formatearHoraProgramada(fechaIso: string): string {
+    const fecha = new Date(fechaIso);
+    if (Number.isNaN(fecha.getTime())) {
+      return '';
+    }
+    return new Intl.DateTimeFormat('es', {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit',
+    })
+      .format(fecha)
+      .replace(/\./g, '');
   }
 
   protected async cerrarSesion(): Promise<void> {
