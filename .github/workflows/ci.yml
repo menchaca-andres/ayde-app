@@ -26,8 +26,11 @@ jobs:
       - name: Verificar tipos
         run: bun run verificar-tipos
 
-      - name: Ejecutar pruebas unitarias
+      - name: Ejecutar pruebas unitarias del monorepo
         run: bun run probar
+
+      - name: Ejecutar pruebas del despachador Web Push
+        run: bun test supabase/functions/despachar-notificaciones/despachador.test.ts
 
       - name: Compilar aplicación de producción
         run: bun run compilar
