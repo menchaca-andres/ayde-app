@@ -43,13 +43,8 @@ export const routes: Routes = [
       },
       {
         path: 'cuentos',
-        data: {
-          titulo: 'Cuentos e Historias',
-          descripcion: 'Aquí vivirán nuestras historias ilustradas por capítulos, listas incluso sin conexión.',
-          icono: 'cuentos',
-        },
         loadComponent: () =>
-          import('./modulos/proximamente/pagina-proximamente').then((m) => m.PaginaProximamente),
+          import('./modulos/cuentos/pagina-cuentos').then((m) => m.PaginaCuentos),
       },
       {
         path: 'calendario',

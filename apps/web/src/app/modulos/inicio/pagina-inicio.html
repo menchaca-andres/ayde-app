@@ -147,11 +147,19 @@
       </header>
 
       <div class="texto-cuentos capa-cuentos">
-        <p class="capitulo-titulo">Nuestra historia ilustrada</p>
-        <p class="subtexto-cuentos">
-          Capítulos con fotografías y recuerdos pensados para leer sin prisas, incluso sin conexión.
-        </p>
-        <span class="etiqueta-cuentos">Próximamente · Fase 3</span>
+        @if (cuentoDestacado(); as cuento) {
+          <p class="capitulo-titulo">{{ cuento.titulo }}</p>
+          <p class="subtexto-cuentos">
+            {{ cuento.resumen || 'Capítulos ilustrados para leer sin prisas, incluso sin conexión.' }}
+          </p>
+          <span class="etiqueta-cuentos">Continuar leyendo</span>
+        } @else {
+          <p class="capitulo-titulo">Nuestra historia ilustrada</p>
+          <p class="subtexto-cuentos">
+            Capítulos con fotografías y recuerdos pensados para leer sin prisas, incluso sin conexión.
+          </p>
+          <span class="etiqueta-cuentos">Abrir biblioteca</span>
+        }
       </div>
     </a>
 

@@ -5,6 +5,7 @@ import { IconoSf, type NombreIconoSf } from '../../compartido/icono-sf/icono-sf'
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
 import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
+import { ServicioCuentos } from '../../nucleo/servicio-cuentos';
 import { ServicioMensajes } from '../../nucleo/servicio-mensajes';
 import { ServicioNotificacionesPush } from '../../nucleo/servicio-notificaciones-push';
 import { ServicioTema } from '../../temas/servicio-tema';
@@ -68,6 +69,7 @@ function construirMesActual(): { nombreMes: string; celdas: readonly DiaCalendar
 })
 export class PaginaInicio {
   protected readonly servicioContador = inject(ServicioContadorHitos);
+  protected readonly servicioCuentos = inject(ServicioCuentos);
   protected readonly servicioMensajes = inject(ServicioMensajes);
   protected readonly servicioPush = inject(ServicioNotificacionesPush);
   protected readonly servicioTema = inject(ServicioTema);
@@ -106,6 +108,10 @@ export class PaginaInicio {
       .find((m) => m.estado === 'programado' && m.tipo !== 'instantaneo') ?? null,
   );
 
+  protected readonly cuentoDestacado = computed(
+    () => this.servicioCuentos.publicados()[0] ?? this.servicioCuentos.cuentos()[0] ?? null,
+  );
+
   protected readonly proximosEventos = computed(() =>
     this.servicioContador.hitosProximos().slice(0, 3),
   );
@@ -114,6 +120,7 @@ export class PaginaInicio {
     this.escenario.activarEscena('cielo-nocturno');
     void this.servicioContador.cargar();
     void this.servicioMensajes.cargar();
+    void this.servicioCuentos.cargar();
     void this.servicioPush.verificarEstado();
   }
 

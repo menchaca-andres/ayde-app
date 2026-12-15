@@ -1,0 +1,269 @@
+<main class="espacio-cuentos">
+  <!-- Panel izquierdo Liquid Glass: Biblioteca y capítulos -->
+  <aside class="panel-biblioteca vidrio-liquido" aria-label="Biblioteca de cuentos">
+    <header class="cabecera-biblioteca">
+      <h1 class="titulo-biblioteca">
+        <ayde-icono-sf nombre="cuentos" [tamano]="19" />
+        <span>Historias</span>
+      </h1>
+      <button type="button" class="boton-sutil" (click)="abrirNuevoCuento()">
+        <ayde-icono-sf nombre="mas" [tamano]="15" />
+        <span>Nuevo</span>
+      </button>
+    </header>
+
+    @if (mostrandoNuevoCuento()) {
+      <form class="form-nuevo-cuento" (ngSubmit)="crearCuento()" novalidate>
+        <input
+          type="text"
+          name="nuevoTitulo"
+          maxlength="140"
+          [ngModel]="nuevoTitulo()"
+          (ngModelChange)="nuevoTitulo.set($event)"
+          placeholder="Título del cuento..."
+          aria-label="Título del nuevo cuento"
+        />
+        <input
+          type="text"
+          name="nuevoResumen"
+          maxlength="400"
+          [ngModel]="nuevoResumen()"
+          (ngModelChange)="nuevoResumen.set($event)"
+          placeholder="Resumen breve (opcional)"
+          aria-label="Resumen breve"
+        />
+        <button type="submit" class="boton-crear">Crear borrador</button>
+      </form>
+    }
+
+    <div class="lista-cuentos">
+      @for (cuento of servicioCuentos.cuentos(); track cuento.id) {
+        <button
+          type="button"
+          class="item-cuento"
+          [class.item-cuento--activo]="cuentoActivo()?.id === cuento.id"
+          (click)="seleccionarCuento(cuento.id)"
+        >
+          <span class="titulo-cuento">{{ cuento.titulo }}</span>
+          @if (cuento.estado === 'borrador') {
+            <span class="etiqueta-borrador">Borrador</span>
+          }
+        </button>
+      }
+    </div>
+
+    @if (cuentoActivo()) {
+      <div class="seccion-capitulos">
+        <div class="fila-capitulos-header">
+          <span class="subtitulo-lista">Capítulos</span>
+          @if (soyAutorActivo()) {
+            <button type="button" class="boton-sutil" (click)="abrirEditorCapitulo(true)">
+              <ayde-icono-sf nombre="mas" [tamano]="14" />
+              <span>Capítulo</span>
+            </button>
+          }
+        </div>
+
+        <div class="lista-capitulos">
+          @for (cap of capitulosActivos(); track cap.id; let idx = $index) {
+            <button
+              type="button"
+              class="item-capitulo"
+              [class.item-capitulo--activo]="!modoEditor() && capituloIndice() === idx"
+              (click)="seleccionarCapitulo(idx)"
+            >
+              <span class="numero-cap">{{ cap.posicion }}</span>
+              <span class="nombre-cap">{{ cap.titulo }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    }
+  </aside>
+
+  <!-- Panel derecho: Lector inmersivo o Editor por bloques -->
+  <section class="panel-lector vidrio-liquido" aria-label="Lector y editor de cuentos">
+    @if (modoEditor()) {
+      <div class="editor-bloques">
+        <header class="barra-editor">
+          <h2>Editor de capítulo</h2>
+          <button type="button" class="boton-sutil" (click)="cerrarEditor()">Volver al lector</button>
+        </header>
+
+        <label class="campo-editor">
+          <span>Título del capítulo</span>
+          <input
+            type="text"
+            name="tituloCapitulo"
+            maxlength="140"
+            [ngModel]="tituloCapituloEdicion()"
+            (ngModelChange)="tituloCapituloEdicion.set($event)"
+            placeholder="Capítulo 1: ..."
+          />
+        </label>
+
+        <div class="lista-bloques-editor">
+          @for (bloque of bloquesEdicion(); track $index; let idx = $index) {
+            <div class="caja-bloque">
+              <div class="cabecera-bloque">
+                <span class="tipo-bloque">{{ bloque.tipo }}</span>
+                <button type="button" class="boton-quitar" (click)="eliminarBloque(idx)">
+                  Quitar
+                </button>
+              </div>
+
+              @if (bloque.tipo === 'texto') {
+                <textarea
+                  rows="4"
+                  [ngModel]="bloque.markdown"
+                  (ngModelChange)="actualizarTextoBloque(idx, $event)"
+                  placeholder="Escribe el párrafo de esta historia..."
+                ></textarea>
+              } @else if (bloque.tipo === 'cita') {
+                <textarea
+                  rows="2"
+                  [ngModel]="bloque.texto"
+                  (ngModelChange)="actualizarTextoBloque(idx, $event)"
+                  placeholder="Una frase especial para destacar..."
+                ></textarea>
+              } @else if (bloque.tipo === 'imagen') {
+                @if (obtenerUrlRecurso(bloque.recursoId); as urlImg) {
+                  <img [src]="urlImg" alt="Fotografía del capítulo" class="preview-foto" />
+                } @else {
+                  <p class="nota-bloque">Fotografía guardada en almacenamiento privado.</p>
+                }
+              } @else if (bloque.tipo === 'efecto') {
+                <p class="nota-bloque">Efecto ambiental: pétalos suaves.</p>
+              } @else {
+                <hr class="separador-bloque" />
+              }
+            </div>
+          }
+        </div>
+
+        <div class="barra-anadir-bloques">
+          <button type="button" class="chip-bloque" (click)="agregarBloque('texto')">+ Texto</button>
+          <button type="button" class="chip-bloque" (click)="agregarBloque('cita')">+ Cita</button>
+          <label class="chip-bloque">
+            {{ servicioCuentos.subiendoImagen() ? 'Procesando foto...' : '+ Foto (WebP)' }}
+            <input
+              type="file"
+              accept="image/*"
+              class="input-oculto"
+              [disabled]="servicioCuentos.subiendoImagen()"
+              (change)="alSeleccionarFoto($event)"
+            />
+          </label>
+          <button type="button" class="chip-bloque" (click)="agregarBloque('efecto')">
+            + Pétalos
+          </button>
+          <button type="button" class="chip-bloque" (click)="agregarBloque('separador')">
+            + Separador
+          </button>
+        </div>
+
+        @if (estadoGuardado(); as aviso) {
+          <p class="aviso-guardado" aria-live="polite">{{ aviso }}</p>
+        }
+        @if (errorFormulario(); as error) {
+          <p class="error-editor" role="alert">{{ error }}</p>
+        }
+
+        <footer class="acciones-editor">
+          <button type="button" class="boton-sutil" (click)="guardarCapituloActual()">
+            Guardar borrador
+          </button>
+          <div class="envoltura-publicar">
+            <ayde-boton-bubu
+              [compacto]="true"
+              [etiqueta]="cuentoActivo()?.estado === 'borrador' ? 'Publicar cuento' : 'Guardar cambios'"
+              (pulsado)="guardarYPublicar()"
+            />
+          </div>
+        </footer>
+      </div>
+    } @else if (capituloActual(); as capitulo) {
+      <article class="hoja-libro" [class.hoja-libro--petalos]="tieneEfectoPetalos()">
+        <figure class="portada-capitulo">
+          <img
+            [src]="urlPortadaActiva()"
+            [alt]="capitulo.titulo"
+            class="imagen-portada-libro"
+            decoding="async"
+          />
+        </figure>
+
+        <header class="encabezado-capitulo">
+          <p class="nombre-libro">{{ cuentoActivo()?.titulo }}</p>
+          <h2 class="titulo-capitulo">{{ capitulo.titulo }}</h2>
+        </header>
+
+        <div class="cuerpo-capitulo">
+          @for (bloque of capitulo.bloques; track $index; let idx = $index) {
+            @if (bloque.tipo === 'texto') {
+              <p class="parrafo-libro" [class.parrafo-libro--capital]="idx === 0">
+                {{ bloque.markdown }}
+              </p>
+            } @else if (bloque.tipo === 'cita') {
+              <blockquote class="cita-libro">“{{ bloque.texto }}”</blockquote>
+            } @else if (bloque.tipo === 'imagen') {
+              @if (obtenerUrlRecurso(bloque.recursoId); as urlImg) {
+                <figure class="foto-bloque">
+                  <img [src]="urlImg" [alt]="bloque.pie || 'Recuerdo ilustrado'" decoding="async" />
+                  @if (bloque.pie) {
+                    <figcaption>{{ bloque.pie }}</figcaption>
+                  }
+                </figure>
+              }
+            } @else if (bloque.tipo === 'separador') {
+              <hr class="separador-editorial" />
+            }
+          }
+        </div>
+
+        <footer class="pie-libro">
+          <div class="progreso-libro">
+            <div class="barra-lectura">
+              <div class="relleno-lectura" [style.width.%]="porcentajeLectura()"></div>
+            </div>
+            <span class="texto-progreso">
+              Capítulo {{ capituloIndice() + 1 }} de {{ capitulosActivos().length }} ({{
+                porcentajeLectura()
+              }}%)
+            </span>
+          </div>
+
+          <div class="controles-libro">
+            <button type="button" class="boton-libro" (click)="alternarModoLectura()">
+              <ayde-icono-sf nombre="cuentos" [tamano]="15" />
+              <span>{{ modoLectura() ? 'Activar efectos' : 'Modo lectura' }}</span>
+            </button>
+
+            @if (soyAutorActivo()) {
+              <button type="button" class="boton-libro" (click)="abrirEditorCapitulo(false)">
+                <ayde-icono-sf nombre="lapiz" [tamano]="15" />
+                <span>Editar</span>
+              </button>
+            }
+
+            @if (capituloIndice() + 1 < capitulosActivos().length) {
+              <button type="button" class="boton-continuar-libro" (click)="siguienteCapitulo()">
+                Continuar leyendo
+              </button>
+            }
+          </div>
+        </footer>
+      </article>
+    } @else {
+      <div class="estado-sin-cuentos">
+        <ayde-icono-sf nombre="cuentos" [tamano]="28" />
+        <p>Todavía no hay capítulos en este cuento.</p>
+        @if (soyAutorActivo()) {
+          <button type="button" class="boton-crear" (click)="abrirEditorCapitulo(true)">
+            Escribir primer capítulo
+          </button>
+        }
+      </div>
+    }
+  </section>
+</main>

@@ -2,13 +2,17 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import type { ResumenContador } from '../../dominio/entidades/resumen-contador';
 import type { RepositorioAutenticacion } from '../../dominio/puertos/repositorio-autenticacion';
+import type { RepositorioCuentos } from '../../dominio/puertos/repositorio-cuentos';
 import type { RepositorioHitos } from '../../dominio/puertos/repositorio-hitos';
 import type { RepositorioMensajes } from '../../dominio/puertos/repositorio-mensajes';
+import type { RepositorioMultimedia } from '../../dominio/puertos/repositorio-multimedia';
 import type { RepositorioNotificaciones } from '../../dominio/puertos/repositorio-notificaciones';
 import {
   REPOSITORIO_AUTENTICACION,
+  REPOSITORIO_CUENTOS,
   REPOSITORIO_HITOS,
   REPOSITORIO_MENSAJES,
+  REPOSITORIO_MULTIMEDIA,
   REPOSITORIO_NOTIFICACIONES,
 } from '../../dominio/tokens-inyeccion';
 import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
@@ -83,6 +87,40 @@ describe('PaginaInicio', () => {
       },
     };
 
+    const repositorioCuentosFalso: RepositorioCuentos = {
+      async listarCuentos() {
+        return [];
+      },
+      async listarCapitulos() {
+        return [];
+      },
+      async crearCuento() {
+        throw new Error('No usado');
+      },
+      async actualizarPortada() {},
+      async guardarCapitulo() {
+        throw new Error('No usado');
+      },
+      async publicarCuento() {
+        throw new Error('No usado');
+      },
+      suscribirCambios() {
+        return () => undefined;
+      },
+    };
+
+    const repositorioMultimediaFalso: RepositorioMultimedia = {
+      async subirImagenConVariantes() {
+        throw new Error('No usado');
+      },
+      async obtenerRecurso() {
+        return null;
+      },
+      async descargarBlobOfflineSeguro() {
+        return null;
+      },
+    };
+
     TestBed.configureTestingModule({
       imports: [PaginaInicio],
       providers: [
@@ -91,6 +129,8 @@ describe('PaginaInicio', () => {
         { provide: REPOSITORIO_AUTENTICACION, useValue: repositorioAuthFalso },
         { provide: REPOSITORIO_MENSAJES, useValue: repositorioMensajesFalso },
         { provide: REPOSITORIO_NOTIFICACIONES, useValue: repositorioPushFalso },
+        { provide: REPOSITORIO_CUENTOS, useValue: repositorioCuentosFalso },
+        { provide: REPOSITORIO_MULTIMEDIA, useValue: repositorioMultimediaFalso },
       ],
     });
 
