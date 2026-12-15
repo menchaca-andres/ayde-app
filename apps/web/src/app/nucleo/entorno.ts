@@ -1,6 +1,7 @@
 export interface ConfiguracionEntorno {
   readonly supabaseUrl: string;
   readonly supabaseClavePublicable: string;
+  readonly vapidClavePublica: string;
 }
 
 declare global {
@@ -15,5 +16,6 @@ export function obtenerConfiguracionEntorno(): ConfiguracionEntorno {
   return {
     supabaseUrl: entornoVentana?.supabaseUrl ?? 'http://127.0.0.1:54321',
     supabaseClavePublicable: entornoVentana?.supabaseClavePublicable ?? '',
+    vapidClavePublica: entornoVentana?.vapidClavePublica ?? '',
   };
 }

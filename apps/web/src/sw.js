@@ -29,12 +29,15 @@ self.addEventListener('push', (evento) => {
     ? 'Tienes un mensajito nuevo.'
     : (carga.cuerpo || 'Abre la aplicación para verlo.');
 
+  const urlDestino = typeof carga.url === 'string' && carga.url.startsWith('/') ? carga.url : '/mensajes';
   const opciones = {
     body: cuerpo,
     icon: '/iconos/logo-bubu-tulipanes.svg',
     badge: '/iconos/logo-bubu-tulipanes.svg',
+    tag: urlDestino,
+    renotify: true,
     data: {
-      url: typeof carga.url === 'string' ? carga.url : '/',
+      url: urlDestino,
     },
   };
 

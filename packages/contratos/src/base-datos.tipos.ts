@@ -115,6 +115,120 @@ export interface BaseDatos {
           },
         ];
       };
+      mensajes: {
+        Row: {
+          id: string;
+          relacion_id: string;
+          remitente_id: string;
+          destinatario_id: string;
+          tipo: 'instantaneo' | 'programado' | 'recurrente' | 'buzon';
+          titulo: string | null;
+          cuerpo: string;
+          ocultar_vista_previa: boolean;
+          programado_en: string;
+          recurrencia: string | null;
+          estado: 'borrador' | 'programado' | 'enviando' | 'enviado' | 'leido' | 'fallido';
+          intentos: number;
+          enviado_en: string | null;
+          leido_en: string | null;
+          creado_en: string;
+          eliminado_en: string | null;
+        };
+        Insert: {
+          id?: string;
+          relacion_id: string;
+          remitente_id: string;
+          destinatario_id: string;
+          tipo?: 'instantaneo' | 'programado' | 'recurrente' | 'buzon';
+          titulo?: string | null;
+          cuerpo: string;
+          ocultar_vista_previa?: boolean;
+          programado_en?: string;
+          recurrencia?: string | null;
+          estado?: 'borrador' | 'programado' | 'enviando' | 'enviado' | 'leido' | 'fallido';
+          intentos?: number;
+          enviado_en?: string | null;
+          leido_en?: string | null;
+          creado_en?: string;
+          eliminado_en?: string | null;
+        };
+        Update: {
+          titulo?: string | null;
+          cuerpo?: string;
+          ocultar_vista_previa?: boolean;
+          programado_en?: string;
+          recurrencia?: string | null;
+          estado?: 'borrador' | 'programado' | 'enviando' | 'enviado' | 'leido' | 'fallido';
+          intentos?: number;
+          enviado_en?: string | null;
+          leido_en?: string | null;
+          eliminado_en?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'mensajes_relacion_id_fkey';
+            columns: ['relacion_id'];
+            isOneToOne: false;
+            referencedRelation: 'relaciones';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      suscripciones_push: {
+        Row: {
+          id: string;
+          usuario_id: string;
+          endpoint: string;
+          p256dh: string;
+          auth: string;
+          agente_usuario: string | null;
+          creado_en: string;
+          actualizado_en: string;
+        };
+        Insert: {
+          id?: string;
+          usuario_id: string;
+          endpoint: string;
+          p256dh: string;
+          auth: string;
+          agente_usuario?: string | null;
+          creado_en?: string;
+          actualizado_en?: string;
+        };
+        Update: {
+          p256dh?: string;
+          auth?: string;
+          agente_usuario?: string | null;
+          actualizado_en?: string;
+        };
+        Relationships: [];
+      };
+      registro_notificaciones: {
+        Row: {
+          id: string;
+          tipo: 'mensaje' | 'hito' | 'calendario';
+          objetivo_id: string;
+          usuario_destino_id: string;
+          suscripcion_id: string | null;
+          estado: 'enviado' | 'fallido' | 'sin_suscripciones';
+          codigo_http: number | null;
+          error: string | null;
+          creado_en: string;
+        };
+        Insert: {
+          id?: string;
+          tipo: 'mensaje' | 'hito' | 'calendario';
+          objetivo_id: string;
+          usuario_destino_id: string;
+          suscripcion_id?: string | null;
+          estado: 'enviado' | 'fallido' | 'sin_suscripciones';
+          codigo_http?: number | null;
+          error?: string | null;
+          creado_en?: string;
+        };
+        Update: Record<string, never>;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: {
@@ -134,10 +248,28 @@ export interface BaseDatos {
         Args: { p_fecha_referencia?: string | null };
         Returns: number;
       };
+      programar_mensaje: {
+        Args: {
+          p_cuerpo: string;
+          p_tipo?: 'instantaneo' | 'programado' | 'recurrente' | 'buzon';
+          p_programado_en?: string | null;
+          p_ocultar_vista_previa?: boolean;
+          p_recurrencia?: string | null;
+          p_titulo?: string | null;
+        };
+        Returns: BaseDatos['public']['Tables']['mensajes']['Row'];
+      };
+      marcar_mensaje_leido: {
+        Args: { p_mensaje_id: string };
+        Returns: BaseDatos['public']['Tables']['mensajes']['Row'];
+      };
     };
     Enums: {
       modo_conteo_relacion: 'dia_0' | 'dia_1';
       tipo_hito: 'automatico' | 'personalizado';
+      tipo_mensaje: 'instantaneo' | 'programado' | 'recurrente' | 'buzon';
+      estado_mensaje: 'borrador' | 'programado' | 'enviando' | 'enviado' | 'leido' | 'fallido';
+      estado_notificacion: 'enviado' | 'fallido' | 'sin_suscripciones';
     };
     CompositeTypes: Record<string, never>;
   };

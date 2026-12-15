@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'bun:test';
 import {
   esquemaCrearHito,
+  esquemaCrearMensaje,
   esquemaCredencialesAcceso,
   esquemaRelacion,
   esquemaResumenContadorRpc,
+  esquemaSuscripcionPushEntrada,
 } from './esquemas';
 
 describe('Contratos base de AYDE', () => {
@@ -66,5 +68,39 @@ describe('Contratos base de AYDE', () => {
       porcentaje_progreso: '69.0',
     });
     expect(resumenValido.success).toBe(true);
+  });
+
+  it('valida la creación de mensajitos instantáneos, programados y recurrentes', () => {
+    const instantaneo = esquemaCrearMensaje.safeParse({
+      titulo: 'Buenos días',
+      cuerpo: 'Que tengas un día precioso.',
+      tipo: 'instantaneo',
+      ocultarVistaPrevia: true,
+    });
+    expect(instantaneo.success).toBe(true);
+
+    const programadoSinFecha = esquemaCrearMensaje.safeParse({
+      cuerpo: 'Mensaje futuro',
+      tipo: 'programado',
+    });
+    expect(programadoSinFecha.success).toBe(false);
+
+    const recurrenteValido = esquemaCrearMensaje.safeParse({
+      cuerpo: 'Recordatorio semanal',
+      tipo: 'recurrente',
+      programadoEn: '2026-12-20T14:00:00Z',
+      recurrencia: 'FREQ=WEEKLY;INTERVAL=1',
+    });
+    expect(recurrenteValido.success).toBe(true);
+  });
+
+  it('valida los datos de una suscripción Web Push', () => {
+    const valida = esquemaSuscripcionPushEntrada.safeParse({
+      endpoint: 'https://fcm.googleapis.com/fcm/send/abc123',
+      p256dh: 'BEl62iUYgUivxIkv69yViEuiBIa-Ib9-SkvMeAtA3LFgDzkrxZJjSgSnfckjBJuBkr3qBUYIHBQFLXYp5Nksh8U',
+      auth: 'tBHItJI5svbpez7KI4CCXg',
+      agenteUsuario: 'Safari iOS',
+    });
+    expect(valida.success).toBe(true);
   });
 });

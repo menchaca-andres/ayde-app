@@ -8,10 +8,14 @@ import { provideRouter, withViewTransitions } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { AdaptadorAutenticacionSupabase } from './datos/adaptador-autenticacion-supabase';
 import { AdaptadorHitosSupabase } from './datos/adaptador-hitos-supabase';
+import { AdaptadorMensajesSupabase } from './datos/adaptador-mensajes-supabase';
+import { AdaptadorNotificacionesSupabase } from './datos/adaptador-notificaciones-supabase';
 import { AdaptadorRelacionSupabase } from './datos/adaptador-relacion-supabase';
 import {
   REPOSITORIO_AUTENTICACION,
   REPOSITORIO_HITOS,
+  REPOSITORIO_MENSAJES,
+  REPOSITORIO_NOTIFICACIONES,
   REPOSITORIO_RELACION,
 } from './dominio/tokens-inyeccion';
 import { routes } from './app.routes';
@@ -36,6 +40,14 @@ export const appConfig: ApplicationConfig = {
     {
       provide: REPOSITORIO_HITOS,
       useExisting: AdaptadorHitosSupabase,
+    },
+    {
+      provide: REPOSITORIO_MENSAJES,
+      useExisting: AdaptadorMensajesSupabase,
+    },
+    {
+      provide: REPOSITORIO_NOTIFICACIONES,
+      useExisting: AdaptadorNotificacionesSupabase,
     },
   ],
 };

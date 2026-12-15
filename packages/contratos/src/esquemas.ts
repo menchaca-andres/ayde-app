@@ -61,3 +61,60 @@ export const esquemaResumenContadorRpc = z.object({
   porcentaje_progreso: z.coerce.number().min(0).max(100),
 });
 export type ResumenContadorRpc = z.infer<typeof esquemaResumenContadorRpc>;
+
+export const esquemaTipoMensaje = z.enum(['instantaneo', 'programado', 'recurrente', 'buzon']);
+export type TipoMensaje = z.infer<typeof esquemaTipoMensaje>;
+
+export const esquemaEstadoMensaje = z.enum([
+  'borrador',
+  'programado',
+  'enviando',
+  'enviado',
+  'leido',
+  'fallido',
+]);
+export type EstadoMensaje = z.infer<typeof esquemaEstadoMensaje>;
+
+export const esquemaCrearMensaje = z
+  .object({
+    titulo: z
+      .string()
+      .trim()
+      .max(100, 'El título no puede superar 100 caracteres.')
+      .nullable()
+      .optional(),
+    cuerpo: z
+      .string()
+      .trim()
+      .min(1, 'Escribe un mensajito antes de enviarlo.')
+      .max(2000, 'El mensajito no puede superar 2000 caracteres.'),
+    tipo: esquemaTipoMensaje.default('instantaneo'),
+    ocultarVistaPrevia: z.boolean().default(false),
+    programadoEn: z.string().datetime({ offset: true }).nullable().optional(),
+    recurrencia: z.string().trim().max(240).nullable().optional(),
+  })
+  .superRefine((datos, ctx) => {
+    if ((datos.tipo === 'programado' || datos.tipo === 'recurrente') && !datos.programadoEn) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['programadoEn'],
+        message: 'Elige fecha y hora para programar este mensajito.',
+      });
+    }
+    if (datos.tipo === 'recurrente' && !datos.recurrencia) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['recurrencia'],
+        message: 'Selecciona con qué frecuencia se repetirá el mensajito.',
+      });
+    }
+  });
+export type CrearMensajeEntrada = z.infer<typeof esquemaCrearMensaje>;
+
+export const esquemaSuscripcionPushEntrada = z.object({
+  endpoint: z.string().trim().url('El endpoint push debe ser una URL válida.').max(2048),
+  p256dh: z.string().trim().min(10).max(512),
+  auth: z.string().trim().min(10).max(256),
+  agenteUsuario: z.string().trim().max(300).nullable().optional(),
+});
+export type SuscripcionPushEntrada = z.infer<typeof esquemaSuscripcionPushEntrada>;
