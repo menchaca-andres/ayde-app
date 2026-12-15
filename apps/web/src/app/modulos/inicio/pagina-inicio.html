@@ -17,7 +17,7 @@
     </div>
 
     <div class="cabecera-derecha">
-      <figure class="emblema-ositos" aria-hidden="true">
+      <figure class="emblema-ositos" (click)="servicioTema.registrarToqueSecreto()">
         <img
           src="/imagenes/ositos-cabecera.jpg"
           alt="Bubu y Dudu compartiendo un frasco de luciérnagas"
@@ -217,7 +217,7 @@
     </a>
   </section>
 
-  <footer class="barra-calidad" aria-label="Calidad visual del fondo">
+  <footer class="barra-calidad" aria-label="Calidad visual y tema">
     <span class="texto-calidad">Fondo animado</span>
     <div class="botones-calidad">
       @for (nivel of nivelesCalidad; track nivel) {
@@ -228,6 +228,34 @@
           (click)="servicioTema.establecerCalidadGrafica(nivel)"
         >
           {{ nivel }}
+        </button>
+      }
+    </div>
+
+    <span class="texto-calidad">Estilo</span>
+    <div class="botones-calidad">
+      @for (tema of opcionesTema; track tema.id) {
+        <button
+          type="button"
+          class="chip-calidad"
+          [class.chip-calidad--activo]="servicioTema.temaActivo() === tema.id"
+          (click)="cambiarTema(tema.id)"
+        >
+          {{ tema.nombre }}
+        </button>
+      }
+    </div>
+
+    <span class="texto-calidad">Escena 3D</span>
+    <div class="botones-calidad">
+      @for (item of opcionesEscena; track item.id) {
+        <button
+          type="button"
+          class="chip-calidad"
+          [class.chip-calidad--activo]="escenario.escenaActiva() === item.id"
+          (click)="cambiarEscena(item.id)"
+        >
+          {{ item.nombre }}
         </button>
       }
     </div>

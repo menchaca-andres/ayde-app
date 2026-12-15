@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import type { CategoriaEventoCalendario } from '@ayde/contratos';
-import { CALIDADES_GRAFICAS } from '@ayde/tokens-diseno';
+import { CALIDADES_GRAFICAS, TEMAS, type IdentificadorTema } from '@ayde/tokens-diseno';
 import { IconoSf, type NombreIconoSf } from '../../compartido/icono-sf/icono-sf';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
+import type { IdentificadorEscena } from '../../graficos/registro';
 import { EstrategiaReusoPestanas } from '../../nucleo/estrategia-reuso-pestanas';
 import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
 import { ServicioCalendario } from '../../nucleo/servicio-calendario';
@@ -77,13 +78,19 @@ export class PaginaInicio {
   protected readonly servicioMensajes = inject(ServicioMensajes);
   protected readonly servicioPush = inject(ServicioNotificacionesPush);
   protected readonly servicioTema = inject(ServicioTema);
+  protected readonly escenario = inject(ServicioEscenario);
   private readonly servicioAutenticacion = inject(ServicioAutenticacion);
   private readonly reusoPestanas = inject(EstrategiaReusoPestanas);
-  private readonly escenario = inject(ServicioEscenario);
   private readonly enrutador = inject(Router);
 
   protected readonly Math = Math;
   protected readonly nivelesCalidad = CALIDADES_GRAFICAS;
+  protected readonly opcionesTema = Object.values(TEMAS);
+  protected readonly opcionesEscena: readonly { id: IdentificadorEscena; nombre: string }[] = [
+    { id: 'cielo-nocturno', nombre: 'Luciérnagas' },
+    { id: 'faroles', nombre: 'Faroles' },
+    { id: 'tulipanes', nombre: 'Tulipanes' },
+  ];
   protected readonly diasSemana = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
   protected readonly calendarioActual = construirMesActual();
 
@@ -122,7 +129,7 @@ export class PaginaInicio {
   );
 
   constructor() {
-    this.escenario.activarEscena('cielo-nocturno');
+    this.escenario.restaurarEscenaPreferida();
     void this.servicioContador.cargar();
     void this.servicioMensajes.cargar();
     void this.servicioCuentos.cargar();
@@ -166,6 +173,17 @@ export class PaginaInicio {
     })
       .format(fecha)
       .replace(/\./g, '');
+  }
+
+  protected cambiarTema(tema: IdentificadorTema): void {
+    this.servicioTema.establecerTema(tema);
+  }
+
+  protected cambiarEscena(escenaId: IdentificadorEscena): void {
+    if (this.servicioTema.calidadGrafica() === 'baja') {
+      this.servicioTema.establecerCalidadGrafica('media');
+    }
+    this.escenario.establecerEscenaPreferida(escenaId);
   }
 
   protected async cerrarSesion(): Promise<void> {

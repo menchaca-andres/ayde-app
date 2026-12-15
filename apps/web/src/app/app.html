@@ -10,5 +10,12 @@
     </aside>
   }
 
+  @if (servicioTema.avisoEasterEgg(); as mensajeSecreto) {
+    <aside class="aviso-secreto vidrio-liquido" role="status" aria-live="polite">
+      <span>{{ mensajeSecreto }}</span>
+      <button type="button" (click)="servicioTema.cerrarAvisoEasterEgg()">Cerrar</button>
+    </aside>
+  }
+
   <router-outlet />
 </div>

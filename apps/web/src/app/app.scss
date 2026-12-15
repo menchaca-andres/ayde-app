@@ -32,3 +32,31 @@
     cursor: pointer;
   }
 }
+
+.aviso-secreto {
+  position: fixed;
+  top: max(0.85rem, env(safe-area-inset-top));
+  inset-inline: 1rem;
+  z-index: 60;
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.86rem;
+  color: var(--crema);
+
+  button {
+    min-height: 34px;
+    padding: 0 0.75rem;
+    border: 1px solid #ffffff38;
+    border-radius: 999px;
+    background: #ffffff1f;
+    color: var(--crema);
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+}

@@ -13,6 +13,5 @@ import { ServicioTema } from './temas/servicio-tema';
 })
 export class App {
   protected readonly actualizacionPwa = inject(ServicioActualizacionPwa);
-  // Inicializa el servicio de tema y calidad gráfica desde el arranque.
   protected readonly servicioTema = inject(ServicioTema);
 }

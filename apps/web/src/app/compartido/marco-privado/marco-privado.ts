@@ -7,6 +7,8 @@ import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
 import { ServicioCuentos } from '../../nucleo/servicio-cuentos';
 import { ServicioMensajes } from '../../nucleo/servicio-mensajes';
 import { ServicioNotificacionesPush } from '../../nucleo/servicio-notificaciones-push';
+import { ServicioScrollEscritorio } from '../../nucleo/servicio-scroll-escritorio';
+import { ServicioTema } from '../../temas/servicio-tema';
 import { IconoSf, type NombreIconoSf } from '../icono-sf/icono-sf';
 
 interface EnlaceNavegacion {
@@ -60,12 +62,14 @@ const ENLACES_NAVEGACION: readonly EnlaceNavegacion[] = [
 })
 export class MarcoPrivado {
   protected readonly servicioMensajes = inject(ServicioMensajes);
+  protected readonly servicioTema = inject(ServicioTema);
   private readonly servicioAutenticacion = inject(ServicioAutenticacion);
   private readonly servicioContador = inject(ServicioContadorHitos);
   private readonly servicioCuentos = inject(ServicioCuentos);
   private readonly servicioCalendario = inject(ServicioCalendario);
   private readonly servicioPush = inject(ServicioNotificacionesPush);
   private readonly reusoPestanas = inject(EstrategiaReusoPestanas);
+  protected readonly scrollEscritorio = inject(ServicioScrollEscritorio);
   private readonly enrutador = inject(Router);
 
   protected readonly enlaces = ENLACES_NAVEGACION;
