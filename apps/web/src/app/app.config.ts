@@ -7,14 +7,18 @@ import {
 import { provideRouter, withViewTransitions } from '@angular/router';
 import { provideServiceWorker } from '@angular/service-worker';
 import { AdaptadorAutenticacionSupabase } from './datos/adaptador-autenticacion-supabase';
+import { AdaptadorCuentosSupabase } from './datos/adaptador-cuentos-supabase';
 import { AdaptadorHitosSupabase } from './datos/adaptador-hitos-supabase';
 import { AdaptadorMensajesSupabase } from './datos/adaptador-mensajes-supabase';
+import { AdaptadorMultimediaSupabase } from './datos/adaptador-multimedia-supabase';
 import { AdaptadorNotificacionesSupabase } from './datos/adaptador-notificaciones-supabase';
 import { AdaptadorRelacionSupabase } from './datos/adaptador-relacion-supabase';
 import {
   REPOSITORIO_AUTENTICACION,
+  REPOSITORIO_CUENTOS,
   REPOSITORIO_HITOS,
   REPOSITORIO_MENSAJES,
+  REPOSITORIO_MULTIMEDIA,
   REPOSITORIO_NOTIFICACIONES,
   REPOSITORIO_RELACION,
 } from './dominio/tokens-inyeccion';
@@ -48,6 +52,14 @@ export const appConfig: ApplicationConfig = {
     {
       provide: REPOSITORIO_NOTIFICACIONES,
       useExisting: AdaptadorNotificacionesSupabase,
+    },
+    {
+      provide: REPOSITORIO_CUENTOS,
+      useExisting: AdaptadorCuentosSupabase,
+    },
+    {
+      provide: REPOSITORIO_MULTIMEDIA,
+      useExisting: AdaptadorMultimediaSupabase,
     },
   ],
 };
