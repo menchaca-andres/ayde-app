@@ -1,4 +1,5 @@
 -- Datos ficticios exclusivos para desarrollo local (NUNCA incluir datos reales).
+-- Incluye columnas de texto vacio requeridas por GoTrue para signInWithPassword.
 
 INSERT INTO auth.users (
   instance_id,
@@ -8,6 +9,16 @@ INSERT INTO auth.users (
   email,
   encrypted_password,
   email_confirmed_at,
+  confirmation_token,
+  recovery_token,
+  email_change,
+  email_change_token_new,
+  email_change_token_current,
+  reauthentication_token,
+  phone_change,
+  phone_change_token,
+  is_sso_user,
+  is_anonymous,
   raw_app_meta_data,
   raw_user_meta_data,
   created_at,
@@ -22,6 +33,16 @@ VALUES
     'el@ejemplo.ayde',
     crypt('clave-local-ayde-123', gen_salt('bf')),
     now(),
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    false,
+    false,
     '{"provider":"email","providers":["email"]}',
     '{}',
     now(),
@@ -35,8 +56,51 @@ VALUES
     'ella@ejemplo.ayde',
     crypt('clave-local-ayde-123', gen_salt('bf')),
     now(),
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    false,
+    false,
     '{"provider":"email","providers":["email"]}',
     '{}',
+    now(),
+    now()
+  )
+ON CONFLICT (id) DO NOTHING;
+
+INSERT INTO auth.identities (
+  id,
+  user_id,
+  provider_id,
+  identity_data,
+  provider,
+  last_sign_in_at,
+  created_at,
+  updated_at
+)
+VALUES
+  (
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa11',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1',
+    '{"sub":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1","email":"el@ejemplo.ayde","email_verified":true}',
+    'email',
+    now(),
+    now(),
+    now()
+  ),
+  (
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa22',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2',
+    'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2',
+    '{"sub":"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2","email":"ella@ejemplo.ayde","email_verified":true}',
+    'email',
+    now(),
     now(),
     now()
   )
@@ -51,3 +115,6 @@ VALUES
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1', '11111111-1111-4111-8111-111111111111', 'Él (Prueba)', 'America/La_Paz'),
   ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2', '11111111-1111-4111-8111-111111111111', 'Ayde (Prueba)', 'America/La_Paz')
 ON CONFLICT (id) DO NOTHING;
+
+-- Genera automaticamente los hitos de prueba para que el contador tenga contenido desde el primer ingreso.
+SELECT public.verificar_hitos();
