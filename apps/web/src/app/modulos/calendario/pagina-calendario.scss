@@ -315,34 +315,15 @@
 
 .formulario-mision {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.85rem;
-}
-
-.campo-modal {
-  display: grid;
-  gap: 0.3rem;
-
-  span {
-    font-size: 0.8rem;
-    color: var(--texto-secundario);
-  }
-
-  input,
-  textarea,
-  select {
-    width: 100%;
-    padding: 0.62rem 0.8rem;
-    border-radius: 0.8rem;
-    border: 1px solid #ffffff33;
-    background: #0a162a80;
-    color: var(--crema);
-  }
 }
 
 .fila-doble {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.65rem;
+  min-width: 0;
 }
 
 .interruptor-dia {
