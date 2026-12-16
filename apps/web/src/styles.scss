@@ -23,17 +23,25 @@
 html {
   color-scheme: dark;
   accent-color: var(--rosa-tulipan);
+  background-color: #081226;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
 }
 
 html,
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--fondo-principal);
+  background-color: #081226;
+  background-image: var(--fondo-principal);
+  background-attachment: fixed;
   color: var(--texto-principal);
   font-family: var(--fuente-ui);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+  overflow-x: clip;
+  touch-action: manipulation;
 }
 
 button,
@@ -42,6 +50,13 @@ textarea,
 select {
   font: inherit;
   color: inherit;
+}
+
+/* Evita el auto-zoom de iOS Safari al enfocar cualquier campo (requiere >= 16px) */
+input,
+textarea,
+select {
+  font-size: 1rem;
 }
 
 input[type='date'],
@@ -108,7 +123,7 @@ input[type='datetime-local']::-webkit-date-and-time-value {
     margin: 0;
     background: transparent;
     color: var(--crema);
-    font-size: 0.96rem;
+    font-size: 1rem;
     line-height: 1.35;
     outline: none;
     text-align: left;
