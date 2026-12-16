@@ -1,0 +1,331 @@
+<main class="espacio-mensajes">
+  <!-- Panel izquierdo: Bandeja en Liquid Glass oscuro -->
+  <aside class="panel-bandeja vidrio-liquido" aria-label="Bandeja de mensajitos">
+    <header class="cabecera-bandeja">
+      <h1 class="titulo-bandeja">
+        <ayde-icono-sf nombre="correo" [tamano]="19" />
+        <span>Mensajitos</span>
+      </h1>
+      <input
+        type="search"
+        class="campo-buscar"
+        name="busqueda"
+        [ngModel]="busqueda()"
+        (ngModelChange)="busqueda.set($event)"
+        placeholder="Buscar..."
+        aria-label="Buscar mensajitos"
+      />
+    </header>
+
+    <nav class="filtros-bandeja" aria-label="Carpetas de mensajitos">
+      <button
+        type="button"
+        class="filtro-carpeta"
+        [class.filtro-carpeta--activo]="!mostrarRedactor() && pestana() === 'recibidos'"
+        (click)="cambiarPestana('recibidos')"
+      >
+        <ayde-icono-sf nombre="correo" [tamano]="16" />
+        <span>Recibidos ({{ servicioMensajes.recibidos().length }})</span>
+        @if (servicioMensajes.cantidadNoLeidos() > 0) {
+          <span class="insignia-sin-leer">{{ servicioMensajes.cantidadNoLeidos() }}</span>
+        }
+      </button>
+
+      <button
+        type="button"
+        class="filtro-carpeta"
+        [class.filtro-carpeta--activo]="!mostrarRedactor() && pestana() === 'programados'"
+        (click)="cambiarPestana('programados')"
+      >
+        <ayde-icono-sf nombre="calendario" [tamano]="16" />
+        <span>Programados</span>
+      </button>
+
+      <button
+        type="button"
+        class="filtro-carpeta"
+        [class.filtro-carpeta--activo]="!mostrarRedactor() && pestana() === 'enviados'"
+        (click)="cambiarPestana('enviados')"
+      >
+        <ayde-icono-sf nombre="avion" [tamano]="16" />
+        <span>Enviados</span>
+      </button>
+
+      <button
+        type="button"
+        class="filtro-carpeta"
+        [class.filtro-carpeta--activo]="mostrarRedactor()"
+        (click)="abrirRedactor()"
+      >
+        <ayde-icono-sf nombre="lapiz" [tamano]="16" />
+        <span>Escribir</span>
+      </button>
+    </nav>
+
+    <div class="lista-bandeja">
+      @if (mensajesVisibles().length === 0) {
+        <p class="vacio-bandeja">
+          {{
+            pestana() === 'recibidos'
+              ? 'Aún no hay mensajitos recibidos.'
+              : pestana() === 'programados'
+                ? 'No hay mensajitos programados pendientes.'
+                : 'Todavía no has enviado mensajitos.'
+          }}
+        </p>
+      } @else {
+        @for (mensaje of mensajesVisibles(); track mensaje.id) {
+          <button
+            type="button"
+            class="item-mensaje"
+            [class.item-mensaje--activo]="!mostrarRedactor() && mensajeAbierto()?.id === mensaje.id"
+            [class.item-mensaje--no-leido]="esNoLeido(mensaje)"
+            (click)="abrirMensaje(mensaje)"
+          >
+            <div class="fila-item">
+              <span class="titulo-item">{{ mensaje.titulo || 'Mensajito' }}</span>
+              <span class="fecha-item">{{ formatearFechaHora(mensaje.programadoEn) }}</span>
+            </div>
+            <p class="extracto-item">{{ mensaje.cuerpo }}</p>
+            @if (esNoLeido(mensaje)) {
+              <span class="etiqueta-nuevo">Nuevo</span>
+            }
+          </button>
+        }
+      }
+    </div>
+  </aside>
+
+  <!-- Panel derecho: Escritorio Liquid Glass + carta postal -->
+  <section class="panel-escritorio vidrio-liquido" aria-label="Lectura y envío de mensajitos">
+    <header class="barra-herramientas">
+      <div class="acciones-herramientas">
+        <button type="button" class="boton-herramienta" (click)="responderAbierto()">
+          <ayde-icono-sf nombre="responder" [tamano]="15" />
+          <span>Responder</span>
+        </button>
+
+        @if (servicioPush.estado() === 'disponible') {
+          <button
+            type="button"
+            class="boton-herramienta"
+            [disabled]="servicioPush.procesando()"
+            (click)="servicioPush.activarEnEsteDispositivo()"
+          >
+            <ayde-icono-sf nombre="campana" [tamano]="15" />
+            <span>{{ servicioPush.procesando() ? 'Activando...' : 'Activar avisos' }}</span>
+          </button>
+        } @else if (servicioPush.estaActivado()) {
+          <button
+            type="button"
+            class="boton-herramienta"
+            (click)="servicioPush.desactivarEnEsteDispositivo()"
+          >
+            <ayde-icono-sf nombre="campana" [tamano]="15" />
+            <span>Avisos activos</span>
+          </button>
+        }
+      </div>
+
+      @if (proximoProgramado(); as programado) {
+        <p class="texto-programado">
+          <ayde-icono-sf nombre="contador" [tamano]="14" />
+          <span>Próximo: {{ formatearFechaHora(programado.programadoEn) }}</span>
+        </p>
+      }
+    </header>
+
+    @if (servicioPush.estado() === 'requiere-instalacion-ios') {
+      <p class="banner-ios">
+        En iPhone: pulsa <strong>Compartir</strong> y elige
+        <strong>Añadir a pantalla de inicio</strong> para activar los avisos push.
+      </p>
+    } @else if (servicioPush.aviso(); as avisoPush) {
+      <p class="banner-ios" aria-live="polite">{{ avisoPush }}</p>
+    }
+
+    @if (avisoExito(); as exito) {
+      <p class="banner-exito" aria-live="polite">{{ exito }}</p>
+    }
+
+    <div class="lienzo-postal">
+      @if (mostrarRedactor()) {
+        <form class="hoja-redactor" (ngSubmit)="enviarMensajito()" novalidate>
+          <span class="cinta-washi" aria-hidden="true"></span>
+
+          <div class="cabecera-redactor">
+            <h2>Nuevo mensajito</h2>
+            <button type="button" class="boton-cerrar" (click)="cerrarRedactor()">Cancelar</button>
+          </div>
+
+          <div class="selector-modo" role="group" aria-label="Tipo de envío">
+            <button
+              type="button"
+              class="chip-modo"
+              [class.chip-modo--activo]="tipo() === 'instantaneo'"
+              (click)="seleccionarTipo('instantaneo')"
+            >
+              Enviar ahora
+            </button>
+            <button
+              type="button"
+              class="chip-modo"
+              [class.chip-modo--activo]="tipo() === 'programado'"
+              (click)="seleccionarTipo('programado')"
+            >
+              Programar
+            </button>
+            <button
+              type="button"
+              class="chip-modo"
+              [class.chip-modo--activo]="tipo() === 'recurrente'"
+              (click)="seleccionarTipo('recurrente')"
+            >
+              Repetir
+            </button>
+          </div>
+
+          <label class="campo-postal">
+            <span>Título opcional</span>
+            <input
+              type="text"
+              name="titulo"
+              maxlength="100"
+              [ngModel]="titulo()"
+              (ngModelChange)="titulo.set($event)"
+              placeholder="Ej. Buenos días"
+            />
+          </label>
+
+          <label class="campo-postal">
+            <span>Tu mensajito</span>
+            <textarea
+              name="cuerpo"
+              rows="5"
+              maxlength="2000"
+              required
+              [ngModel]="cuerpo()"
+              (ngModelChange)="cuerpo.set($event)"
+              placeholder="Escribe una nota con cariño..."
+            ></textarea>
+          </label>
+
+          @if (tipo() === 'programado' || tipo() === 'recurrente') {
+            <div class="fila-programacion">
+              <label class="campo-postal">
+                <span>Fecha y hora (tu hora local)</span>
+                <input
+                  type="datetime-local"
+                  name="fechaHoraLocal"
+                  [ngModel]="fechaHoraLocal()"
+                  (ngModelChange)="fechaHoraLocal.set($event)"
+                />
+              </label>
+
+              @if (tipo() === 'recurrente') {
+                <label class="campo-postal">
+                  <span>Frecuencia</span>
+                  <select
+                    name="recurrencia"
+                    [ngModel]="recurrencia()"
+                    (ngModelChange)="recurrencia.set($event)"
+                  >
+                    @for (opcion of opcionesFrecuencia; track opcion.valor) {
+                      <option [value]="opcion.valor">{{ opcion.etiqueta }}</option>
+                    }
+                  </select>
+                </label>
+              }
+            </div>
+          }
+
+          <label class="casilla-privacidad">
+            <input
+              type="checkbox"
+              name="ocultarVistaPrevia"
+              [ngModel]="ocultarVistaPrevia()"
+              (ngModelChange)="ocultarVistaPrevia.set($event)"
+            />
+            <span>Ocultar el texto en la pantalla de bloqueo</span>
+          </label>
+
+          @if (errorFormulario(); as error) {
+            <p class="mensaje-error" role="alert">{{ error }}</p>
+          }
+
+          <div class="envoltura-bubu-enviar">
+            <ayde-boton-bubu
+              tipo="submit"
+              [compacto]="true"
+              [etiqueta]="tipo() === 'instantaneo' ? 'Enviar mensajito' : 'Programar mensajito'"
+            />
+          </div>
+        </form>
+      } @else if (mensajeAbierto(); as carta) {
+        <article class="carta-abierta" aria-label="Carta postal abierta">
+          <span class="cinta-washi" aria-hidden="true"></span>
+
+          <header class="cabecera-carta">
+            <div>
+              <p class="meta-carta">{{ formatearFechaHora(carta.programadoEn) }}</p>
+              <h2 class="titulo-carta">{{ carta.titulo || 'Para ti' }}</h2>
+            </div>
+
+            <div class="sello-postal" aria-hidden="true">
+              <svg width="46" height="24" viewBox="0 0 46 24" fill="none">
+                <path d="M2 6C10 2 18 10 26 6C34 2 40 8 44 6" stroke="currentColor" stroke-width="1.2" />
+                <path d="M2 12C10 8 18 16 26 12C34 8 40 14 44 12" stroke="currentColor" stroke-width="1.2" />
+                <path d="M2 18C10 14 18 22 26 18C34 14 40 20 44 18" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+              <span class="estampilla">
+                <ayde-icono-sf nombre="corazon" [tamano]="16" />
+              </span>
+            </div>
+          </header>
+
+          <p class="cuerpo-carta">{{ carta.cuerpo }}</p>
+
+          <footer class="pie-carta">
+            <span class="estado-carta">
+              {{ etiquetaEstado(carta.estado) }}
+              @if (carta.ocultarVistaPrevia) {
+                · Vista previa privada
+              }
+            </span>
+
+            <div class="acciones-pie-carta">
+              @if (esMioElAbierto()) {
+                <button type="button" class="boton-eliminar" (click)="eliminarMensajeAbierto()">
+                  Eliminar
+                </button>
+              }
+              <ayde-icono-sf nombre="corazon" [tamano]="18" />
+            </div>
+          </footer>
+        </article>
+
+        <div class="cta-escribir-bubu">
+          <ayde-boton-bubu
+            [compacto]="true"
+            etiqueta="Enviar mensajito"
+            (pulsado)="abrirRedactor()"
+          />
+        </div>
+      } @else {
+        <div class="carta-abierta carta-vacia">
+          <span class="cinta-washi" aria-hidden="true"></span>
+          <p class="cuerpo-carta">
+            Elige un mensajito de la bandeja o escribe una nueva nota para sorprender a tu pareja.
+          </p>
+          <div class="cta-escribir-bubu">
+            <ayde-boton-bubu
+              [compacto]="true"
+              etiqueta="Escribir mensajito"
+              (pulsado)="abrirRedactor()"
+            />
+          </div>
+        </div>
+      }
+    </div>
+  </section>
+</main>

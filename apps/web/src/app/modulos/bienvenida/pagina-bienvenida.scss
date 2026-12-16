@@ -1,0 +1,162 @@
+.contenedor-bienvenida {
+  min-height: 100dvh;
+  max-width: 40rem;
+  margin-inline: auto;
+  padding: max(2.25rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1.6rem;
+  text-align: center;
+}
+
+.encabezado {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.titulo-metalico {
+  margin: 0;
+  font-family: var(--fuente-ui);
+  font-size: clamp(2.8rem, 10vw, 4.6rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(205, 228, 255, 0.34) 48%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.72);
+  filter: drop-shadow(0 8px 26px rgba(145, 194, 255, 0.42));
+}
+
+.linea-significados {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 1rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--azul-cielo);
+}
+
+.indicacion {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.94rem;
+}
+
+.fila-letras {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.boton-letra {
+  min-height: 4.5rem;
+  border-radius: 1.35rem;
+  color: var(--crema);
+  display: grid;
+  place-items: center;
+  position: relative;
+  cursor: pointer;
+  transition: transform var(--transicion-rapida), border-color var(--transicion-rapida);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--brillo-vidrio);
+  }
+
+  &--activa {
+    border-color: var(--miel-luciernaga);
+    background: rgba(245, 208, 138, 0.16);
+  }
+
+  &--descubierta .trazo-estado {
+    opacity: 1;
+    background: var(--miel-luciernaga);
+  }
+}
+
+.glifo {
+  font-family: var(--fuente-cuento);
+  font-size: 1.85rem;
+  font-weight: 500;
+}
+
+.trazo-estado {
+  position: absolute;
+  bottom: 0.55rem;
+  width: 1.4rem;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--borde-vidrio);
+  opacity: 0.45;
+}
+
+.zona-dedicatoria {
+  width: 100%;
+  min-height: 8.5rem;
+  display: grid;
+  align-items: center;
+}
+
+.etiqueta-letra {
+  margin: 0 0 0.45rem;
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--miel-luciernaga);
+}
+
+.dedicatoria {
+  margin: 0;
+  font-family: var(--fuente-cuento);
+  font-size: 1.18rem;
+  font-style: italic;
+  line-height: 1.55;
+  color: var(--crema);
+}
+
+.vineta-ositos {
+  margin: 0 auto;
+  width: min(100%, 24rem);
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radio-lg);
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 90% 86% at 50% 56%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 86% at 50% 56%, #000 62%, transparent 100%);
+}
+
+.imagen-ositos {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 60%;
+  display: block;
+}
+
+.acciones {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.envoltura-bubu {
+  width: min(100%, 19rem);
+  padding-top: 0.65rem;
+}
+
+.pie-instalable {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--texto-atenuado);
+}

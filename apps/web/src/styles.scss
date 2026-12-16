@@ -1,0 +1,203 @@
+@font-face {
+  font-family: 'Bitcount Grid Double';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fuentes/bitcount-grid-double-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Chewy';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fuentes/chewy-latin.woff2') format('woff2');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--fondo-principal);
+  color: var(--texto-principal);
+  font-family: var(--fuente-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--azul-cielo);
+  outline-offset: 3px;
+}
+
+.vidrio-liquido {
+  background: var(--superficie-vidrio);
+  border: 1px solid var(--borde-vidrio);
+  box-shadow: var(--sombra-vidrio);
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+}
+
+[data-calidad-grafica='media'] .vidrio-liquido,
+[data-calidad-grafica='baja'] .vidrio-liquido {
+  background: var(--superficie-vidrio-ligera);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.cinta-washi {
+  position: absolute;
+  top: -0.68rem;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 5.8rem;
+  height: 1.5rem;
+  background: rgba(216, 197, 158, 0.78);
+  border-inline: 1px dashed rgba(124, 92, 71, 0.25);
+  box-shadow: 0 2px 6px rgba(10, 16, 30, 0.14);
+}
+
+.sello-postal {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: #a8957c;
+}
+
+.estampilla {
+  width: 2.35rem;
+  height: 2.65rem;
+  border: 2px dotted #c9b597;
+  border-radius: 0.25rem;
+  background: #f5e9d2;
+  color: #b57b5b;
+  display: grid;
+  place-items: center;
+}
+
+/* Temas visuales y tipográficos bajo demanda (Fase 5) */
+[data-tema='divertido'] {
+  --fondo-principal: radial-gradient(circle at 22% 0%, #3a2368 0%, #1c1944 52%, #11132e 100%);
+  --azul-cielo: #d2a4ff;
+  --rosa-tulipan: #ff7cc8;
+  --borde-vidrio: rgba(220, 186, 255, 0.34);
+
+  h1:not(.marca-vidrio),
+  h2,
+  .nombre-marca {
+    font-family: 'Fredoka', var(--fuente-ui) !important;
+    letter-spacing: 0.01em;
+  }
+}
+
+[data-tema='arcade'] {
+  --fondo-principal: radial-gradient(circle at 50% 0%, #102a5c 0%, #091533 55%, #050a1c 100%);
+  --azul-cielo: #47e6ff;
+  --rosa-tulipan: #ffd84d;
+  --borde-vidrio: rgba(71, 230, 255, 0.38);
+
+  h1:not(.marca-vidrio),
+  h2,
+  .nombre-marca {
+    font-family: 'Bungee', 'Press Start 2P', var(--fuente-ui) !important;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Easter egg: Modo Kuromi */
+[data-modo-kuromi='activo'] {
+  --fondo-principal: radial-gradient(circle at 20% 0%, #3a1c68 0%, #1d1035 55%, #110820 100%);
+  --azul-profundo: #241242;
+  --azul-cielo: #c29bff;
+  --rosa-tulipan: #ff72b6;
+  --borde-vidrio: rgba(210, 172, 255, 0.34);
+  --superficie-vidrio: linear-gradient(
+    145deg,
+    rgba(122, 60, 255, 0.24) 0%,
+    rgba(30, 14, 58, 0.56) 100%
+  );
+}
+
+/* Tipografía metálica estilo videojuego (§8.3.6) */
+.titulo-metal {
+  font-family: var(--fuente-titulo-tema, var(--fuente-titulo, var(--fuente-ui)));
+  background: linear-gradient(180deg, #fff 0%, #c8d2e8 45%, #657291 52%, #eef2ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 2px #0d1428;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 #0d1428);
+}
+
+/* CSS Scroll-Driven Animations (hilo del compositor, mejora progresiva pura) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes ayde-revelar-bloque {
+      from {
+        opacity: 0.2;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .revelar-scroll {
+      animation: ayde-revelar-bloque auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    @keyframes ayde-progreso-lectura {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .barra-progreso-scroll {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 45;
+      pointer-events: none;
+      background: linear-gradient(90deg, var(--azul-cielo), var(--rosa-tulipan));
+      transform-origin: 0 50%;
+      animation: ayde-progreso-lectura auto linear;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

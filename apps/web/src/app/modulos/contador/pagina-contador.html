@@ -1,0 +1,184 @@
+<main class="pagina-contador">
+  @if (resumenVisible(); as resumen) {
+    <section class="portada-contador-hero" aria-label="Portada del tiempo juntos">
+      <img
+        class="imagen-portada"
+        src="/imagenes/portada-contador.jpg"
+        alt="Dudu y Bubu abrazando sus peluches bajo el cielo crepuscular"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <div class="velo-portada" aria-hidden="true"></div>
+
+      <div class="superposicion-portada">
+        <p class="rango-fechas">{{ rangoFechas() }}</p>
+        <p class="cifra-principal">
+          <span class="numero-dias">{{ resumen.diasTotales }}</span>
+          <span class="unidad-dias">días</span>
+        </p>
+        <p class="etiqueta-dias">
+          {{ resumen.diasTotales === 1 ? 'día caminando juntos' : 'días caminando juntos' }}
+        </p>
+      </div>
+    </section>
+
+    <div class="contenido-contador">
+      <ayde-tarjeta-vidrio>
+        <section class="resumen-progreso" aria-label="Desglose y próximo hito">
+          <div class="desglose">
+            <div class="celda-tiempo">
+              <span class="valor">{{ resumen.anios }}</span>
+              <span class="unidad">{{ resumen.anios === 1 ? 'año' : 'años' }}</span>
+            </div>
+            <div class="celda-tiempo">
+              <span class="valor">{{ resumen.meses }}</span>
+              <span class="unidad">{{ resumen.meses === 1 ? 'mes' : 'meses' }}</span>
+            </div>
+            <div class="celda-tiempo">
+              <span class="valor">{{ resumen.diasRestantes }}</span>
+              <span class="unidad">{{ resumen.diasRestantes === 1 ? 'día' : 'días' }}</span>
+            </div>
+          </div>
+
+          <div class="progreso-bloque">
+            <div class="progreso-encabezado">
+              <span>Próximo momento: {{ resumen.proximoHitoTitulo }}</span>
+              <span>{{ resumen.porcentajeProgreso }}%</span>
+            </div>
+            <div
+              class="barra-fondo"
+              role="progressbar"
+              [attr.aria-valuenow]="resumen.porcentajeProgreso"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
+              <div class="barra-relleno" [style.width.%]="resumen.porcentajeProgreso"></div>
+            </div>
+            <p class="faltantes">
+              Faltan {{ Math.max(0, resumen.proximoHitoDias - resumen.diasTotales) }} días
+            </p>
+          </div>
+        </section>
+      </ayde-tarjeta-vidrio>
+
+      <section class="seccion-recuerdos">
+        <div class="cabecera-seccion">
+          <h2>Nuestros recuerdos y fechas</h2>
+          <ayde-boton-dudu
+            [etiqueta]="mostrarFormulario() ? 'Cancelar' : 'Guardar recuerdo'"
+            [icono]="mostrarFormulario() ? 'corazon' : 'mas'"
+            (pulsado)="alternarFormulario()"
+          />
+        </div>
+
+        @if (avisoExito()) {
+          <p class="aviso-exito" role="status">{{ avisoExito() }}</p>
+        }
+
+        @if (mostrarFormulario()) {
+          <ayde-tarjeta-vidrio>
+            <form class="formulario-hito" (ngSubmit)="guardarRecuerdo()" novalidate>
+              <div class="campo">
+                <label for="titulo-recuerdo">Título del momento</label>
+                <input
+                  id="titulo-recuerdo"
+                  name="titulo"
+                  type="text"
+                  maxlength="120"
+                  required
+                  [ngModel]="titulo()"
+                  (ngModelChange)="titulo.set($event)"
+                  placeholder="Ej. Nuestro primer viaje"
+                />
+              </div>
+
+              <div class="campo">
+                <label for="descripcion-recuerdo">Nota breve (opcional)</label>
+                <textarea
+                  id="descripcion-recuerdo"
+                  name="descripcion"
+                  rows="2"
+                  maxlength="400"
+                  [ngModel]="descripcion()"
+                  (ngModelChange)="descripcion.set($event)"
+                  placeholder="Un detalle que no queremos olvidar..."
+                ></textarea>
+              </div>
+
+              <div class="campo">
+                <label for="fecha-recuerdo">Fecha (opcional)</label>
+                <input
+                  id="fecha-recuerdo"
+                  name="fechaObjetivo"
+                  type="date"
+                  [ngModel]="fechaObjetivo()"
+                  (ngModelChange)="fechaObjetivo.set($event)"
+                />
+              </div>
+
+              <fieldset class="selector-iconos">
+                <legend>Símbolo</legend>
+                <div class="lista-iconos">
+                  @for (opcion of opcionesIcono; track opcion.id) {
+                    <button
+                      type="button"
+                      class="chip-icono"
+                      [class.chip-icono--activo]="iconoSeleccionado() === opcion.id"
+                      (click)="iconoSeleccionado.set(opcion.id)"
+                    >
+                      <ayde-icono-sf [nombre]="opcion.id" [tamano]="15" />
+                      <span>{{ opcion.etiqueta }}</span>
+                    </button>
+                  }
+                </div>
+              </fieldset>
+
+              @if (errorFormulario()) {
+                <p class="mensaje-error" role="alert">{{ errorFormulario() }}</p>
+              }
+
+              <button type="submit" class="boton-guardar">Guardar momento especial</button>
+            </form>
+          </ayde-tarjeta-vidrio>
+        }
+
+        @if (servicioContador.hitos().length === 0) {
+          <ayde-tarjeta-vidrio>
+            <p class="estado-vacio">
+              Aquí aparecerán nuestros aniversarios, mesiversarios y cada recuerdo que guardemos juntos.
+            </p>
+          </ayde-tarjeta-vidrio>
+        } @else {
+          <ul class="lista-hitos">
+            @for (hito of servicioContador.hitos(); track hito.id) {
+              <li>
+                <ayde-tarjeta-vidrio>
+                  <article class="tarjeta-hito">
+                    <div class="emblema" aria-hidden="true">
+                      <ayde-icono-sf [nombre]="iconoHito(hito.icono)" [tamano]="20" />
+                    </div>
+
+                    <div class="contenido-hito">
+                      <div class="fila-titulo-hito">
+                        <h3>{{ hito.titulo }}</h3>
+                        <span class="insignia-estado">
+                          {{ hito.desbloqueadoEn ? 'Vivido' : 'Próximo' }}
+                        </span>
+                      </div>
+                      @if (hito.descripcion) {
+                        <p class="descripcion-hito">{{ hito.descripcion }}</p>
+                      }
+                      @if (hito.fechaObjetivo) {
+                        <p class="fecha-hito">{{ formatearFecha(hito.fechaObjetivo) }}</p>
+                      }
+                    </div>
+                  </article>
+                </ayde-tarjeta-vidrio>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  }
+</main>

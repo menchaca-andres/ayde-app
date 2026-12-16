@@ -1,0 +1,66 @@
+<main class="contenedor-bienvenida">
+  <header class="encabezado">
+    <h1 class="titulo-metalico">A · Y · D · E</h1>
+    <p class="linea-significados">
+      @for (item of significados; track item.letra) {
+        <span>{{ item.letra }} · {{ item.palabra }}</span>
+      }
+    </p>
+    <p class="indicacion">
+      @if (todasDescubiertas()) {
+        Nuestro espacio privado · Hola, Ayde &amp; Él
+      } @else {
+        Toca cada letra para leer lo que guarda ({{ descubiertas().size }} de 4)
+      }
+    </p>
+  </header>
+
+  <section class="fila-letras" aria-label="Letras de AYDE">
+    @for (item of significados; track item.letra) {
+      <button
+        type="button"
+        class="boton-letra vidrio-liquido"
+        [class.boton-letra--activa]="letraSeleccionada()?.letra === item.letra"
+        [class.boton-letra--descubierta]="estaDescubierta(item.letra)"
+        [attr.aria-pressed]="letraSeleccionada()?.letra === item.letra"
+        [attr.aria-label]="
+          'Letra ' +
+          item.letra +
+          ': ' +
+          (estaDescubierta(item.letra) ? item.palabra : 'tocar para revelar')
+        "
+        (click)="seleccionarLetra(item, $event)"
+      >
+        <span class="glifo">{{ item.letra }}</span>
+        <span class="trazo-estado" aria-hidden="true"></span>
+      </button>
+    }
+  </section>
+
+  <div class="zona-dedicatoria" aria-live="polite">
+    @if (letraSeleccionada(); as actual) {
+      <ayde-tarjeta-vidrio>
+        <p class="etiqueta-letra">{{ actual.letra }} · {{ actual.palabra }}</p>
+        <p class="dedicatoria">“{{ actual.dedicatoria }}”</p>
+      </ayde-tarjeta-vidrio>
+    } @else {
+      <figure class="vineta-ositos">
+        <img
+          src="/imagenes/ositos-farol.jpg"
+          alt="Bubu y Dudu sentados juntos con un farol de luciérnagas bajo las estrellas"
+          class="imagen-ositos"
+        />
+      </figure>
+    }
+  </div>
+
+  <footer class="acciones">
+    <div class="envoltura-bubu">
+      <ayde-boton-bubu
+        [etiqueta]="todasDescubiertas() ? 'Entrar' : 'Entrar'"
+        (pulsado)="continuarAlInicio()"
+      />
+    </div>
+    <p class="pie-instalable">Nuestro espacio privado · Ayde &amp; Él</p>
+  </footer>
+</main>

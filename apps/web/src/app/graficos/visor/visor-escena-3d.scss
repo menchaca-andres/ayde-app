@@ -1,0 +1,45 @@
+.diorama-3d {
+  margin: 0;
+  border-radius: 1.05rem;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: radial-gradient(circle at 50% 15%, #24386e 0%, #101b3a 68%, #091026 100%);
+  box-shadow: 0 14px 32px rgba(9, 16, 38, 0.32);
+  cursor: pointer;
+}
+
+.escenario-diorama {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.lienzo-diorama,
+.respaldo-diorama {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.respaldo-diorama {
+  background:
+    radial-gradient(4px 4px at 22% 30%, rgba(255, 224, 152, 0.9), transparent 70%),
+    radial-gradient(5px 5px at 74% 38%, rgba(255, 143, 184, 0.85), transparent 70%),
+    radial-gradient(4px 4px at 48% 68%, rgba(164, 212, 255, 0.8), transparent 70%);
+}
+
+.pie-diorama {
+  padding: 0.55rem 0.85rem;
+  background: rgba(8, 15, 34, 0.72);
+  color: rgba(240, 245, 255, 0.88);
+  font-size: 0.78rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pista-toque {
+  color: var(--azul-cielo);
+  font-size: 0.74rem;
+}

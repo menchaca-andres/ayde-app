@@ -1,0 +1,407 @@
+.contenedor-bento {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: max(1.35rem, env(safe-area-inset-top)) clamp(1rem, 3vw, 1.75rem) 2rem;
+  display: grid;
+  gap: 1.35rem;
+}
+
+.cabecera-dashboard,
+.encabezado-tarjeta,
+.encabezado-postal,
+.pie-postal,
+.barra-calidad {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.cabecera-dashboard,
+.barra-calidad {
+  flex-wrap: wrap;
+}
+
+.saludo-bloque,
+.rejilla-bento,
+.progreso-bento,
+.texto-cuentos,
+.mini-mes,
+.nota-interna {
+  display: grid;
+}
+
+.saludo-bloque {
+  gap: 0.2rem;
+}
+
+.saludo-titulo {
+  margin: 0;
+  font-size: clamp(1.55rem, 3.6vw, 2.15rem);
+  font-weight: 600;
+  color: var(--crema);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.saludo-subtitulo,
+.subtexto-bento,
+.subtexto-cuentos,
+.remitente-postal,
+.cita-postal,
+.capitulo-titulo,
+.nombre-mes {
+  margin: 0;
+}
+
+.saludo-subtitulo {
+  font-size: 0.94rem;
+  color: var(--texto-secundario);
+}
+
+.rango-fechas {
+  margin: 0.15rem 0 0;
+  font-family: var(--fuente-contador);
+  font-size: 0.96rem;
+  color: var(--miel-luciernaga);
+  letter-spacing: 0.04em;
+}
+
+.cabecera-derecha,
+.acciones-movil,
+.cifra-bento,
+.botones-calidad {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.emblema-ositos {
+  margin: 0;
+  width: 9.5rem;
+  height: 5.2rem;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 56%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 88% at 50% 56%, #000 62%, transparent 100%);
+}
+
+.imagen-emblema {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  display: block;
+}
+
+.boton-icono-movil {
+  width: var(--area-tactil-minima);
+  height: var(--area-tactil-minima);
+  border-radius: 1rem;
+  color: var(--crema);
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.rejilla-bento {
+  gap: 1.25rem;
+}
+
+.tarjeta-bento {
+  position: relative;
+  padding: 1.35rem 1.45rem;
+  border-radius: 1.65rem;
+  color: var(--crema);
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  transition: transform var(--transicion-rapida), border-color var(--transicion-rapida);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--brillo-vidrio);
+  }
+}
+
+.encabezado-tarjeta h2,
+.titulo-postal h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.encabezado-tarjeta {
+  color: var(--texto-secundario);
+
+  h2 {
+    color: var(--crema);
+  }
+
+  &--claro,
+  &--claro h2 {
+    color: #20314b;
+  }
+}
+
+.numero-bitcount {
+  font-family: var(--fuente-contador);
+  font-size: clamp(3rem, 7vw, 4.1rem);
+  line-height: 0.95;
+  color: var(--crema);
+}
+
+.etiqueta-dias {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  color: var(--texto-secundario);
+}
+
+.progreso-bento {
+  gap: 0.45rem;
+}
+
+.subtexto-bento,
+.texto-calidad {
+  font-size: 0.84rem;
+  color: var(--texto-atenuado);
+  line-height: 1.45;
+}
+
+.barra-bento {
+  height: 0.46rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 2px rgba(4, 10, 24, 0.35);
+  overflow: hidden;
+}
+
+.relleno-bento {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--rosa-tulipan) 0%, #fff1cc 100%);
+  box-shadow: 0 0 12px rgba(245, 208, 138, 0.55);
+}
+
+.rejilla-logros {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.ficha-vidrio {
+  padding: 0.65rem 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(160, 198, 240, 0.08) 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42);
+  color: var(--crema);
+  font-size: 0.74rem;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.tarjeta-postal {
+  background: linear-gradient(180deg, #fdf6e8 0%, var(--papel-postal) 100%);
+  color: var(--tinta-postal);
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.9),
+    0 22px 46px rgba(4, 10, 24, 0.44);
+}
+
+.nota-interna {
+  gap: 0.4rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  background: rgba(255, 253, 248, 0.7);
+  border: 1px solid rgba(196, 174, 138, 0.35);
+}
+
+.remitente-postal {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #7c5c47;
+}
+
+.cita-postal {
+  font-family: var(--fuente-cuento);
+  font-size: 1.1rem;
+  font-style: italic;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pie-postal {
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: #7c5c47;
+}
+
+.tarjeta-cuentos {
+  overflow: hidden;
+  background: #f5efe6;
+  color: #20314b;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.88),
+    0 22px 46px rgba(4, 10, 24, 0.42);
+}
+
+.fondo-cuentos,
+.velo-cuentos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.fondo-cuentos {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.velo-cuentos {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 244, 238, 0.96) 0%,
+    rgba(248, 244, 238, 0.86) 44%,
+    rgba(248, 244, 238, 0.12) 100%
+  );
+}
+
+.capa-cuentos {
+  position: relative;
+  z-index: 1;
+}
+
+.texto-cuentos {
+  max-width: 19rem;
+  gap: 0.45rem;
+}
+
+.capitulo-titulo {
+  font-family: var(--fuente-cuento);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.subtexto-cuentos {
+  font-size: 0.84rem;
+  color: #3a4960;
+  line-height: 1.45;
+}
+
+.etiqueta-cuentos {
+  justify-self: start;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(32, 49, 75, 0.12);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #20314b;
+}
+
+.cuerpo-calendario {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.mini-mes {
+  gap: 0.3rem;
+}
+
+.nombre-mes {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--azul-cielo);
+}
+
+.grid-semana,
+.grid-dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  text-align: center;
+  gap: 0.12rem;
+}
+
+.grid-semana {
+  font-size: 0.65rem;
+  color: var(--texto-atenuado);
+}
+
+.celda-dia {
+  font-size: 0.72rem;
+  line-height: 1.48rem;
+  color: var(--texto-secundario);
+  border-radius: 50%;
+
+  &--hoy {
+    background: var(--crema);
+    color: var(--tinta-oscura);
+    font-weight: 700;
+  }
+}
+
+.fichas-calendario {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.barra-push-mini {
+  margin-top: auto;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  color: var(--crema);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.chip-calidad {
+  min-height: var(--area-tactil-minima);
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--borde-vidrio);
+  background: transparent;
+  color: var(--texto-atenuado);
+  text-transform: capitalize;
+  font-size: 0.84rem;
+  cursor: pointer;
+
+  &--activo {
+    border-color: var(--miel-luciernaga);
+    background: rgba(245, 208, 138, 0.16);
+    color: var(--crema);
+  }
+}
+
+@media (min-width: 860px) {
+  .acciones-movil {
+    display: none;
+  }
+
+  .rejilla-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

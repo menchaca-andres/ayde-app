@@ -1,0 +1,48 @@
+{
+  "$schema": "../../node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "assetGroups": [
+    {
+      "name": "app",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/index.html",
+          "/manifest.webmanifest",
+          "/*.css",
+          "/*.js"
+        ]
+      }
+    },
+    {
+      "name": "recursos-estaticos",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/iconos/**",
+          "/**/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2)"
+        ]
+      }
+    }
+  ],
+  "dataGroups": [
+    {
+      "name": "datos-ayde-frescos",
+      "urls": [
+        "https://*.supabase.co/rest/v1/relaciones*",
+        "https://*.supabase.co/rest/v1/hitos*",
+        "https://*.supabase.co/rest/v1/mensajes*",
+        "https://*.supabase.co/rest/v1/cuentos*",
+        "https://*.supabase.co/rest/v1/capitulos_cuento*",
+        "https://*.supabase.co/rest/v1/eventos_calendario*"
+      ],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "maxSize": 100,
+        "maxAge": "7d",
+        "timeout": "4s"
+      }
+    }
+  ]
+}

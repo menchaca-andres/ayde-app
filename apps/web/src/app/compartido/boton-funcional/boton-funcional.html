@@ -1,0 +1,11 @@
+<button
+  [type]="tipo()"
+  class="boton-funcional"
+  [disabled]="deshabilitado()"
+  (click)="pulsado.emit()"
+>
+  @if (icono(); as nombreIcono) {
+    <ayde-icono-sf [nombre]="nombreIcono" [tamano]="16" />
+  }
+  <span>{{ etiqueta() }}</span>
+</button>

@@ -1,24 +1,36 @@
-# Nestjs specific
-/dist
-/node_modules
-/build
-/tmp
+# Dependencias y compilación
+node_modules/
+dist/
+build/
+out/
+.angular/
+.turbo/
+.wrangler/
 
-# Logs
-logs
+# Variables de entorno y secretos (NUNCA subir al repositorio)
+.env
+.env.*
+!.env.example
+apps/web/public/entorno.js
+*.pem
+*.key
+
+# Supabase local
+supabase/.temp/
+supabase/.branches/
+
+# Logs y temporales
+logs/
 *.log
 npm-debug.log*
 pnpm-debug.log*
 yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
+.temp/
+.tmp/
+/tmp
 
-# dotenv environment variable files
-.env
-.env.development
-.env.test
-.env.production
-
-# temp directory
-.temp
-.tmp
+# Sistema operativo y editores
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea/

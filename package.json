@@ -1,0 +1,27 @@
+{
+  "name": "ayde-app",
+  "private": true,
+  "packageManager": "bun@1.3.13",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "desarrollo": "turbo run desarrollo",
+    "compilar": "turbo run compilar",
+    "verificar-tipos": "turbo run verificar-tipos",
+    "lint": "turbo run lint",
+    "probar": "turbo run probar",
+    "formatear": "prettier --write .",
+    "supabase:iniciar": "supabase start",
+    "supabase:detener": "supabase stop",
+    "supabase:probar-bd": "supabase test db",
+    "supabase:tipos": "supabase gen types typescript --local > packages/contratos/src/base-datos.tipos.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.0",
+    "prettier": "^3.5.3",
+    "turbo": "^2.5.4",
+    "typescript": "^5.9.3"
+  }
+}

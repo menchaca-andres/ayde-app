@@ -1,0 +1,383 @@
+.espacio-calendario {
+  min-height: 100dvh;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.panel-calendario,
+.panel-misiones {
+  border-radius: 1.65rem;
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.cabecera-calendario,
+.cabecera-misiones,
+.cabecera-modal,
+.navegacion-mes,
+.controles-vista,
+.selector-vistas,
+.filtros-misiones,
+.acciones-modal {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.cabecera-calendario,
+.cabecera-misiones,
+.cabecera-modal {
+  justify-content: space-between;
+}
+
+.titulo-mes {
+  margin: 0;
+  min-width: 11rem;
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--crema);
+}
+
+.boton-circular {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #ffffff38;
+  background: #ffffff14;
+  color: var(--crema);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.chip-vista {
+  min-height: 36px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid #ffffff2e;
+  background: #ffffff12;
+  color: var(--texto-secundario);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+
+  &--activo {
+    background: #ffffff2e;
+    border-color: #ffffff66;
+    color: var(--crema);
+    box-shadow: inset 0 1px 1px #ffffff73;
+  }
+}
+
+.encabezado-semana,
+.cuadricula-mes {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.encabezado-semana span {
+  text-align: center;
+  font-size: 0.78rem;
+  color: var(--texto-atenuado);
+  padding-bottom: 0.25rem;
+}
+
+.celda-mes {
+  min-height: 3.35rem;
+  padding: 0.35rem;
+  border-radius: 1rem;
+  border: 1px solid transparent;
+  background: #0e1c342e;
+  color: var(--crema);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  cursor: pointer;
+
+  &--fuera {
+    opacity: 0.38;
+  }
+
+  &--hoy {
+    border-color: #ffffff78;
+    background: #ffffff1f;
+  }
+
+  &--seleccionada {
+    border-color: #fff;
+    background: #ffffff33;
+    box-shadow: 0 0 18px #6ea8ff4d, inset 0 1px 1px #fff9;
+  }
+}
+
+.numero-dia {
+  font-size: 0.94rem;
+  font-weight: 500;
+}
+
+.indicadores-dia {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.punto-evento {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--rosa-tulipan);
+  box-shadow: 0 0 6px var(--rosa-tulipan);
+}
+
+.rejilla-semana {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.2rem, 1fr));
+  gap: 0.55rem;
+}
+
+.columna-semana {
+  padding: 0.6rem;
+  border-radius: 1rem;
+  border: 1px solid #ffffff20;
+  background: #0e1c3438;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  &--hoy,
+  &--activa {
+    border-color: #ffffff66;
+    background: #ffffff18;
+  }
+}
+
+.cabecera-dia-semana {
+  border: 0;
+  background: transparent;
+  color: var(--crema);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.eventos-semana,
+.lista-agenda,
+.lista-misiones {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.tarjeta-mini-evento,
+.vacio-semana {
+  width: 100%;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.7rem;
+  border: 1px solid #ffffff26;
+  background: #ffffff16;
+  color: var(--crema);
+  font-size: 0.78rem;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.vacio-semana {
+  border-style: dashed;
+  background: transparent;
+  color: var(--texto-atenuado);
+  justify-content: center;
+}
+
+.item-agenda,
+.tarjeta-mision,
+.tarjeta-push {
+  width: 100%;
+  padding: 0.75rem 0.85rem;
+  border-radius: 1.05rem;
+  border: 1px solid #ffffff24;
+  background: #ffffff14;
+  color: var(--crema);
+  text-align: left;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.icono-mision {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: #ffffff1c;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.texto-mision {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 0.12rem;
+
+  strong {
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  span,
+  small {
+    font-size: 0.8rem;
+    color: var(--texto-secundario);
+  }
+}
+
+.etiqueta-recurrente {
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #6ea8ff2e;
+  color: var(--azul-cielo);
+  font-size: 0.72rem;
+}
+
+.titulo-misiones,
+.titulo-modal {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--crema);
+}
+
+.subtitulo-dia,
+.estado-vacio {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--texto-secundario);
+  text-transform: capitalize;
+}
+
+.estado-vacio {
+  text-transform: none;
+}
+
+.pie-misiones {
+  margin-top: auto;
+}
+
+.boton-nueva-mision {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid #ffffff38;
+  background: #ffffff1f;
+  color: var(--crema);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+}
+
+.modal-mision {
+  width: min(94vw, 31rem);
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+  color: var(--crema);
+
+  &[open] {
+    display: block;
+  }
+
+  &:modal {
+    overscroll-behavior: contain;
+  }
+
+  &::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: #050b1894;
+  }
+}
+
+.formulario-mision {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.campo-modal {
+  display: grid;
+  gap: 0.3rem;
+
+  span {
+    font-size: 0.8rem;
+    color: var(--texto-secundario);
+  }
+
+  input,
+  textarea,
+  select {
+    width: 100%;
+    padding: 0.62rem 0.8rem;
+    border-radius: 0.8rem;
+    border: 1px solid #ffffff33;
+    background: #0a162a80;
+    color: var(--crema);
+  }
+}
+
+.fila-doble {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.interruptor-dia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--crema);
+}
+
+.error-modal {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--color-error);
+}
+
+.acciones-modal {
+  justify-content: flex-end;
+  padding-top: 0.35rem;
+}
+
+.boton-peligro {
+  margin-right: auto;
+  border: 0;
+  background: transparent;
+  color: var(--color-error);
+  font-size: 0.84rem;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .espacio-calendario {
+    padding: 1rem;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    align-items: start;
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "compilar": {
+      "dependsOn": ["^compilar"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": []
+    },
+    "@ayde/web#compilar": {
+      "dependsOn": ["^compilar"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**", ".angular/cache/**"]
+    },
+    "verificar-tipos": {
+      "dependsOn": ["^verificar-tipos"]
+    },
+    "lint": {
+      "dependsOn": ["^lint"]
+    },
+    "probar": {
+      "dependsOn": ["^compilar"]
+    },
+    "desarrollo": {
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

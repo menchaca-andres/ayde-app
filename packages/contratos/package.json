@@ -1,0 +1,20 @@
+{
+  "name": "@ayde/contratos",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "verificar-tipos": "tsc --noEmit",
+    "compilar": "tsc --noEmit",
+    "probar": "bun test"
+  },
+  "dependencies": {
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@ayde/configuracion": "workspace:*"
+  }
+}

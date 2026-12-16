@@ -1,0 +1,231 @@
+<main class="espacio-perfiles">
+  <header class="cabecera-perfiles">
+    <h1 class="titulo-perfiles">Nuestros Perfiles y Relación</h1>
+    <p class="subtitulo-perfiles">
+      Personalicen sus fotos, nombres, cumpleaños y la fecha de inicio de nuestra historia.
+    </p>
+  </header>
+
+  @if (servicioPerfiles.error(); as error) {
+    <p class="banner-error" role="alert">{{ error }}</p>
+  }
+
+  <section class="rejilla-perfiles">
+    <!-- Tarjeta 1: Fecha de inicio de la relación (editable por ambos) -->
+    <article class="tarjeta-perfil tarjeta-relacion vidrio-liquido">
+      <header class="encabezado-tarjeta">
+        <ayde-icono-sf nombre="corazon" [tamano]="18" />
+        <h2>Nuestra Relación</h2>
+      </header>
+
+      <p class="descripcion-tarjeta">
+        Cualquiera de los dos puede ajustar nuestra fecha de inicio. El contador de días y los hitos
+        se actualizan en ambos teléfonos automáticamente.
+      </p>
+
+      <form class="formulario-perfil" (ngSubmit)="guardarRelacion()" novalidate>
+        <div class="fila-campos">
+          <label class="campo-perfil">
+            <span>Fecha de inicio</span>
+            <input
+              type="date"
+              name="fechaInicioRelacion"
+              required
+              [ngModel]="fechaInicioRelacion()"
+              (ngModelChange)="fechaInicioRelacion.set($event)"
+            />
+          </label>
+
+          <label class="campo-perfil">
+            <span>Modo de conteo</span>
+            <select
+              name="modoConteo"
+              [ngModel]="modoConteo()"
+              (ngModelChange)="modoConteo.set($event)"
+            >
+              <option value="dia_1">Desde el día 1 (incluye el día de inicio)</option>
+              <option value="dia_0">Desde el día 0 (días cumplidos)</option>
+            </select>
+          </label>
+        </div>
+
+        @if (avisoRelacion(); as aviso) {
+          <p class="aviso-exito" role="status">{{ aviso }}</p>
+        }
+
+        <div class="pie-formulario">
+          <ayde-boton-funcional
+            tipo="submit"
+            icono="calendario"
+            [etiqueta]="servicioPerfiles.guardando() ? 'Guardando...' : 'Guardar fecha de inicio'"
+            [deshabilitado]="servicioPerfiles.guardando()"
+          />
+        </div>
+      </form>
+    </article>
+
+    <!-- Tarjeta 2: Mi perfil (editable) -->
+    <article class="tarjeta-perfil vidrio-liquido">
+      <header class="encabezado-tarjeta">
+        <ayde-icono-sf nombre="usuario" [tamano]="18" />
+        <h2>Mi Perfil</h2>
+      </header>
+
+      <div class="cabecera-avatar">
+        <div class="circulo-avatar">
+          @if (urlAvatarPropio(); as urlPropia) {
+            <img [src]="urlPropia" alt="Tu fotografía de perfil" class="foto-avatar" />
+          } @else {
+            <span class="inicial-avatar">{{ inicialNombre(nombreVisible()) }}</span>
+          }
+        </div>
+
+        <div class="acciones-avatar">
+          <label class="boton-foto">
+            <ayde-icono-sf nombre="lapiz" [tamano]="15" />
+            <span>{{ servicioPerfiles.subiendoFoto() ? 'Optimizando foto...' : 'Cambiar foto' }}</span>
+            <input
+              type="file"
+              accept="image/*"
+              class="input-oculto"
+              [disabled]="servicioPerfiles.subiendoFoto()"
+              (change)="alCambiarFotoPerfil($event)"
+            />
+          </label>
+
+          @if (resumenCumplePropio(); as cumple) {
+            <span class="insignia-cumple">
+              {{
+                cumple.esHoy
+                  ? '¡Hoy es tu cumpleaños!'
+                  : 'Tu cumpleaños es en ' + cumple.diasRestantes + ' días'
+              }}
+            </span>
+          }
+        </div>
+      </div>
+
+      <form class="formulario-perfil" (ngSubmit)="guardarPerfil()" novalidate>
+        <label class="campo-perfil">
+          <span>Nombre visible</span>
+          <input
+            type="text"
+            name="nombreVisible"
+            required
+            maxlength="60"
+            [ngModel]="nombreVisible()"
+            (ngModelChange)="nombreVisible.set($event)"
+            placeholder="Tu nombre"
+          />
+        </label>
+
+        <label class="campo-perfil">
+          <span>Fecha de nacimiento (para cumpleaños)</span>
+          <input
+            type="date"
+            name="fechaNacimiento"
+            [ngModel]="fechaNacimiento()"
+            (ngModelChange)="fechaNacimiento.set($event)"
+          />
+        </label>
+
+        <div class="fila-zona">
+          <label class="campo-perfil">
+            <span>Zona horaria (recordatorios)</span>
+            <input
+              type="text"
+              name="zonaHoraria"
+              [ngModel]="zonaHoraria()"
+              (ngModelChange)="zonaHoraria.set($event)"
+            />
+          </label>
+          <button type="button" class="boton-zona" (click)="usarZonaDispositivo()">
+            Detectar
+          </button>
+        </div>
+
+        @if (avisoPerfil(); as aviso) {
+          <p class="aviso-exito" role="status">{{ aviso }}</p>
+        }
+
+        <div class="pie-formulario">
+          <ayde-boton-funcional
+            tipo="submit"
+            icono="usuario"
+            [etiqueta]="servicioPerfiles.guardando() ? 'Guardando...' : 'Guardar mi perfil'"
+            [deshabilitado]="servicioPerfiles.guardando()"
+          />
+        </div>
+      </form>
+    </article>
+
+    <!-- Tarjeta 3: Perfil de tu pareja -->
+    <article class="tarjeta-perfil vidrio-liquido">
+      <header class="encabezado-tarjeta">
+        <ayde-icono-sf nombre="usuarios" [tamano]="18" />
+        <h2>Perfil de tu Pareja</h2>
+      </header>
+
+      @if (servicioPerfiles.perfilPareja(); as pareja) {
+        <div class="cabecera-avatar">
+          <div class="circulo-avatar">
+            @if (urlAvatarPareja(); as urlPareja) {
+              <img
+                [src]="urlPareja"
+                [alt]="'Fotografía de perfil de ' + pareja.nombreVisible"
+                class="foto-avatar"
+              />
+            } @else {
+              <span class="inicial-avatar">{{ inicialNombre(pareja.nombreVisible) }}</span>
+            }
+          </div>
+
+          <div class="datos-pareja">
+            <h3 class="nombre-pareja">{{ pareja.nombreVisible }}</h3>
+            <p class="detalle-pareja">
+              Cumpleaños: {{ formatearFecha(pareja.fechaNacimiento) }}
+            </p>
+            <p class="detalle-pareja">Zona horaria: {{ pareja.zonaHoraria }}</p>
+          </div>
+        </div>
+
+        @if (resumenCumplePareja(); as cumplePareja) {
+          <div class="tarjeta-cumpleanos">
+            <ayde-icono-sf nombre="estrella" [tamano]="18" />
+            <div>
+              <strong>
+                {{
+                  cumplePareja.esHoy
+                    ? '¡Hoy es el cumpleaños de ' + pareja.nombreVisible + '!'
+                    : 'Faltan ' + cumplePareja.diasRestantes + ' días para su cumpleaños'
+                }}
+              </strong>
+              <span>Próxima fecha: {{ formatearFecha(cumplePareja.fechaProximoIso) }}</span>
+            </div>
+          </div>
+
+          <div class="pie-formulario">
+            <ayde-boton-funcional
+              icono="calendario"
+              etiqueta="Guardar cumpleaños en Calendario"
+              (pulsado)="agregarCumpleanosParejaAlCalendario()"
+            />
+          </div>
+        } @else {
+          <p class="descripcion-tarjeta">
+            Cuando {{ pareja.nombreVisible }} agregue su fecha de nacimiento en su perfil, aquí
+            verás la cuenta regresiva para su cumpleaños.
+          </p>
+        }
+
+        @if (avisoCumpleCalendario(); as avisoCal) {
+          <p class="aviso-exito" role="status">{{ avisoCal }}</p>
+        }
+      } @else {
+        <p class="descripcion-tarjeta">
+          Aún no encontramos el perfil de tu pareja vinculado a esta relación.
+        </p>
+      }
+    </article>
+  </section>
+</main>

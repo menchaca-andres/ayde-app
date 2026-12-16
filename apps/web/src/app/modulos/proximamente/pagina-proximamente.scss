@@ -1,0 +1,57 @@
+.contenedor-proximamente {
+  min-height: 70dvh;
+  padding: 2rem 1.25rem;
+  display: grid;
+  place-items: center;
+}
+
+.tarjeta-espera {
+  max-width: 30rem;
+  padding: 2.25rem 1.75rem;
+  border-radius: var(--radio-lg);
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+}
+
+.icono-espera {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 208, 138, 0.35);
+  background: rgba(245, 208, 138, 0.12);
+  color: var(--miel-luciernaga);
+  display: grid;
+  place-items: center;
+}
+
+.titulo-espera {
+  margin: 0;
+  font-family: var(--fuente-cuento);
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--crema);
+}
+
+.descripcion-espera {
+  margin: 0;
+  color: var(--texto-secundario);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.enlace-inicio {
+  margin-top: 0.5rem;
+  min-height: var(--area-tactil-minima);
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--brillo-vidrio);
+  background: rgba(255, 250, 242, 0.12);
+  color: var(--crema);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+}

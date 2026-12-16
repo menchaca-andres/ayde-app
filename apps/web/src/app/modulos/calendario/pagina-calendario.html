@@ -1,0 +1,375 @@
+<main class="espacio-calendario">
+  <section class="panel-calendario vidrio-liquido" aria-label="Calendario compartido">
+    <header class="cabecera-calendario">
+      <div class="navegacion-mes">
+        <button
+          type="button"
+          class="boton-circular"
+          aria-label="Periodo anterior"
+          (click)="navegarAnterior()"
+        >
+          &lsaquo;
+        </button>
+        <h1 class="titulo-mes">{{ tituloMesVisible() }}</h1>
+        <button
+          type="button"
+          class="boton-circular"
+          aria-label="Periodo siguiente"
+          (click)="navegarSiguiente()"
+        >
+          &rsaquo;
+        </button>
+      </div>
+
+      <div class="controles-vista">
+        <button type="button" class="chip-vista" (click)="irAHoy()">Hoy</button>
+        <div class="selector-vistas" role="group" aria-label="Modo de vista del calendario">
+          <button
+            type="button"
+            class="chip-vista"
+            [class.chip-vista--activo]="vistaActiva() === 'mes'"
+            (click)="cambiarVista('mes')"
+          >
+            Mes
+          </button>
+          <button
+            type="button"
+            class="chip-vista"
+            [class.chip-vista--activo]="vistaActiva() === 'semana'"
+            (click)="cambiarVista('semana')"
+          >
+            Semana
+          </button>
+          <button
+            type="button"
+            class="chip-vista"
+            [class.chip-vista--activo]="vistaActiva() === 'agenda'"
+            (click)="cambiarVista('agenda')"
+          >
+            Agenda
+          </button>
+        </div>
+      </div>
+    </header>
+
+    @if (vistaActiva() === 'mes') {
+      <div class="encabezado-semana" aria-hidden="true">
+        @for (dia of diasSemana; track dia) {
+          <span>{{ dia }}</span>
+        }
+      </div>
+
+      <div class="cuadricula-mes">
+        @for (celda of celdasMes(); track celda.clave) {
+          <button
+            type="button"
+            class="celda-mes"
+            [class.celda-mes--fuera]="!celda.perteneceMesActual"
+            [class.celda-mes--hoy]="celda.esHoy"
+            [class.celda-mes--seleccionada]="celda.fechaIso === fechaSeleccionada()"
+            [attr.aria-label]="celda.fechaIso"
+            (click)="seleccionarDia(celda.fechaIso)"
+          >
+            <span class="numero-dia">{{ celda.numero }}</span>
+            @if (celda.ocurrencias.length > 0) {
+              <span class="indicadores-dia" aria-hidden="true">
+                @for (oc of celda.ocurrencias.slice(0, 3); track oc.clave) {
+                  <span class="punto-evento"></span>
+                }
+              </span>
+            }
+          </button>
+        }
+      </div>
+    } @else if (vistaActiva() === 'semana') {
+      <div class="rejilla-semana">
+        @for (dia of diasSemanaVisible(); track dia.fechaIso) {
+          <article
+            class="columna-semana"
+            [class.columna-semana--hoy]="dia.esHoy"
+            [class.columna-semana--activa]="dia.fechaIso === fechaSeleccionada()"
+          >
+            <button
+              type="button"
+              class="cabecera-dia-semana"
+              (click)="seleccionarDia(dia.fechaIso)"
+            >
+              <span>{{ dia.nombreCorto }}</span>
+              <strong>{{ dia.numero }}</strong>
+            </button>
+
+            <div class="eventos-semana">
+              @for (oc of dia.ocurrencias; track oc.clave) {
+                <button
+                  type="button"
+                  class="tarjeta-mini-evento"
+                  (click)="abrirModalEdicion(oc.evento)"
+                >
+                  <ayde-icono-sf [nombre]="iconoCategoria(oc.evento.categoria)" [tamano]="14" />
+                  <span>{{ oc.evento.titulo }}</span>
+                </button>
+              } @empty {
+                <button
+                  type="button"
+                  class="vacio-semana"
+                  (click)="abrirModalNuevo(dia.fechaIso)"
+                >
+                  + Añadir
+                </button>
+              }
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="lista-agenda">
+        @for (oc of servicioCalendario.proximasOcurrencias(); track oc.clave) {
+          <button
+            type="button"
+            class="item-agenda"
+            (click)="abrirModalEdicion(oc.evento)"
+          >
+            <span class="icono-mision">
+              <ayde-icono-sf [nombre]="iconoCategoria(oc.evento.categoria)" [tamano]="18" />
+            </span>
+            <div class="texto-mision">
+              <strong>{{ oc.evento.titulo }}</strong>
+              <span>{{ formatearSubtituloOcurrencia(oc) }}</span>
+              @if (oc.evento.descripcion) {
+                <small>{{ oc.evento.descripcion }}</small>
+              }
+            </div>
+            @if (oc.esRecurrente) {
+              <span class="etiqueta-recurrente">Recurrente</span>
+            }
+          </button>
+        } @empty {
+          <p class="estado-vacio">
+            Aún no hay citas próximas en los siguientes 90 días. Crea nuestra primera misión juntos.
+          </p>
+        }
+      </div>
+    }
+  </section>
+
+  <aside class="panel-misiones vidrio-liquido" aria-label="Misiones para Dos">
+    <header class="cabecera-misiones">
+      <h2 class="titulo-misiones">Misiones para Dos</h2>
+      <div class="filtros-misiones" role="group" aria-label="Filtrar misiones">
+        <button
+          type="button"
+          class="chip-vista"
+          [class.chip-vista--activo]="filtroMisiones() === 'proximas'"
+          (click)="filtroMisiones.set('proximas')"
+        >
+          Próximas
+        </button>
+        <button
+          type="button"
+          class="chip-vista"
+          [class.chip-vista--activo]="filtroMisiones() === 'dia'"
+          (click)="filtroMisiones.set('dia')"
+        >
+          Día
+        </button>
+      </div>
+    </header>
+
+    @if (filtroMisiones() === 'dia') {
+      <p class="subtitulo-dia">{{ formatearTituloDiaSeleccionado() }}</p>
+    }
+
+    <div class="lista-misiones">
+      @for (oc of misionesPanelDerecho(); track oc.clave) {
+        <button type="button" class="tarjeta-mision" (click)="abrirModalEdicion(oc.evento)">
+          <span class="icono-mision">
+            <ayde-icono-sf [nombre]="iconoCategoria(oc.evento.categoria)" [tamano]="18" />
+          </span>
+          <span class="texto-mision">
+            <strong>{{ oc.evento.titulo }}</strong>
+            <span>{{ formatearSubtituloOcurrencia(oc) }}</span>
+          </span>
+        </button>
+      } @empty {
+        <p class="estado-vacio">
+          {{
+            filtroMisiones() === 'dia'
+              ? 'No hay planes guardados para este día.'
+              : 'Todavía no hay próximas misiones.'
+          }}
+        </p>
+      }
+    </div>
+
+    <a routerLink="/mensajes" class="tarjeta-push">
+      <span class="icono-mision">
+        <ayde-icono-sf nombre="campana" [tamano]="18" />
+      </span>
+      <span class="texto-mision">
+        <strong>Recordatorio Push</strong>
+        <span>{{ servicioPush.estaActivado() ? 'Activado' : 'Activar notificaciones' }}</span>
+      </span>
+    </a>
+
+    <footer class="pie-misiones">
+      <button type="button" class="boton-nueva-mision" (click)="abrirModalNuevo()">
+        <ayde-icono-sf nombre="mas" [tamano]="16" />
+        <span>Nueva misión</span>
+      </button>
+    </footer>
+  </aside>
+
+  <dialog
+    #modalEvento
+    class="modal-mision vidrio-liquido"
+    closedby="any"
+    aria-labelledby="titulo-modal-mision"
+    (close)="alCerrarModal()"
+    (pointerdown)="alPresionarModal($event)"
+    (pointerup)="alSoltarModal($event)"
+  >
+    <form class="formulario-mision" (ngSubmit)="guardarEvento()">
+      <header class="cabecera-modal">
+        <h1 id="titulo-modal-mision" class="titulo-modal">
+          {{ eventoEditandoId() ? 'Editar misión' : 'Nueva misión para dos' }}
+        </h1>
+        <button
+          type="button"
+          class="boton-circular"
+          aria-label="Cerrar ventana"
+          (click)="cerrarModal()"
+        >
+          &times;
+        </button>
+      </header>
+
+      <label class="campo-modal">
+        <span>Título</span>
+        <input
+          type="text"
+          name="titulo"
+          required
+          maxlength="140"
+          autofocus
+          placeholder="Cena Romántica, escapada, aniversario..."
+          [ngModel]="formTitulo()"
+          (ngModelChange)="formTitulo.set($event)"
+        />
+      </label>
+
+      <label class="campo-modal">
+        <span>Detalles</span>
+        <textarea
+          name="descripcion"
+          rows="2"
+          maxlength="2000"
+          placeholder="Lugar, sorpresa o recordatorio especial"
+          [ngModel]="formDescripcion()"
+          (ngModelChange)="formDescripcion.set($event)"
+        ></textarea>
+      </label>
+
+      <div class="fila-doble">
+        <label class="campo-modal">
+          <span>Categoría</span>
+          <select
+            name="categoria"
+            [ngModel]="formCategoria()"
+            (ngModelChange)="formCategoria.set($event)"
+          >
+            @for (cat of categorias; track cat.valor) {
+              <option [value]="cat.valor">{{ cat.etiqueta }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="campo-modal">
+          <span>Fecha</span>
+          <input
+            type="date"
+            name="fecha"
+            required
+            [ngModel]="formFecha()"
+            (ngModelChange)="formFecha.set($event)"
+          />
+        </label>
+      </div>
+
+      <label class="interruptor-dia">
+        <input
+          type="checkbox"
+          name="todoElDia"
+          [ngModel]="formTodoElDia()"
+          (ngModelChange)="formTodoElDia.set($event)"
+        />
+        <span>Evento de día completo</span>
+      </label>
+
+      @if (!formTodoElDia()) {
+        <div class="fila-doble">
+          <label class="campo-modal">
+            <span>Inicio</span>
+            <input
+              type="time"
+              name="horaInicio"
+              [ngModel]="formHoraInicio()"
+              (ngModelChange)="formHoraInicio.set($event)"
+            />
+          </label>
+          <label class="campo-modal">
+            <span>Fin</span>
+            <input
+              type="time"
+              name="horaFin"
+              [ngModel]="formHoraFin()"
+              (ngModelChange)="formHoraFin.set($event)"
+            />
+          </label>
+        </div>
+      }
+
+      <div class="fila-doble">
+        <label class="campo-modal">
+          <span>Repetición</span>
+          <select name="rrule" [ngModel]="formRrule()" (ngModelChange)="formRrule.set($event)">
+            @for (op of opcionesRecurrencia; track op.valor) {
+              <option [value]="op.valor">{{ op.etiqueta }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="campo-modal">
+          <span>Recordatorio push</span>
+          <select
+            name="recordatorio"
+            [ngModel]="formRecordatorio()"
+            (ngModelChange)="formRecordatorio.set($event)"
+          >
+            @for (op of opcionesRecordatorio; track op.valor) {
+              <option [value]="op.valor">{{ op.etiqueta }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      @if (avisoFormulario(); as aviso) {
+        <p class="error-modal" role="alert">{{ aviso }}</p>
+      }
+
+      <footer class="acciones-modal">
+        @if (eventoEditandoId()) {
+          <button type="button" class="boton-peligro" (click)="eliminarEventoActual()">
+            Eliminar
+          </button>
+        }
+        <button type="button" class="chip-vista" (click)="cerrarModal()">Cancelar</button>
+        <ayde-boton-funcional
+          tipo="submit"
+          icono="calendario"
+          [etiqueta]="servicioCalendario.guardando() ? 'Guardando...' : 'Guardar cita'"
+          [deshabilitado]="servicioCalendario.guardando()"
+        />
+      </footer>
+    </form>
+  </dialog>
+</main>

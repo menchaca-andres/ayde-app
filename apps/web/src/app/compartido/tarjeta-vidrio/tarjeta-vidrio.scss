@@ -1,0 +1,13 @@
+.tarjeta {
+  background: var(--superficie-vidrio-ligera);
+  border: 1px solid var(--borde-vidrio);
+  border-radius: var(--radio-lg);
+  padding: 1.65rem;
+  box-shadow: var(--sombra-vidrio);
+
+  &--con-blur {
+    background: var(--superficie-vidrio);
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+  }
+}

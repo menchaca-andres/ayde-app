@@ -1,0 +1,7 @@
+<div class="escenario-fondo" aria-hidden="true">
+  @if (debeUsarWebgl()) {
+    <canvas #lienzo class="lienzo-webgl"></canvas>
+  } @else {
+    <div class="cielo-css"></div>
+  }
+</div>

@@ -1,0 +1,82 @@
+:root {
+  /* Paleta Apple noche crepuscular + calidez romántica Bubu y Dudu */
+  --azul-crepusculo: #243959;
+  --azul-profundo: #182945;
+  --azul-noche: #111d33;
+  --azul-cielo: #9db8df;
+  --miel-luciernaga: #f5d08a;
+  --rosa-tulipan: #f4b8b4;
+  --caramelo: #c88f63;
+  --caramelo-oscuro: #7d4d2c;
+  --papel-postal: #faf1df;
+  --tinta-postal: #362922;
+  --lavanda: #c6bedf;
+  --crema: #fffaf2;
+  --tinta-oscura: #241b18;
+  --kuromi: #9b8ec4;
+
+  /* Superficies Liquid Glass 3D (refracción especular + degradación ligera en calidad media/baja) */
+  --fondo-principal:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(74, 124, 186, 0.32) 0%, transparent 65%),
+    radial-gradient(ellipse 70% 45% at 85% 95%, rgba(92, 146, 206, 0.16) 0%, transparent 60%),
+    linear-gradient(180deg, #102443 0%, #0d1d36 52%, #091428 100%);
+  --superficie-barra: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.17) 0%,
+    rgba(148, 192, 240, 0.09) 45%,
+    rgba(24, 48, 84, 0.34) 100%
+  );
+  --superficie-vidrio: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(154, 198, 244, 0.08) 42%,
+    rgba(22, 46, 82, 0.32) 100%
+  );
+  --superficie-vidrio-ligera: linear-gradient(
+    155deg,
+    rgba(48, 78, 118, 0.86) 0%,
+    rgba(25, 45, 76, 0.92) 100%
+  );
+  --borde-vidrio: rgba(255, 255, 255, 0.28);
+  --brillo-vidrio: rgba(255, 255, 255, 0.52);
+  --sombra-vidrio:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1.5px 2px rgba(154, 204, 255, 0.22),
+    inset 1px 0 1px rgba(255, 255, 255, 0.16),
+    0 22px 48px rgba(4, 10, 24, 0.48);
+  --texto-principal: #fffaf2;
+  --texto-secundario: #dde2ee;
+  --texto-atenuado: #aeb6ca;
+  --color-acento: var(--miel-luciernaga);
+  --color-error: #f7a49e;
+  --color-exito: #a5dfc1;
+
+  /* Tipografía editorial clásica: Playfair Display + Inter / SF Pro */
+  --fuente-ui: -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif;
+  --fuente-cuento: "Playfair Display", Georgia, serif;
+  --fuente-titulo: "Playfair Display", Georgia, serif;
+  --fuente-contador: "Bitcount Grid Double", monospace;
+  --fuente-acceso: "Chewy", system-ui, sans-serif;
+  --fuente-pixel: "Press Start 2P", monospace;
+
+  /* Espaciado, radios y accesibilidad táctil */
+  --radio-sm: 0.75rem;
+  --radio-md: 1.25rem;
+  --radio-lg: 1.75rem;
+  --area-tactil-minima: 46px;
+
+  /* Transiciones suaves solo en propiedades de compositor */
+  --transicion-rapida: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transicion-media: 340ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-tema="claro"] {
+  --fondo-principal: linear-gradient(180deg, #faf5ee 0%, #f3ebe0 100%);
+  --superficie-vidrio: rgba(255, 252, 247, 0.82);
+  --superficie-vidrio-ligera: rgba(255, 252, 247, 0.94);
+  --borde-vidrio: rgba(67, 75, 97, 0.14);
+  --brillo-vidrio: rgba(255, 255, 255, 0.7);
+  --texto-principal: #241b18;
+  --texto-secundario: #4b4340;
+  --texto-atenuado: #786e6a;
+}

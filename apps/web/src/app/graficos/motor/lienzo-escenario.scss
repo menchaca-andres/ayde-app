@@ -1,0 +1,25 @@
+.escenario-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.lienzo-webgl {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Respaldo crepuscular puro en CSS con luciérnagas cálidas */
+.cielo-css {
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(3px 3px at 18% 20%, rgba(245, 208, 138, 0.85), transparent 70%),
+    radial-gradient(2.5px 2.5px at 78% 28%, rgba(245, 208, 138, 0.75), transparent 70%),
+    radial-gradient(2px 2px at 28% 58%, rgba(255, 250, 242, 0.55), transparent 70%),
+    radial-gradient(3px 3px at 72% 74%, rgba(244, 184, 180, 0.5), transparent 70%),
+    radial-gradient(circle at 50% 100%, rgba(245, 208, 138, 0.08), transparent 55%);
+}
