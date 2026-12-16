@@ -49,6 +49,7 @@ export class ServicioMensajes {
   private escuchandoVisibilidad = false;
   private cargaEnCurso: Promise<void> | null = null;
   private ultimaCargaMs = 0;
+  private destruido = false;
 
   private readonly alCambiarVisibilidad = (): void => {
     if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
@@ -60,6 +61,7 @@ export class ServicioMensajes {
     void this.hidratarDesdeIndexedDb();
     this.registrarRefrescoPorVisibilidad();
     this.referenciaDestruccion.onDestroy(() => {
+      this.destruido = true;
       this.desconectarRealtime();
       if (this.escuchandoVisibilidad && typeof document !== 'undefined') {
         document.removeEventListener('visibilitychange', this.alCambiarVisibilidad);
@@ -220,6 +222,9 @@ export class ServicioMensajes {
 
   private async hidratarDesdeIndexedDb(): Promise<void> {
     const guardados = await leerInstantaneaIdb<readonly Mensaje[]>(CLAVE_IDB_MENSAJES);
+    if (this.destruido || this.ultimaCargaMs > 0) {
+      return;
+    }
     if (Array.isArray(guardados) && this.estadoMensajes().length === 0) {
       this.estadoMensajes.set(guardados);
     }

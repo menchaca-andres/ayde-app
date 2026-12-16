@@ -52,10 +52,12 @@ export class ServicioCalendario {
   private relacionSuscrita: string | null = null;
   private cargaEnCurso: Promise<void> | null = null;
   private ultimaCargaMs = 0;
+  private destruido = false;
 
   constructor() {
     void this.hidratarDesdeIndexedDb();
     this.referenciaDestruccion.onDestroy(() => {
+      this.destruido = true;
       this.desconectarRealtime();
     });
   }
@@ -293,6 +295,9 @@ export class ServicioCalendario {
 
   private async hidratarDesdeIndexedDb(): Promise<void> {
     const guardado = await leerInstantaneaIdb<readonly EventoCalendario[]>(CLAVE_IDB_CALENDARIO);
+    if (this.destruido || this.ultimaCargaMs > 0) {
+      return;
+    }
     if (guardado && guardado.length > 0 && this.estadoEventos().length === 0) {
       this.estadoEventos.set(guardado);
     }

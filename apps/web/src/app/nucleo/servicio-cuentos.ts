@@ -51,11 +51,13 @@ export class ServicioCuentos {
   private readonly recursosEnProceso = new Set<string>();
   private cargaEnCurso: Promise<void> | null = null;
   private ultimaCargaMs = 0;
+  private destruido = false;
   private readonly capitulosCargadosMs = new Map<string, number>();
 
   constructor() {
     void this.hidratarDesdeIndexedDb();
     this.referenciaDestruccion.onDestroy(() => {
+      this.destruido = true;
       this.desconectarRealtime();
       for (const url of Object.values(this.estadoUrlsMedios())) {
         if (typeof URL !== 'undefined' && url.startsWith('blob:')) {
@@ -278,7 +280,7 @@ export class ServicioCuentos {
 
   private async hidratarDesdeIndexedDb(): Promise<void> {
     const cache = await leerInstantaneaIdb<CacheCuentos>(CLAVE_IDB_CUENTOS);
-    if (!cache) {
+    if (this.destruido || this.ultimaCargaMs > 0 || !cache) {
       return;
     }
     if (Array.isArray(cache.cuentos) && this.estadoCuentos().length === 0) {

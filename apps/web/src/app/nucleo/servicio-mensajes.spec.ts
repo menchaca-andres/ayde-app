@@ -7,6 +7,7 @@ import {
   REPOSITORIO_AUTENTICACION,
   REPOSITORIO_MENSAJES,
 } from '../dominio/tokens-inyeccion';
+import { limpiarAlmacenLocal } from './almacen-local';
 import { ServicioAutenticacion } from './servicio-autenticacion';
 import { ServicioMensajes } from './servicio-mensajes';
 
@@ -44,6 +45,10 @@ function crearAuthFalso(): RepositorioAutenticacion {
 }
 
 describe('ServicioMensajes', () => {
+  beforeEach(() => {
+    limpiarAlmacenLocal();
+  });
+
   it('aplica Optimistic UI al enviar y al marcar un mensajito como leído', async () => {
     const repositorioFalso: RepositorioMensajes = {
       async listarMensajes() {
@@ -138,5 +143,71 @@ describe('ServicioMensajes', () => {
     expect(resultado).toBeNull();
     expect(servicio.mensajes()).toHaveLength(0);
     expect(servicio.error()).toContain('No fue posible enviar');
+  });
+
+  it('no sobrescribe una carga vacía del servidor con caché obsoleta de IndexedDB/localStorage', async () => {
+    const mapa = new Map<string, string>([
+      ['ayde:cache:mensajes:v1', JSON.stringify([MENSAJE_RECIBIDO])],
+    ]);
+    const almacenamientoFalso: Storage = {
+      get length() {
+        return mapa.size;
+      },
+      clear() {
+        mapa.clear();
+      },
+      getItem(clave: string) {
+        return mapa.get(clave) ?? null;
+      },
+      key(indice: number) {
+        return Array.from(mapa.keys())[indice] ?? null;
+      },
+      removeItem(clave: string) {
+        mapa.delete(clave);
+      },
+      setItem(clave: string, valor: string) {
+        mapa.set(clave, valor);
+      },
+    };
+    const descriptorOriginal = Object.getOwnPropertyDescriptor(window, 'localStorage');
+    Object.defineProperty(window, 'localStorage', {
+      configurable: true,
+      value: almacenamientoFalso,
+    });
+
+    try {
+      const repositorioFalso: RepositorioMensajes = {
+        async listarMensajes() {
+          return [];
+        },
+        async programarMensaje() {
+          throw new Error('No usado');
+        },
+        async marcarLeido() {
+          throw new Error('No usado');
+        },
+        async eliminarMensaje() {},
+        suscribirCambios() {
+          return () => undefined;
+        },
+      };
+
+      TestBed.configureTestingModule({
+        providers: [
+          { provide: REPOSITORIO_AUTENTICACION, useValue: crearAuthFalso() },
+          { provide: REPOSITORIO_MENSAJES, useValue: repositorioFalso },
+        ],
+      });
+
+      const servicio = TestBed.inject(ServicioMensajes);
+      await servicio.cargar();
+      await new Promise((resolver) => setTimeout(resolver, 15));
+
+      expect(servicio.mensajes()).toHaveLength(0);
+    } finally {
+      if (descriptorOriginal) {
+        Object.defineProperty(window, 'localStorage', descriptorOriginal);
+      }
+    }
   });
 });

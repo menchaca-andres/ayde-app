@@ -134,11 +134,13 @@ export class ServicioPerfilesRelacion {
   private relacionSuscrita: string | null = null;
   private cargaEnCurso: Promise<void> | null = null;
   private ultimaCargaMs = 0;
+  private destruido = false;
   private readonly avataresEnProceso = new Set<string>();
 
   constructor() {
     void this.hidratarDesdeIndexedDb();
     this.referenciaDestruccion.onDestroy(() => {
+      this.destruido = true;
       this.desconectarRealtime();
       for (const url of Object.values(this.estadoUrlsAvatar())) {
         if (typeof URL !== 'undefined' && url.startsWith('blob:')) {
@@ -348,7 +350,7 @@ export class ServicioPerfilesRelacion {
 
   private async hidratarDesdeIndexedDb(): Promise<void> {
     const cache = await leerInstantaneaIdb<CachePerfilesRelacion>(CLAVE_IDB_PERFILES);
-    if (!cache) {
+    if (this.destruido || this.ultimaCargaMs > 0 || !cache) {
       return;
     }
     if (Array.isArray(cache.perfiles) && this.estadoPerfiles().length === 0) {
