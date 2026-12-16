@@ -23,7 +23,7 @@
 html {
   color-scheme: dark;
   accent-color: var(--rosa-tulipan);
-  background-color: #081226;
+  background-color: #091428;
   overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
 }
@@ -32,9 +32,7 @@ html,
 body {
   margin: 0;
   min-height: 100dvh;
-  background-color: #081226;
-  background-image: var(--fondo-principal);
-  background-attachment: fixed;
+  background-color: #091428;
   color: var(--texto-principal);
   font-family: var(--fuente-ui);
   -webkit-font-smoothing: antialiased;
@@ -42,6 +40,19 @@ body {
   overscroll-behavior: none;
   overflow-x: clip;
   touch-action: manipulation;
+}
+
+/* Capa de fondo fija a pantalla completa (cubre notch y barra inferior en iOS sin cortes) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #091428;
+  background-image: var(--fondo-principal);
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 button,
