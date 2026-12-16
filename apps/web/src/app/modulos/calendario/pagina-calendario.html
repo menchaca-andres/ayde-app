@@ -243,7 +243,7 @@
         </button>
       </header>
 
-      <label class="campo-modal">
+      <label class="campo-ayde">
         <span>Título</span>
         <input
           type="text"
@@ -257,7 +257,7 @@
         />
       </label>
 
-      <label class="campo-modal">
+      <label class="campo-ayde campo-ayde--area">
         <span>Detalles</span>
         <textarea
           name="descripcion"
@@ -270,7 +270,7 @@
       </label>
 
       <div class="fila-doble">
-        <label class="campo-modal">
+        <label class="campo-ayde">
           <span>Categoría</span>
           <select
             name="categoria"
@@ -283,7 +283,7 @@
           </select>
         </label>
 
-        <label class="campo-modal">
+        <label class="campo-ayde">
           <span>Fecha</span>
           <input
             type="date"
@@ -307,7 +307,7 @@
 
       @if (!formTodoElDia()) {
         <div class="fila-doble">
-          <label class="campo-modal">
+          <label class="campo-ayde">
             <span>Inicio</span>
             <input
               type="time"
@@ -316,7 +316,7 @@
               (ngModelChange)="formHoraInicio.set($event)"
             />
           </label>
-          <label class="campo-modal">
+          <label class="campo-ayde">
             <span>Fin</span>
             <input
               type="time"
@@ -329,7 +329,7 @@
       }
 
       <div class="fila-doble">
-        <label class="campo-modal">
+        <label class="campo-ayde">
           <span>Repetición</span>
           <select name="rrule" [ngModel]="formRrule()" (ngModelChange)="formRrule.set($event)">
             @for (op of opcionesRecurrencia; track op.valor) {
@@ -338,7 +338,7 @@
           </select>
         </label>
 
-        <label class="campo-modal">
+        <label class="campo-ayde">
           <span>Recordatorio push</span>
           <select
             name="recordatorio"

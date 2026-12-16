@@ -196,34 +196,20 @@
 }
 
 .formulario-hito {
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
 }
 
-.campo,
 .selector-iconos {
   gap: 0.4rem;
-}
-
-.selector-iconos {
   border: 0;
   padding: 0;
   margin: 0;
 }
 
-.campo label,
 .selector-iconos legend {
   font-size: 0.86rem;
   color: var(--texto-secundario);
-}
-
-.campo input,
-.campo textarea {
-  min-height: var(--area-tactil-minima);
-  padding: 0.65rem 0.85rem;
-  border-radius: var(--radio-sm);
-  border: 1px solid var(--borde-vidrio);
-  background: rgba(17, 29, 51, 0.6);
-  color: var(--texto-principal);
 }
 
 .lista-iconos {

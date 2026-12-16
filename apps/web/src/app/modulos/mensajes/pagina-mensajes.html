@@ -185,7 +185,7 @@
             </button>
           </div>
 
-          <label class="campo-postal">
+          <label class="campo-ayde campo-ayde--papel">
             <span>Título opcional</span>
             <input
               type="text"
@@ -197,7 +197,7 @@
             />
           </label>
 
-          <label class="campo-postal">
+          <label class="campo-ayde campo-ayde--papel campo-ayde--area">
             <span>Tu mensajito</span>
             <textarea
               name="cuerpo"
@@ -212,7 +212,7 @@
 
           @if (tipo() === 'programado' || tipo() === 'recurrente') {
             <div class="fila-programacion">
-              <label class="campo-postal">
+              <label class="campo-ayde campo-ayde--papel">
                 <span>Fecha y hora (tu hora local)</span>
                 <input
                   type="datetime-local"
@@ -223,7 +223,7 @@
               </label>
 
               @if (tipo() === 'recurrente') {
-                <label class="campo-postal">
+                <label class="campo-ayde campo-ayde--papel">
                   <span>Frecuencia</span>
                   <select
                     name="recurrencia"

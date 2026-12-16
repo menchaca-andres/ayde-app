@@ -322,33 +322,11 @@
   }
 }
 
-.campo-postal {
-  display: grid;
-  gap: 0.35rem;
-
-  span {
-    font-size: 0.84rem;
-    font-weight: 500;
-    color: #5c4738;
-  }
-
-  input,
-  textarea,
-  select {
-    width: 100%;
-    padding: 0.7rem 0.85rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(124, 92, 71, 0.28);
-    background: #fffdf8;
-    color: var(--tinta-postal);
-    font-size: 0.94rem;
-  }
-}
-
 .fila-programacion {
   display: grid;
   gap: 0.85rem;
   grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  min-width: 0;
 }
 
 .casilla-privacidad {

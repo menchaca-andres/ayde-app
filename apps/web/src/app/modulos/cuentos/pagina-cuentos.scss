@@ -75,22 +75,8 @@
   padding: 0.8rem 1rem;
   border-bottom: 1px solid #fff2;
   display: grid;
-  gap: 0.55rem;
-}
-
-.form-nuevo-cuento input,
-.campo-editor input,
-.caja-bloque textarea {
-  width: 100%;
-  padding: 0.65rem 0.85rem;
-  border-radius: 0.75rem;
-  border: 1px solid #ffffff38;
-  background: #0a162a73;
-  color: var(--crema);
-}
-
-.caja-bloque textarea {
-  resize: vertical;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
 }
 
 .lista-cuentos,
@@ -335,22 +321,13 @@
   font-size: 1.4rem;
 }
 
-.campo-editor {
-  display: grid;
-  gap: 0.35rem;
-
-  span {
-    font-size: 0.84rem;
-    color: var(--texto-secundario);
-  }
-}
-
 .caja-bloque {
   padding: 0.85rem;
-  border-radius: 1rem;
+  border-radius: 1.15rem;
   border: 1px solid #ffffff2e;
   background: #0e1c345c;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.55rem;
 }
 

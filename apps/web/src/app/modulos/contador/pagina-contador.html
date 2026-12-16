@@ -78,7 +78,7 @@
         @if (mostrarFormulario()) {
           <ayde-tarjeta-vidrio>
             <form class="formulario-hito" (ngSubmit)="guardarRecuerdo()" novalidate>
-              <div class="campo">
+              <div class="campo-ayde">
                 <label for="titulo-recuerdo">Título del momento</label>
                 <input
                   id="titulo-recuerdo"
@@ -92,7 +92,7 @@
                 />
               </div>
 
-              <div class="campo">
+              <div class="campo-ayde campo-ayde--area">
                 <label for="descripcion-recuerdo">Nota breve (opcional)</label>
                 <textarea
                   id="descripcion-recuerdo"
@@ -105,7 +105,7 @@
                 ></textarea>
               </div>
 
-              <div class="campo">
+              <div class="campo-ayde">
                 <label for="fecha-recuerdo">Fecha (opcional)</label>
                 <input
                   id="fecha-recuerdo"

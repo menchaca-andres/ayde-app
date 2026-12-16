@@ -20,6 +20,11 @@
   box-sizing: border-box;
 }
 
+html {
+  color-scheme: dark;
+  accent-color: var(--rosa-tulipan);
+}
+
 html,
 body {
   margin: 0;
@@ -37,6 +42,133 @@ textarea,
 select {
   font: inherit;
   color: inherit;
+}
+
+input[type='date'],
+input[type='time'],
+input[type='datetime-local'] {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  text-align: left;
+  line-height: 1.35;
+}
+
+input[type='date']::-webkit-date-and-time-value,
+input[type='time']::-webkit-date-and-time-value,
+input[type='datetime-local']::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+}
+
+/* Sistema unificado de cajas de entrada (misma arquitectura Liquid Glass del login) */
+.campo-ayde {
+  min-width: 0;
+  min-height: 3.85rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 1.1rem;
+  border: 1px solid #ffffff42;
+  background: linear-gradient(180deg, #ffffff24 0%, #a4c6ec14 100%);
+  box-shadow: inset 0 1px 1px #ffffff61, inset 0 -1px 2px #0a162a40;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 0.14rem;
+  transition: border-color var(--transicion-rapida), background var(--transicion-rapida),
+    box-shadow var(--transicion-rapida);
+
+  &:focus-within {
+    border-color: var(--azul-cielo);
+    background: linear-gradient(180deg, #ffffff33 0%, #a4c6ec1f 100%);
+    box-shadow:
+      inset 0 1px 1px #ffffff7a,
+      0 0 0 2px rgba(110, 168, 255, 0.16);
+  }
+
+  > label,
+  > span {
+    font-size: 0.73rem;
+    font-weight: 500;
+    color: var(--texto-atenuado);
+    line-height: 1.2;
+  }
+
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: var(--crema);
+    font-size: 0.96rem;
+    line-height: 1.35;
+    outline: none;
+    text-align: left;
+
+    &::placeholder {
+      color: rgba(221, 226, 238, 0.45);
+    }
+  }
+
+  select option {
+    background: #0d1a33;
+    color: var(--crema);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+}
+
+.campo-ayde--area {
+  min-height: auto;
+  padding-block: 0.65rem;
+  align-content: start;
+  gap: 0.3rem;
+}
+
+/* Variante papel crema para superficies postales (Mensajitos) */
+.campo-ayde--papel {
+  color-scheme: light;
+  border: 1px solid rgba(124, 92, 71, 0.26);
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.88) 0%, rgba(246, 236, 219, 0.68) 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.88), inset 0 -1px 2px rgba(124, 92, 71, 0.12);
+
+  &:focus-within {
+    border-color: #b57b5b;
+    background: linear-gradient(180deg, rgba(255, 254, 250, 0.96) 0%, rgba(250, 242, 228, 0.82) 100%);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.95),
+      0 0 0 2px rgba(181, 123, 91, 0.16);
+  }
+
+  > label,
+  > span {
+    color: #7b6757;
+  }
+
+  input,
+  select,
+  textarea {
+    color: #2f241e;
+
+    &::placeholder {
+      color: rgba(93, 74, 62, 0.48);
+    }
+  }
+
+  select option {
+    background: #fcf6ea;
+    color: #2f241e;
+  }
 }
 
 :focus-visible {
