@@ -19,7 +19,6 @@ const COLOR_BARRA_TEMA: Record<IdentificadorTema, string> = {
 };
 
 const HOJAS_FUENTES_LAZY: Partial<Record<IdentificadorTema, string>> = {
-  divertido: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap',
   arcade:
     'https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&display=swap',
 };
