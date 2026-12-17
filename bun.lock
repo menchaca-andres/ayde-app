@@ -27,6 +27,7 @@
         "@fontsource-variable/bitcount-grid-double": "^5.3.1",
         "@fontsource/berkshire-swash": "^5.3.1",
         "@fontsource/chewy": "^5.3.1",
+        "@fontsource/henny-penny": "^5.3.1",
         "@fontsource/inter": "^5.3.2",
         "@fontsource/playfair-display": "^5.3.1",
         "@supabase/supabase-js": "^2.49.4",
@@ -259,6 +260,8 @@
     "@fontsource/berkshire-swash": ["@fontsource/berkshire-swash@5.3.1", "", {}, "sha512-3eQplt7TIrc4UKjYGoVjSb8awpvGUva1aYCBmrWa9bJSycS+ZZ3Zkgar7+bySG6UWwKy/EQr3eRSJ7WipyTjrw=="],
 
     "@fontsource/chewy": ["@fontsource/chewy@5.3.1", "", {}, "sha512-F12FV6oefp5jfTgac9rYHjG6e1SvKdUMPNuKoKtCVswYQr1j75Bt56QQ3r3XFzOhuN3YaCRvLq0vLxSzVtQwUQ=="],
+
+    "@fontsource/henny-penny": ["@fontsource/henny-penny@5.3.1", "", {}, "sha512-wF9Q3Fky+j65t/A0zgXqABCef+GTC4KFKIt5rFhisood7eLOuSslcaBdfi8+tnD0R9R692JVSrNzh1sSbUjtuw=="],
 
     "@fontsource/inter": ["@fontsource/inter@5.3.2", "", {}, "sha512-I+pXQo1WKffhFiryhbijhnUhoTYAy5WXaAXrRWe7VzMFEKUyQEnSrbNB3IogsYpw1rD0RUNm5SzrV5CCuBMQ7w=="],
 

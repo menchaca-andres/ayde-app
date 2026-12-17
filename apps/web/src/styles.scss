@@ -35,6 +35,14 @@
     U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: 'Henny Penny';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fuentes/henny-penny-latin.woff2') format('woff2');
+}
+
 *,
 *::before,
 *::after {
@@ -330,11 +338,18 @@ html[data-tema='divertido'] {
   --rosa-tulipan: #ff7cc8;
   --miel-luciernaga: #ffd166;
   --fondo-barra-movil: linear-gradient(180deg, rgba(48, 24, 96, 0.88) 0%, rgba(24, 14, 54, 0.95) 100%);
+  --fuente-ui: 'Henny Penny', system-ui, cursive;
+  --fuente-cuento: 'Henny Penny', system-ui, cursive;
+  --fuente-titulo: 'Henny Penny', system-ui, cursive;
+
+  body {
+    font-family: 'Henny Penny', system-ui, cursive;
+  }
 
   h1:not(.marca-vidrio),
   h2,
   .nombre-marca {
-    font-family: 'Fredoka', var(--fuente-ui) !important;
+    font-family: 'Henny Penny', system-ui, cursive !important;
     letter-spacing: 0.01em;
   }
 }
