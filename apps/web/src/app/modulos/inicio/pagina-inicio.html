@@ -17,36 +17,19 @@
     </div>
 
     <div class="cabecera-derecha">
-      <a routerLink="/perfil" class="emblema-ositos" aria-label="Ver nuestros perfiles">
-        @if (servicioPerfiles.urlAvatarPropio(); as fotoPropia) {
-          <img
-            [src]="fotoPropia"
-            alt="Tu foto de perfil"
-            class="imagen-emblema"
-            fetchpriority="high"
-          />
-        } @else {
-          <img
-            src="/imagenes/ositos-cabecera.jpg"
-            alt="Bubu y Dudu compartiendo un frasco de luciérnagas"
-            class="imagen-emblema"
-            fetchpriority="high"
-          />
-        }
-      </a>
+      <figure class="emblema-ositos">
+        <img
+          src="/imagenes/ositos-cabecera.jpg"
+          alt="Bubu y Dudu compartiendo un frasco de luciérnagas"
+          class="imagen-emblema"
+          fetchpriority="high"
+        />
+      </figure>
 
       <div class="acciones-movil">
         <a routerLink="/bienvenida" class="boton-icono-movil vidrio-liquido" aria-label="Ver bienvenida">
           <ayde-icono-sf nombre="destello" [tamano]="18" />
         </a>
-        <button
-          type="button"
-          class="boton-icono-movil vidrio-liquido"
-          aria-label="Cerrar sesión"
-          (click)="cerrarSesion()"
-        >
-          <ayde-icono-sf nombre="salir" [tamano]="18" />
-        </button>
       </div>
     </div>
   </header>
@@ -110,7 +93,11 @@
             <path d="M2 18C10 14 18 22 26 18C34 14 40 20 44 18" stroke="currentColor" stroke-width="1.2" />
           </svg>
           <span class="estampilla">
-            <ayde-icono-sf nombre="corazon" [tamano]="15" />
+            @if (urlEstampillaPostal(); as fotoEstampilla) {
+              <img [src]="fotoEstampilla" alt="" class="foto-estampilla" />
+            } @else {
+              <ayde-icono-sf nombre="corazon" [tamano]="15" />
+            }
           </span>
         </div>
       </header>
@@ -225,48 +212,4 @@
       </footer>
     </a>
   </section>
-
-  <footer class="barra-calidad" aria-label="Calidad visual y tema">
-    <span class="texto-calidad">Fondo animado</span>
-    <div class="botones-calidad">
-      @for (nivel of nivelesCalidad; track nivel) {
-        <button
-          type="button"
-          class="chip-calidad"
-          [class.chip-calidad--activo]="servicioTema.calidadGrafica() === nivel"
-          (click)="servicioTema.establecerCalidadGrafica(nivel)"
-        >
-          {{ nivel }}
-        </button>
-      }
-    </div>
-
-    <span class="texto-calidad">Estilo</span>
-    <div class="botones-calidad">
-      @for (tema of opcionesTema; track tema.id) {
-        <button
-          type="button"
-          class="chip-calidad"
-          [class.chip-calidad--activo]="servicioTema.temaActivo() === tema.id"
-          (click)="cambiarTema(tema.id)"
-        >
-          {{ tema.nombre }}
-        </button>
-      }
-    </div>
-
-    <span class="texto-calidad">Escena 3D</span>
-    <div class="botones-calidad">
-      @for (item of opcionesEscena; track item.id) {
-        <button
-          type="button"
-          class="chip-calidad"
-          [class.chip-calidad--activo]="escenario.escenaActiva() === item.id"
-          (click)="cambiarEscena(item.id)"
-        >
-          {{ item.nombre }}
-        </button>
-      }
-    </div>
-  </footer>
 </main>

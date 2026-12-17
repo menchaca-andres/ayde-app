@@ -192,14 +192,9 @@ describe('PaginaInicio', () => {
     expect(texto).toContain('Contador de Días');
     expect(texto).toContain('Mensajitos');
     expect(elemento.querySelector('.tarjeta-postal')).not.toBeNull();
-
-    const botones = Array.from(elemento.querySelectorAll('button'));
-    botones.find((b) => b.textContent?.trim() === 'Arcade')?.click();
-    fixture.detectChanges();
-    expect(document.documentElement.dataset['tema']).toBe('arcade');
-
-    botones.find((b) => b.textContent?.trim() === 'Tulipanes')?.click();
-    fixture.detectChanges();
-    expect(texto).toContain('Escena 3D');
+    expect(elemento.querySelector('.emblema-ositos img')?.getAttribute('src')).toBe(
+      '/imagenes/ositos-cabecera.jpg',
+    );
+    expect(elemento.querySelector('.estampilla')).not.toBeNull();
   });
 });

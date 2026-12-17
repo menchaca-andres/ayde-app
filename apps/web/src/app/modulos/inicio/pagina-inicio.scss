@@ -9,16 +9,14 @@
 .cabecera-dashboard,
 .encabezado-tarjeta,
 .encabezado-postal,
-.pie-postal,
-.barra-calidad {
+.pie-postal {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem 1rem;
 }
 
-.cabecera-dashboard,
-.barra-calidad {
+.cabecera-dashboard {
   flex-wrap: wrap;
 }
 
@@ -70,8 +68,7 @@
 
 .cabecera-derecha,
 .acciones-movil,
-.cifra-bento,
-.botones-calidad {
+.cifra-bento {
   display: flex;
   align-items: center;
   gap: 0.65rem;
@@ -378,22 +375,11 @@
   gap: 0.45rem;
 }
 
-.chip-calidad {
-  min-height: var(--area-tactil-minima);
-  padding: 0 0.9rem;
-  border-radius: 999px;
-  border: 1px solid var(--borde-vidrio);
-  background: transparent;
-  color: var(--texto-atenuado);
-  text-transform: capitalize;
-  font-size: 0.84rem;
-  cursor: pointer;
-
-  &--activo {
-    border-color: var(--miel-luciernaga);
-    background: rgba(245, 208, 138, 0.16);
-    color: var(--crema);
-  }
+.foto-estampilla {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 @media (min-width: 860px) {
