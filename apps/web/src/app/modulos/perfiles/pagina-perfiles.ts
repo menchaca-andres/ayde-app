@@ -7,7 +7,9 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import type { ModoConteo } from '@ayde/contratos';
+import { CALIDADES_GRAFICAS, TEMAS, type IdentificadorTema } from '@ayde/tokens-diseno';
 import { BotonFuncional } from '../../compartido/boton-funcional/boton-funcional';
 import { IconoSf } from '../../compartido/icono-sf/icono-sf';
 import {
@@ -16,11 +18,15 @@ import {
   obtenerZonaHorariaLocal,
 } from '../../dominio/servicios/calculadora-calendario';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
+import type { IdentificadorEscena } from '../../graficos/registro';
+import { EstrategiaReusoPestanas } from '../../nucleo/estrategia-reuso-pestanas';
+import { ServicioAutenticacion } from '../../nucleo/servicio-autenticacion';
 import { ServicioCalendario } from '../../nucleo/servicio-calendario';
 import {
   ServicioPerfilesRelacion,
   calcularResumenCumpleanos,
 } from '../../nucleo/servicio-perfiles-relacion';
+import { ServicioTema } from '../../temas/servicio-tema';
 
 function formatearFechaLarga(fechaIso: string | null | undefined): string {
   if (!fechaIso) {
@@ -47,8 +53,20 @@ function formatearFechaLarga(fechaIso: string | null | undefined): string {
 })
 export class PaginaPerfiles {
   protected readonly servicioPerfiles = inject(ServicioPerfilesRelacion);
+  protected readonly servicioTema = inject(ServicioTema);
+  protected readonly escenario = inject(ServicioEscenario);
   private readonly servicioCalendario = inject(ServicioCalendario);
-  private readonly escenario = inject(ServicioEscenario);
+  private readonly servicioAutenticacion = inject(ServicioAutenticacion);
+  private readonly reusoPestanas = inject(EstrategiaReusoPestanas);
+  private readonly enrutador = inject(Router);
+
+  protected readonly nivelesCalidad = CALIDADES_GRAFICAS;
+  protected readonly opcionesTema = Object.values(TEMAS);
+  protected readonly opcionesEscena: readonly { id: IdentificadorEscena; nombre: string }[] = [
+    { id: 'cielo-nocturno', nombre: 'Luciérnagas' },
+    { id: 'faroles', nombre: 'Faroles' },
+    { id: 'tulipanes', nombre: 'Tulipanes' },
+  ];
 
   protected readonly hoyIso = obtenerFechaIsoEnZona(new Date(), obtenerZonaHorariaLocal());
 
@@ -184,5 +202,22 @@ export class PaginaPerfiles {
 
   protected inicialNombre(nombre: string | null | undefined): string {
     return (nombre?.trim().charAt(0) || 'A').toUpperCase();
+  }
+
+  protected cambiarTema(tema: IdentificadorTema): void {
+    this.servicioTema.establecerTema(tema);
+  }
+
+  protected cambiarEscena(escenaId: IdentificadorEscena): void {
+    if (this.servicioTema.calidadGrafica() === 'baja') {
+      this.servicioTema.establecerCalidadGrafica('media');
+    }
+    this.escenario.establecerEscenaPreferida(escenaId);
+  }
+
+  protected async cerrarSesion(): Promise<void> {
+    this.reusoPestanas.limpiarCache();
+    await this.servicioAutenticacion.cerrarSesion();
+    await this.enrutador.navigateByUrl('/acceso');
   }
 }

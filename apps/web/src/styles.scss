@@ -245,6 +245,7 @@ input[type='datetime-local']::-webkit-date-and-time-value {
   color: #b57b5b;
   display: grid;
   place-items: center;
+  overflow: hidden;
 }
 
 /* Temas visuales y tipográficos bajo demanda (Fase 5) */

@@ -227,5 +227,68 @@
         </p>
       }
     </article>
+
+    <!-- Tarjeta 4: Personalización visual (calidad, tema y escena 3D) -->
+    <article class="tarjeta-perfil tarjeta-personalizacion vidrio-liquido">
+      <header class="encabezado-tarjeta">
+        <ayde-icono-sf nombre="destello" [tamano]="18" />
+        <h2>Personalización</h2>
+      </header>
+
+      <div class="grupo-personalizacion">
+        <span class="etiqueta-personalizacion">Fondo animado</span>
+        <div class="opciones-personalizacion">
+          @for (nivel of nivelesCalidad; track nivel) {
+            <button
+              type="button"
+              class="chip-personalizacion"
+              [class.chip-personalizacion--activo]="servicioTema.calidadGrafica() === nivel"
+              (click)="servicioTema.establecerCalidadGrafica(nivel)"
+            >
+              {{ nivel }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="grupo-personalizacion">
+        <span class="etiqueta-personalizacion">Estilo</span>
+        <div class="opciones-personalizacion">
+          @for (tema of opcionesTema; track tema.id) {
+            <button
+              type="button"
+              class="chip-personalizacion"
+              [class.chip-personalizacion--activo]="servicioTema.temaActivo() === tema.id"
+              (click)="cambiarTema(tema.id)"
+            >
+              {{ tema.nombre }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <div class="grupo-personalizacion">
+        <span class="etiqueta-personalizacion">Escena 3D</span>
+        <div class="opciones-personalizacion">
+          @for (item of opcionesEscena; track item.id) {
+            <button
+              type="button"
+              class="chip-personalizacion"
+              [class.chip-personalizacion--activo]="escenario.escenaActiva() === item.id"
+              (click)="cambiarEscena(item.id)"
+            >
+              {{ item.nombre }}
+            </button>
+          }
+        </div>
+      </div>
+    </article>
   </section>
+
+  <footer class="zona-cerrar-sesion">
+    <button type="button" class="boton-cerrar-sesion vidrio-liquido" (click)="cerrarSesion()">
+      <ayde-icono-sf nombre="salir" [tamano]="18" />
+      <span>Cerrar sesión</span>
+    </button>
+  </footer>
 </main>
