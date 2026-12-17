@@ -25,6 +25,7 @@
         "@ayde/contratos": "workspace:*",
         "@ayde/tokens-diseno": "workspace:*",
         "@fontsource-variable/bitcount-grid-double": "^5.3.1",
+        "@fontsource/berkshire-swash": "^5.3.1",
         "@fontsource/chewy": "^5.3.1",
         "@fontsource/inter": "^5.3.2",
         "@fontsource/playfair-display": "^5.3.1",
@@ -254,6 +255,8 @@
     "@exodus/bytes": ["@exodus/bytes@1.16.0", "", { "peerDependencies": { "@noble/hashes": "^1.8.0 || ^2.0.0" }, "optionalPeers": ["@noble/hashes"] }, "sha512-IcpW84uEn3N7ETtNZMlxKhfl6Pec8rUNGOTBtWbK1FKhJxIFAptZyVrvVRVBimAJxJCgc3PxepxkdWWG4DVzfA=="],
 
     "@fontsource-variable/bitcount-grid-double": ["@fontsource-variable/bitcount-grid-double@5.3.1", "", {}, "sha512-jHS9Vfu5yW+UPFuAURc2P3O8XhvNK/zVqN8fzlRS5LV9j6MtkwRcdNc9k5qqqS8Zd0OH68CnvXICDMo77y/Bfg=="],
+
+    "@fontsource/berkshire-swash": ["@fontsource/berkshire-swash@5.3.1", "", {}, "sha512-3eQplt7TIrc4UKjYGoVjSb8awpvGUva1aYCBmrWa9bJSycS+ZZ3Zkgar7+bySG6UWwKy/EQr3eRSJ7WipyTjrw=="],
 
     "@fontsource/chewy": ["@fontsource/chewy@5.3.1", "", {}, "sha512-F12FV6oefp5jfTgac9rYHjG6e1SvKdUMPNuKoKtCVswYQr1j75Bt56QQ3r3XFzOhuN3YaCRvLq0vLxSzVtQwUQ=="],
 
