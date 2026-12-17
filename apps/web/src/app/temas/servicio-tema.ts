@@ -12,6 +12,12 @@ const CLAVE_CALIDAD = 'ayde:preferencia:calidad:v1';
 const CLAVE_KUROMI = 'ayde:preferencia:kuromi:v1';
 const PALABRA_SECRETA = 'kuromi';
 
+const COLOR_BARRA_TEMA: Record<IdentificadorTema, string> = {
+  romantico: '#340c1d',
+  divertido: '#271558',
+  arcade: '#07193f',
+};
+
 const HOJAS_FUENTES_LAZY: Partial<Record<IdentificadorTema, string>> = {
   divertido: 'https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap',
   arcade:
@@ -82,6 +88,11 @@ export class ServicioTema {
         raiz.dataset['modoKuromi'] = 'activo';
       } else {
         delete raiz.dataset['modoKuromi'];
+      }
+
+      const metaTema = this.documento.querySelector('meta[name="theme-color"]');
+      if (metaTema) {
+        metaTema.setAttribute('content', kuromi ? '#1d1035' : COLOR_BARRA_TEMA[tema]);
       }
     });
 
