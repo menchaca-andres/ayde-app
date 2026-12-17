@@ -23,7 +23,7 @@
 html {
   color-scheme: dark;
   accent-color: var(--rosa-tulipan);
-  background-color: #091428;
+  background-color: var(--fondo-base, #220914);
   overscroll-behavior: none;
   -webkit-text-size-adjust: 100%;
 }
@@ -32,7 +32,7 @@ html,
 body {
   margin: 0;
   min-height: 100dvh;
-  background-color: #091428;
+  background-color: var(--fondo-base, #220914);
   color: var(--texto-principal);
   font-family: var(--fuente-ui);
   -webkit-font-smoothing: antialiased;
@@ -49,10 +49,11 @@ body::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-color: #091428;
+  background-color: var(--fondo-base, #220914);
   background-image: var(--fondo-principal);
   background-repeat: no-repeat;
   background-size: cover;
+  transition: background-color 240ms ease;
 }
 
 button,
@@ -248,12 +249,59 @@ input[type='datetime-local']::-webkit-date-and-time-value {
   overflow: hidden;
 }
 
-/* Temas visuales y tipográficos bajo demanda (Fase 5) */
-[data-tema='divertido'] {
-  --fondo-principal: radial-gradient(circle at 22% 0%, #3a2368 0%, #1c1944 52%, #11132e 100%);
-  --azul-cielo: #d2a4ff;
+/* Temas visuales y tipográficos (Romántico rojo+rosado, Divertido violeta, Arcade cian) */
+html[data-tema='romantico'] {
+  --fondo-base: #220914;
+  --fondo-principal:
+    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(255, 118, 166, 0.36) 0%, transparent 65%),
+    radial-gradient(ellipse 75% 50% at 88% 92%, rgba(220, 48, 92, 0.28) 0%, transparent 62%),
+    linear-gradient(180deg, #4e1227 0%, #340c1d 52%, #220914 100%);
+  --superficie-vidrio: linear-gradient(
+    155deg,
+    rgba(255, 194, 214, 0.18) 0%,
+    rgba(214, 58, 108, 0.14) 44%,
+    rgba(56, 12, 28, 0.44) 100%
+  );
+  --superficie-vidrio-ligera: linear-gradient(
+    155deg,
+    rgba(104, 26, 54, 0.88) 0%,
+    rgba(56, 13, 30, 0.94) 100%
+  );
+  --borde-vidrio: rgba(255, 178, 204, 0.34);
+  --azul-cielo: #ffb0cb;
+  --rosa-tulipan: #ff5c8a;
+  --miel-luciernaga: #ff9abb;
+  --fondo-barra-movil: linear-gradient(180deg, rgba(66, 16, 36, 0.88) 0%, rgba(36, 9, 20, 0.95) 100%);
+
+  h1:not(.marca-vidrio),
+  h2,
+  .nombre-marca {
+    font-family: var(--fuente-cuento) !important;
+  }
+}
+
+html[data-tema='divertido'] {
+  --fondo-base: #150e33;
+  --fondo-principal:
+    radial-gradient(ellipse 85% 55% at 25% 0%, rgba(255, 124, 200, 0.34) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 50% at 82% 95%, rgba(148, 108, 255, 0.3) 0%, transparent 62%),
+    linear-gradient(180deg, #462285 0%, #271558 52%, #150e33 100%);
+  --superficie-vidrio: linear-gradient(
+    155deg,
+    rgba(236, 198, 255, 0.18) 0%,
+    rgba(136, 76, 224, 0.18) 44%,
+    rgba(34, 18, 76, 0.46) 100%
+  );
+  --superficie-vidrio-ligera: linear-gradient(
+    155deg,
+    rgba(76, 40, 140, 0.88) 0%,
+    rgba(36, 18, 82, 0.94) 100%
+  );
+  --borde-vidrio: rgba(226, 184, 255, 0.38);
+  --azul-cielo: #d5a6ff;
   --rosa-tulipan: #ff7cc8;
-  --borde-vidrio: rgba(220, 186, 255, 0.34);
+  --miel-luciernaga: #ffd166;
+  --fondo-barra-movil: linear-gradient(180deg, rgba(48, 24, 96, 0.88) 0%, rgba(24, 14, 54, 0.95) 100%);
 
   h1:not(.marca-vidrio),
   h2,
@@ -263,11 +311,28 @@ input[type='datetime-local']::-webkit-date-and-time-value {
   }
 }
 
-[data-tema='arcade'] {
-  --fondo-principal: radial-gradient(circle at 50% 0%, #102a5c 0%, #091533 55%, #050a1c 100%);
+html[data-tema='arcade'] {
+  --fondo-base: #050c20;
+  --fondo-principal:
+    radial-gradient(ellipse 85% 55% at 50% 0%, rgba(56, 232, 255, 0.28) 0%, transparent 62%),
+    radial-gradient(ellipse 75% 50% at 85% 92%, rgba(72, 120, 255, 0.24) 0%, transparent 60%),
+    linear-gradient(180deg, #0d2f6c 0%, #07193f 54%, #050c20 100%);
+  --superficie-vidrio: linear-gradient(
+    155deg,
+    rgba(120, 235, 255, 0.15) 0%,
+    rgba(28, 86, 168, 0.2) 44%,
+    rgba(8, 20, 48, 0.5) 100%
+  );
+  --superficie-vidrio-ligera: linear-gradient(
+    155deg,
+    rgba(18, 52, 108, 0.88) 0%,
+    rgba(8, 22, 52, 0.94) 100%
+  );
+  --borde-vidrio: rgba(71, 230, 255, 0.42);
   --azul-cielo: #47e6ff;
   --rosa-tulipan: #ffd84d;
-  --borde-vidrio: rgba(71, 230, 255, 0.38);
+  --miel-luciernaga: #47e6ff;
+  --fondo-barra-movil: linear-gradient(180deg, rgba(12, 32, 68, 0.88) 0%, rgba(6, 16, 38, 0.95) 100%);
 
   h1:not(.marca-vidrio),
   h2,
@@ -278,7 +343,8 @@ input[type='datetime-local']::-webkit-date-and-time-value {
 }
 
 /* Easter egg: Modo Kuromi */
-[data-modo-kuromi='activo'] {
+html[data-modo-kuromi='activo'] {
+  --fondo-base: #110820;
   --fondo-principal: radial-gradient(circle at 20% 0%, #3a1c68 0%, #1d1035 55%, #110820 100%);
   --azul-profundo: #241242;
   --azul-cielo: #c29bff;
