@@ -15,7 +15,11 @@ describe('ServicioTema', () => {
     servicio.establecerTema('divertido');
     TestBed.flushEffects();
     expect(doc.documentElement.dataset['tema']).toBe('divertido');
-    expect(doc.getElementById('ayde-fuente-tema-divertido')).not.toBeNull();
+
+    servicio.establecerTema('arcade');
+    TestBed.flushEffects();
+    expect(doc.documentElement.dataset['tema']).toBe('arcade');
+    expect(doc.getElementById('ayde-fuente-tema-arcade')).not.toBeNull();
 
     expect(servicio.modoKuromi()).toBe(false);
     for (let i = 0; i < 5; i++) {
