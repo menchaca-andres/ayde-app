@@ -257,8 +257,15 @@ input[type='datetime-local']::-webkit-date-and-time-value {
   background: var(--superficie-vidrio);
   border: 1px solid var(--borde-vidrio);
   box-shadow: var(--sombra-vidrio);
-  backdrop-filter: blur(24px) saturate(165%);
-  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+}
+
+@media (pointer: coarse) {
+  .vidrio-liquido {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
 }
 
 [data-calidad-grafica='media'] .vidrio-liquido,

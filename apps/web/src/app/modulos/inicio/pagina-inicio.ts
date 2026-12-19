@@ -132,12 +132,23 @@ export class PaginaInicio {
 
   constructor() {
     this.escenario.restaurarEscenaPreferida();
+    // Prioriza las 3 cargas visibles al abrir; difiere las secundarias para evitar congestión inicial.
     void this.servicioContador.cargar();
     void this.servicioMensajes.cargar();
-    void this.servicioCuentos.cargar();
-    void this.servicioCalendario.cargar();
     void this.servicioPerfiles.cargar();
-    void this.servicioPush.verificarEstado();
+
+    const cargarSecundarios = () => {
+      void this.servicioCuentos.cargar();
+      void this.servicioCalendario.cargar();
+      void this.servicioPush.verificarEstado();
+    };
+
+    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
+      (window as Window & { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => void })
+        .requestIdleCallback(cargarSecundarios, { timeout: 600 });
+    } else {
+      setTimeout(cargarSecundarios, 180);
+    }
   }
 
   protected iconoCategoriaEvento(categoria: CategoriaEventoCalendario): NombreIconoSf {

@@ -5,7 +5,6 @@ import {
   provideZonelessChangeDetection,
 } from '@angular/core';
 import {
-  PreloadAllModules,
   RouteReuseStrategy,
   provideRouter,
   withPreloading,
@@ -29,6 +28,7 @@ import {
   REPOSITORIO_NOTIFICACIONES,
   REPOSITORIO_RELACION,
 } from './dominio/tokens-inyeccion';
+import { EstrategiaPrecargaDiferida } from './nucleo/estrategia-precarga-diferida';
 import { EstrategiaReusoPestanas } from './nucleo/estrategia-reuso-pestanas';
 import { routes } from './app.routes';
 
@@ -36,14 +36,14 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    provideRouter(routes, withPreloading(PreloadAllModules)),
+    provideRouter(routes, withPreloading(EstrategiaPrecargaDiferida)),
     {
       provide: RouteReuseStrategy,
       useExisting: EstrategiaReusoPestanas,
     },
     provideServiceWorker('sw.js', {
       enabled: !isDevMode(),
-      registrationStrategy: 'registerWhenStable:30000',
+      registrationStrategy: 'registerImmediately',
     }),
     {
       provide: REPOSITORIO_AUTENTICACION,
