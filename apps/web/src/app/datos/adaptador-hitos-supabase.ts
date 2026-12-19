@@ -22,6 +22,7 @@ function mapearFilaAHito(fila: FilaHito): Hito {
     fechaObjetivo: fila.fecha_objetivo,
     desbloqueadoEn: fila.desbloqueado_en,
     icono: fila.icono,
+    fotoRecursoId: fila.foto_recurso_id ?? null,
     temaId: fila.tema_id,
     creadoEn: fila.creado_en,
   };
@@ -90,6 +91,9 @@ export class AdaptadorHitosSupabase implements RepositorioHitos {
       throw new Error('Supabase no está configurado en este entorno.');
     }
 
+    const hoyIso = new Date().toISOString().slice(0, 10);
+    const yaVivido = Boolean(entrada.fechaObjetivo && entrada.fechaObjetivo <= hoyIso);
+
     const { data, error } = await this.cliente
       .from('hitos')
       .insert({
@@ -99,7 +103,9 @@ export class AdaptadorHitosSupabase implements RepositorioHitos {
         descripcion: entrada.descripcion ?? null,
         fecha_objetivo: entrada.fechaObjetivo ?? null,
         umbral_dias: entrada.umbralDias ?? null,
+        desbloqueado_en: yaVivido ? new Date().toISOString() : null,
         icono: entrada.icono,
+        foto_recurso_id: entrada.fotoRecursoId ?? null,
         tema_id: 'romantico',
       })
       .select('*')
@@ -107,6 +113,25 @@ export class AdaptadorHitosSupabase implements RepositorioHitos {
 
     if (error || !data) {
       throw new Error('No fue posible guardar este momento especial.');
+    }
+
+    return mapearFilaAHito(data);
+  }
+
+  async actualizarFotoHito(hitoId: string, fotoRecursoId: string | null): Promise<Hito> {
+    if (!this.cliente) {
+      throw new Error('Supabase no está configurado en este entorno.');
+    }
+
+    const { data, error } = await this.cliente
+      .from('hitos')
+      .update({ foto_recurso_id: fotoRecursoId })
+      .eq('id', hitoId)
+      .select('*')
+      .single();
+
+    if (error || !data) {
+      throw new Error('No fue posible actualizar la fotografía de este recuerdo.');
     }
 
     return mapearFilaAHito(data);
