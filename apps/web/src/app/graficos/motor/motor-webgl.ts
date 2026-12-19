@@ -23,6 +23,8 @@ export class MotorWebgl {
   private ultimoTiempo = 0;
   private pestanaVisible = true;
   private enPantalla = true;
+  private enScroll = false;
+  private temporizadorScroll: ReturnType<typeof setTimeout> | null = null;
   private liberado = false;
 
   private readonly observadorTamano: ResizeObserver | null;
@@ -45,6 +47,7 @@ export class MotorWebgl {
     this.aplicarCalidadYDimensiones();
 
     document.addEventListener('visibilitychange', this.alCambiarVisibilidad);
+    window.addEventListener('scroll', this.alDesplazar, { passive: true });
 
     this.observadorTamano =
       typeof ResizeObserver !== 'undefined'
@@ -125,6 +128,11 @@ export class MotorWebgl {
     this.detenerBucle();
 
     document.removeEventListener('visibilitychange', this.alCambiarVisibilidad);
+    window.removeEventListener('scroll', this.alDesplazar);
+    if (this.temporizadorScroll) {
+      clearTimeout(this.temporizadorScroll);
+      this.temporizadorScroll = null;
+    }
     this.observadorTamano?.disconnect();
     this.observadorInterseccion?.disconnect();
 
@@ -139,10 +147,25 @@ export class MotorWebgl {
     this.sincronizarBucle();
   };
 
+  private readonly alDesplazar = (): void => {
+    if (!this.enScroll) {
+      this.enScroll = true;
+      this.sincronizarBucle();
+    }
+    if (this.temporizadorScroll) {
+      clearTimeout(this.temporizadorScroll);
+    }
+    this.temporizadorScroll = setTimeout(() => {
+      this.enScroll = false;
+      this.temporizadorScroll = null;
+      this.sincronizarBucle();
+    }, 140);
+  };
+
   private aplicarCalidadYDimensiones(): void {
     const ancho = Math.max(1, this.lienzo.clientWidth || window.innerWidth);
     const alto = Math.max(1, this.lienzo.clientHeight || window.innerHeight);
-    const dprMaximo = this.calidad === 'alta' ? 2 : 1.5;
+    const dprMaximo = this.calidad === 'alta' ? 1.75 : 1.25;
 
     this.renderizador.setPixelRatio(Math.min(window.devicePixelRatio || 1, dprMaximo));
     this.renderizador.setSize(ancho, alto, false);
@@ -153,7 +176,11 @@ export class MotorWebgl {
 
   private sincronizarBucle(): void {
     const debeCorrer =
-      !this.liberado && this.pestanaVisible && this.enPantalla && this.escenaActual !== null;
+      !this.liberado &&
+      this.pestanaVisible &&
+      this.enPantalla &&
+      !this.enScroll &&
+      this.escenaActual !== null;
     if (debeCorrer && this.idCuadro === null) {
       this.ultimoTiempo = performance.now();
       this.idCuadro = requestAnimationFrame(this.bucle);
@@ -170,12 +197,24 @@ export class MotorWebgl {
   }
 
   private readonly bucle = (ahora: number): void => {
-    if (this.liberado || !this.pestanaVisible || !this.enPantalla || !this.escenaActual) {
+    if (
+      this.liberado ||
+      !this.pestanaVisible ||
+      !this.enPantalla ||
+      this.enScroll ||
+      !this.escenaActual
+    ) {
       this.idCuadro = null;
       return;
     }
 
-    const deltaSegundos = Math.min(0.05, Math.max(0, (ahora - this.ultimoTiempo) / 1000));
+    const intervaloMs = ahora - this.ultimoTiempo;
+    if (this.calidad === 'media' && intervaloMs < 32) {
+      this.idCuadro = requestAnimationFrame(this.bucle);
+      return;
+    }
+
+    const deltaSegundos = Math.min(0.05, Math.max(0, intervaloMs / 1000));
     this.ultimoTiempo = ahora;
 
     this.escenaActual.actualizar(deltaSegundos);

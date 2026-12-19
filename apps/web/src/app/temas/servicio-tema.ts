@@ -188,6 +188,15 @@ export class ServicioTema {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       return 'baja';
     }
+
+    // Dispositivos táctiles o con poca RAM arrancan en 'media': mantienen 3D y estética
+    // Liquid Glass pero sin backdrop-filter costoso sobre WebGL (60 fps reales en Android gama entrada).
+    const esTactil = window.matchMedia('(pointer: coarse)').matches;
+    const memoriaGb = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+    if (esTactil || (typeof memoriaGb === 'number' && memoriaGb <= 4)) {
+      return 'media';
+    }
+
     const nucleos = navigator.hardwareConcurrency ?? 4;
     return nucleos >= 6 ? 'alta' : 'media';
   }
