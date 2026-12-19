@@ -36,11 +36,32 @@
 }
 
 @font-face {
-  font-family: 'Henny Penny';
+  font-family: 'Kranky';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fuentes/henny-penny-latin.woff2') format('woff2');
+  src: url('/fuentes/kranky-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Boldonse';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fuentes/boldonse-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308,
+    U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Boldonse';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fuentes/boldonse-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
+    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 *,
@@ -338,18 +359,18 @@ html[data-tema='divertido'] {
   --rosa-tulipan: #ff7cc8;
   --miel-luciernaga: #ffd166;
   --fondo-barra-movil: linear-gradient(180deg, rgba(48, 24, 96, 0.88) 0%, rgba(24, 14, 54, 0.95) 100%);
-  --fuente-ui: 'Henny Penny', system-ui, cursive;
-  --fuente-cuento: 'Henny Penny', system-ui, cursive;
-  --fuente-titulo: 'Henny Penny', system-ui, cursive;
+  --fuente-ui: 'Kranky', system-ui, cursive;
+  --fuente-cuento: 'Kranky', system-ui, cursive;
+  --fuente-titulo: 'Kranky', system-ui, cursive;
 
   body {
-    font-family: 'Henny Penny', system-ui, cursive;
+    font-family: 'Kranky', system-ui, cursive;
   }
 
   h1:not(.marca-vidrio),
   h2,
   .nombre-marca {
-    font-family: 'Henny Penny', system-ui, cursive !important;
+    font-family: 'Kranky', system-ui, cursive !important;
     letter-spacing: 0.01em;
   }
 }
@@ -376,12 +397,19 @@ html[data-tema='arcade'] {
   --rosa-tulipan: #ffd84d;
   --miel-luciernaga: #47e6ff;
   --fondo-barra-movil: linear-gradient(180deg, rgba(12, 32, 68, 0.88) 0%, rgba(6, 16, 38, 0.95) 100%);
+  --fuente-ui: 'Boldonse', system-ui, sans-serif;
+  --fuente-cuento: 'Boldonse', system-ui, sans-serif;
+  --fuente-titulo: 'Boldonse', system-ui, sans-serif;
+
+  body {
+    font-family: 'Boldonse', system-ui, sans-serif;
+  }
 
   h1:not(.marca-vidrio),
   h2,
   .nombre-marca {
-    font-family: 'Bungee', 'Press Start 2P', var(--fuente-ui) !important;
-    letter-spacing: 0.04em;
+    font-family: 'Boldonse', system-ui, sans-serif !important;
+    letter-spacing: 0.02em;
   }
 }
 

@@ -26,9 +26,10 @@
         "@ayde/tokens-diseno": "workspace:*",
         "@fontsource-variable/bitcount-grid-double": "^5.3.1",
         "@fontsource/berkshire-swash": "^5.3.1",
+        "@fontsource/boldonse": "^5.3.1",
         "@fontsource/chewy": "^5.3.1",
-        "@fontsource/henny-penny": "^5.3.1",
         "@fontsource/inter": "^5.3.2",
+        "@fontsource/kranky": "^5.3.1",
         "@fontsource/playfair-display": "^5.3.1",
         "@supabase/supabase-js": "^2.49.4",
         "rxjs": "~7.8.0",
@@ -259,11 +260,13 @@
 
     "@fontsource/berkshire-swash": ["@fontsource/berkshire-swash@5.3.1", "", {}, "sha512-3eQplt7TIrc4UKjYGoVjSb8awpvGUva1aYCBmrWa9bJSycS+ZZ3Zkgar7+bySG6UWwKy/EQr3eRSJ7WipyTjrw=="],
 
+    "@fontsource/boldonse": ["@fontsource/boldonse@5.3.1", "", {}, "sha512-usPlb/evacCiW5tZ1YR6Q9l7CO/IOyANI73c6dw8GyymqpECiG4s75pg4eNk9SFIMxkNYQWKlRKgWGIOiLLf+w=="],
+
     "@fontsource/chewy": ["@fontsource/chewy@5.3.1", "", {}, "sha512-F12FV6oefp5jfTgac9rYHjG6e1SvKdUMPNuKoKtCVswYQr1j75Bt56QQ3r3XFzOhuN3YaCRvLq0vLxSzVtQwUQ=="],
 
-    "@fontsource/henny-penny": ["@fontsource/henny-penny@5.3.1", "", {}, "sha512-wF9Q3Fky+j65t/A0zgXqABCef+GTC4KFKIt5rFhisood7eLOuSslcaBdfi8+tnD0R9R692JVSrNzh1sSbUjtuw=="],
-
     "@fontsource/inter": ["@fontsource/inter@5.3.2", "", {}, "sha512-I+pXQo1WKffhFiryhbijhnUhoTYAy5WXaAXrRWe7VzMFEKUyQEnSrbNB3IogsYpw1rD0RUNm5SzrV5CCuBMQ7w=="],
+
+    "@fontsource/kranky": ["@fontsource/kranky@5.3.1", "", {}, "sha512-4PnuYzUbDNjMmwrZbt0QoSrb8Fh2euYMyH0jg0PjYUbQ46QVOPrmVp8WPKNl2Ibeg33J+CZCIGL9rKje0sFwGg=="],
 
     "@fontsource/playfair-display": ["@fontsource/playfair-display@5.3.1", "", {}, "sha512-PiMKXAJBm2zIICOFnOMVF/RR4i3ebwyrS/YSMq6w1qLEkQchKAJjHuDG73ikB0VPQ5yZk/h2K6tUxX+oFrubiQ=="],
 
