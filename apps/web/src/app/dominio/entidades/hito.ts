@@ -10,6 +10,7 @@ export interface Hito {
   readonly fechaObjetivo: string | null;
   readonly desbloqueadoEn: string | null;
   readonly icono: string;
+  readonly fotoRecursoId?: string | null;
   readonly temaId: TemaIdContrato;
   readonly creadoEn: string;
 }

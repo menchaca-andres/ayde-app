@@ -60,7 +60,8 @@ export const esquemaCrearHito = z.object({
   descripcion: z.string().trim().max(400).nullable().optional(),
   fechaObjetivo: esquemaFechaPura.nullable().optional(),
   umbralDias: z.number().int().min(0).max(100000).nullable().optional(),
-  icono: z.string().trim().min(1).max(40).default('estrella'),
+  icono: z.string().trim().min(1).max(40).default('corazon'),
+  fotoRecursoId: z.string().uuid().nullable().optional(),
 });
 export type CrearHitoEntrada = z.infer<typeof esquemaCrearHito>;
 

@@ -79,6 +79,7 @@ export interface BaseDatos {
           fecha_objetivo: string | null;
           desbloqueado_en: string | null;
           icono: string;
+          foto_recurso_id: string | null;
           tema_id: 'romantico' | 'divertido' | 'arcade';
           creado_en: string;
           eliminado_en: string | null;
@@ -94,6 +95,7 @@ export interface BaseDatos {
           fecha_objetivo?: string | null;
           desbloqueado_en?: string | null;
           icono?: string;
+          foto_recurso_id?: string | null;
           tema_id?: 'romantico' | 'divertido' | 'arcade';
           creado_en?: string;
           eliminado_en?: string | null;
@@ -105,6 +107,7 @@ export interface BaseDatos {
           fecha_objetivo?: string | null;
           desbloqueado_en?: string | null;
           icono?: string;
+          foto_recurso_id?: string | null;
           tema_id?: 'romantico' | 'divertido' | 'arcade';
           eliminado_en?: string | null;
         };

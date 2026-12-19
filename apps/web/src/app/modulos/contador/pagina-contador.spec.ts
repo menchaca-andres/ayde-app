@@ -77,5 +77,7 @@ describe('PaginaContador', () => {
     expect(texto).toContain('138');
     expect(texto).toContain('días caminando juntos');
     expect(texto).toContain('100 días juntos');
+    expect(texto).toContain('Añadir foto');
+    expect(texto).not.toContain('Símbolo');
   });
 });

@@ -116,28 +116,57 @@
                 />
               </div>
 
-              <fieldset class="selector-iconos">
-                <legend>Símbolo</legend>
-                <div class="lista-iconos">
-                  @for (opcion of opcionesIcono; track opcion.id) {
-                    <button
-                      type="button"
-                      class="chip-icono"
-                      [class.chip-icono--activo]="iconoSeleccionado() === opcion.id"
-                      (click)="iconoSeleccionado.set(opcion.id)"
-                    >
-                      <ayde-icono-sf [nombre]="opcion.id" [tamano]="15" />
-                      <span>{{ opcion.etiqueta }}</span>
+              <div class="selector-foto-recuerdo">
+                <div class="fila-foto-acciones">
+                  <label class="boton-elegir-foto">
+                    <ayde-icono-sf nombre="lapiz" [tamano]="15" />
+                    <span>
+                      {{
+                        vistaPreviaFoto()
+                          ? 'Cambiar fotografía'
+                          : 'Agregar fotografía del recuerdo (opcional)'
+                      }}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      class="input-oculto"
+                      [disabled]="guardandoRecuerdo() || servicioContador.subiendoFoto()"
+                      (change)="alSeleccionarFotoNueva($event)"
+                    />
+                  </label>
+
+                  @if (vistaPreviaFoto()) {
+                    <button type="button" class="boton-quitar-foto" (click)="quitarFotoNueva()">
+                      Quitar
                     </button>
                   }
                 </div>
-              </fieldset>
+
+                @if (vistaPreviaFoto(); as previa) {
+                  <figure class="vista-previa-recuerdo">
+                    <img [src]="previa" alt="Vista previa del recuerdo" />
+                  </figure>
+                }
+              </div>
 
               @if (errorFormulario()) {
                 <p class="mensaje-error" role="alert">{{ errorFormulario() }}</p>
               }
 
-              <button type="submit" class="boton-guardar">Guardar momento especial</button>
+              <button
+                type="submit"
+                class="boton-guardar"
+                [disabled]="guardandoRecuerdo() || servicioContador.subiendoFoto()"
+              >
+                {{
+                  servicioContador.subiendoFoto()
+                    ? 'Optimizando fotografía...'
+                    : guardandoRecuerdo()
+                      ? 'Guardando recuerdo...'
+                      : 'Guardar momento especial'
+                }}
+              </button>
             </form>
           </ayde-tarjeta-vidrio>
         }
@@ -153,24 +182,47 @@
             @for (hito of servicioContador.hitos(); track hito.id) {
               <li>
                 <ayde-tarjeta-vidrio>
-                  <article class="tarjeta-hito">
-                    <div class="emblema" aria-hidden="true">
-                      <ayde-icono-sf [nombre]="iconoHito(hito.icono)" [tamano]="20" />
-                    </div>
+                  <article class="tarjeta-hito-bloque">
+                    @if (obtenerUrlFotoHito(hito); as urlFoto) {
+                      <figure class="foto-hito">
+                        <img [src]="urlFoto" [alt]="hito.titulo" loading="lazy" decoding="async" />
+                      </figure>
+                    }
 
-                    <div class="contenido-hito">
-                      <div class="fila-titulo-hito">
-                        <h3>{{ hito.titulo }}</h3>
-                        <span class="insignia-estado">
-                          {{ hito.desbloqueadoEn ? 'Vivido' : 'Próximo' }}
-                        </span>
+                    <div class="tarjeta-hito">
+                      @if (!obtenerUrlFotoHito(hito)) {
+                        <div class="emblema" aria-hidden="true">
+                          <ayde-icono-sf [nombre]="iconoHito(hito.icono)" [tamano]="20" />
+                        </div>
+                      }
+
+                      <div class="contenido-hito">
+                        <div class="fila-titulo-hito">
+                          <h3>{{ hito.titulo }}</h3>
+                          <span class="insignia-estado">
+                            {{ hito.desbloqueadoEn ? 'Vivido' : 'Próximo' }}
+                          </span>
+                        </div>
+                        @if (hito.descripcion) {
+                          <p class="descripcion-hito">{{ hito.descripcion }}</p>
+                        }
+                        <div class="pie-hito">
+                          @if (hito.fechaObjetivo) {
+                            <p class="fecha-hito">{{ formatearFecha(hito.fechaObjetivo) }}</p>
+                          }
+                          <label class="boton-foto-hito">
+                            <ayde-icono-sf nombre="lapiz" [tamano]="13" />
+                            <span>{{ hito.fotoRecursoId ? 'Cambiar foto' : 'Añadir foto' }}</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              class="input-oculto"
+                              [disabled]="servicioContador.subiendoFoto()"
+                              (change)="alCambiarFotoHito(hito.id, $event)"
+                            />
+                          </label>
+                        </div>
                       </div>
-                      @if (hito.descripcion) {
-                        <p class="descripcion-hito">{{ hito.descripcion }}</p>
-                      }
-                      @if (hito.fechaObjetivo) {
-                        <p class="fecha-hito">{{ formatearFecha(hito.fechaObjetivo) }}</p>
-                      }
                     </div>
                   </article>
                 </ayde-tarjeta-vidrio>
