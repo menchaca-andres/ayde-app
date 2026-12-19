@@ -18,10 +18,7 @@ const COLOR_BARRA_TEMA: Record<IdentificadorTema, string> = {
   arcade: '#07193f',
 };
 
-const HOJAS_FUENTES_LAZY: Partial<Record<IdentificadorTema, string>> = {
-  arcade:
-    'https://fonts.googleapis.com/css2?family=Bungee&family=Press+Start+2P&display=swap',
-};
+const HOJAS_FUENTES_LAZY: Partial<Record<IdentificadorTema, string>> = {};
 
 @Injectable({ providedIn: 'root' })
 export class ServicioTema {

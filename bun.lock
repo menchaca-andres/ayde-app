@@ -26,6 +26,7 @@
         "@ayde/tokens-diseno": "workspace:*",
         "@fontsource-variable/bitcount-grid-double": "^5.3.1",
         "@fontsource/berkshire-swash": "^5.3.1",
+        "@fontsource/boldonse": "^5.3.1",
         "@fontsource/chewy": "^5.3.1",
         "@fontsource/inter": "^5.3.2",
         "@fontsource/kranky": "^5.3.1",
@@ -258,6 +259,8 @@
     "@fontsource-variable/bitcount-grid-double": ["@fontsource-variable/bitcount-grid-double@5.3.1", "", {}, "sha512-jHS9Vfu5yW+UPFuAURc2P3O8XhvNK/zVqN8fzlRS5LV9j6MtkwRcdNc9k5qqqS8Zd0OH68CnvXICDMo77y/Bfg=="],
 
     "@fontsource/berkshire-swash": ["@fontsource/berkshire-swash@5.3.1", "", {}, "sha512-3eQplt7TIrc4UKjYGoVjSb8awpvGUva1aYCBmrWa9bJSycS+ZZ3Zkgar7+bySG6UWwKy/EQr3eRSJ7WipyTjrw=="],
+
+    "@fontsource/boldonse": ["@fontsource/boldonse@5.3.1", "", {}, "sha512-usPlb/evacCiW5tZ1YR6Q9l7CO/IOyANI73c6dw8GyymqpECiG4s75pg4eNk9SFIMxkNYQWKlRKgWGIOiLLf+w=="],
 
     "@fontsource/chewy": ["@fontsource/chewy@5.3.1", "", {}, "sha512-F12FV6oefp5jfTgac9rYHjG6e1SvKdUMPNuKoKtCVswYQr1j75Bt56QQ3r3XFzOhuN3YaCRvLq0vLxSzVtQwUQ=="],
 

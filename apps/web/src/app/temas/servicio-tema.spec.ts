@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ServicioTema } from './servicio-tema';
 
 describe('ServicioTema', () => {
-  it('inyecta fuentes bajo demanda al cambiar de tema y desbloquea Modo Kuromi con 5 toques', () => {
+  it('cambia el tema activo en el documento y desbloquea Modo Kuromi con 5 toques', () => {
     TestBed.configureTestingModule({
       providers: [ServicioTema],
     });
@@ -19,7 +19,6 @@ describe('ServicioTema', () => {
     servicio.establecerTema('arcade');
     TestBed.flushEffects();
     expect(doc.documentElement.dataset['tema']).toBe('arcade');
-    expect(doc.getElementById('ayde-fuente-tema-arcade')).not.toBeNull();
 
     expect(servicio.modoKuromi()).toBe(false);
     for (let i = 0; i < 5; i++) {

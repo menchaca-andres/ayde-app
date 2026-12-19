@@ -24,6 +24,7 @@
     "@ayde/tokens-diseno": "workspace:*",
     "@fontsource-variable/bitcount-grid-double": "^5.3.1",
     "@fontsource/berkshire-swash": "^5.3.1",
+    "@fontsource/boldonse": "^5.3.1",
     "@fontsource/chewy": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/kranky": "^5.3.1",
