@@ -36,11 +36,11 @@
 }
 
 @font-face {
-  font-family: 'Henny Penny';
+  font-family: 'Kranky';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('/fuentes/henny-penny-latin.woff2') format('woff2');
+  src: url('/fuentes/kranky-latin.woff2') format('woff2');
 }
 
 *,
@@ -338,18 +338,18 @@ html[data-tema='divertido'] {
   --rosa-tulipan: #ff7cc8;
   --miel-luciernaga: #ffd166;
   --fondo-barra-movil: linear-gradient(180deg, rgba(48, 24, 96, 0.88) 0%, rgba(24, 14, 54, 0.95) 100%);
-  --fuente-ui: 'Henny Penny', system-ui, cursive;
-  --fuente-cuento: 'Henny Penny', system-ui, cursive;
-  --fuente-titulo: 'Henny Penny', system-ui, cursive;
+  --fuente-ui: 'Kranky', system-ui, cursive;
+  --fuente-cuento: 'Kranky', system-ui, cursive;
+  --fuente-titulo: 'Kranky', system-ui, cursive;
 
   body {
-    font-family: 'Henny Penny', system-ui, cursive;
+    font-family: 'Kranky', system-ui, cursive;
   }
 
   h1:not(.marca-vidrio),
   h2,
   .nombre-marca {
-    font-family: 'Henny Penny', system-ui, cursive !important;
+    font-family: 'Kranky', system-ui, cursive !important;
     letter-spacing: 0.01em;
   }
 }
