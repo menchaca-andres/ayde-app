@@ -14,6 +14,7 @@ export interface CargaNotificacionPush {
   readonly url: string;
   readonly ocultarVistaPrevia: boolean;
   readonly iconoUrl?: string | null;
+  readonly imagenUrl?: string | null;
 }
 
 export interface ResultadoEnvioPush {
@@ -38,6 +39,7 @@ export function construirCuerpoPublicoPush(carga: CargaNotificacionPush): Record
     cuerpo: carga.ocultarVistaPrevia ? TEXTO_PRIVADO_PANTALLA_BLOQUEO : carga.cuerpo,
     url: carga.url,
     icono: carga.iconoUrl || '/iconos/icono-192.png',
+    imagen: carga.ocultarVistaPrevia ? null : (carga.imagenUrl ?? null),
     ocultarVistaPrevia: carga.ocultarVistaPrevia,
   };
 }

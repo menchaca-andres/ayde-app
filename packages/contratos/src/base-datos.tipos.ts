@@ -130,6 +130,7 @@ export interface BaseDatos {
           tipo: 'instantaneo' | 'programado' | 'recurrente' | 'buzon';
           titulo: string | null;
           cuerpo: string;
+          imagen_recurso_id: string | null;
           ocultar_vista_previa: boolean;
           programado_en: string;
           recurrencia: string | null;
@@ -148,6 +149,7 @@ export interface BaseDatos {
           tipo?: 'instantaneo' | 'programado' | 'recurrente' | 'buzon';
           titulo?: string | null;
           cuerpo: string;
+          imagen_recurso_id?: string | null;
           ocultar_vista_previa?: boolean;
           programado_en?: string;
           recurrencia?: string | null;
@@ -161,6 +163,7 @@ export interface BaseDatos {
         Update: {
           titulo?: string | null;
           cuerpo?: string;
+          imagen_recurso_id?: string | null;
           ocultar_vista_previa?: boolean;
           programado_en?: string;
           recurrencia?: string | null;
@@ -432,6 +435,7 @@ export interface BaseDatos {
           p_ocultar_vista_previa?: boolean;
           p_recurrencia?: string | null;
           p_titulo?: string | null;
+          p_imagen_recurso_id?: string | null;
         };
         Returns: BaseDatos['public']['Tables']['mensajes']['Row'];
       };

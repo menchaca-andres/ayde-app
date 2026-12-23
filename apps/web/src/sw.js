@@ -39,6 +39,15 @@ self.addEventListener('push', (evento) => {
       ? carga.icono
       : '/iconos/icono-192.png';
 
+  const imagenValida =
+    !ocultarVistaPrevia &&
+    typeof carga.imagen === 'string' &&
+    (carga.imagen.startsWith('https://') ||
+      carga.imagen.startsWith('http://127.0.0.1') ||
+      carga.imagen.startsWith('http://localhost'))
+      ? carga.imagen
+      : null;
+
   const opciones = {
     body: cuerpo,
     icon: iconoValido,
@@ -49,6 +58,10 @@ self.addEventListener('push', (evento) => {
       url: urlDestino,
     },
   };
+
+  if (imagenValida) {
+    opciones.image = imagenValida;
+  }
 
   evento.waitUntil(self.registration.showNotification(titulo, opciones));
 });

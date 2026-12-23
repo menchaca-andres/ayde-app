@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { esquemaCrearMensaje, type TipoMensaje } from '@ayde/contratos';
 import { BotonBubu } from '../../compartido/boton-bubu/boton-bubu';
 import { IconoSf } from '../../compartido/icono-sf/icono-sf';
@@ -35,7 +35,7 @@ const ETIQUETAS_ESTADO: Record<Mensaje['estado'], string> = {
 
 @Component({
   selector: 'ayde-pagina-mensajes',
-  imports: [FormsModule, BotonBubu, IconoSf],
+  imports: [FormsModule, RouterLink, BotonBubu, IconoSf],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './pagina-mensajes.html',
   styleUrl: './pagina-mensajes.scss',

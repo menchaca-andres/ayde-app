@@ -277,6 +277,21 @@
   font-weight: 600;
 }
 
+.dibujo-carta {
+  margin: 0;
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid rgba(124, 92, 71, 0.22);
+  background: #fdf6e8;
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
 .cuerpo-carta {
   margin: 0;
   font-family: var(--fuente-cuento);

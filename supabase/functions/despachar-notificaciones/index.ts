@@ -118,6 +118,41 @@ function crearRepositorioSupabase(cliente: SupabaseClient): RepositorioDespacho 
       }
     },
 
+    async obtenerUrlImagenRecurso(recursoId: string): Promise<string | null> {
+      try {
+        const { data: recurso } = await cliente
+          .from('recursos_multimedia')
+          .select('ruta_almacenamiento, variantes')
+          .eq('id', recursoId)
+          .maybeSingle();
+
+        if (!recurso) {
+          return null;
+        }
+
+        const variantes = Array.isArray(recurso.variantes)
+          ? (recurso.variantes as Array<{ ancho?: number; ruta?: string }>)
+          : [];
+        const elegida =
+          variantes.find((v) => v.ancho === 640 && typeof v.ruta === 'string') ??
+          variantes.find((v) => v.ancho === 1280 && typeof v.ruta === 'string') ??
+          variantes.find((v) => v.ancho === 320 && typeof v.ruta === 'string');
+        const ruta = elegida?.ruta ?? recurso.ruta_almacenamiento;
+
+        if (typeof ruta !== 'string' || !ruta) {
+          return null;
+        }
+
+        const { data: firmada } = await cliente.storage
+          .from('medios')
+          .createSignedUrl(ruta, 86400);
+
+        return firmada?.signedUrl ?? null;
+      } catch {
+        return null;
+      }
+    },
+
     async eliminarSuscripcionPush(suscripcionId: string): Promise<void> {
       await cliente.from('suscripciones_push').delete().eq('id', suscripcionId);
     },

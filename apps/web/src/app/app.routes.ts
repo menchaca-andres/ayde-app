@@ -62,6 +62,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./modulos/perfiles/pagina-perfiles').then((m) => m.PaginaPerfiles),
       },
+      {
+        path: 'pizarra',
+        loadComponent: () =>
+          import('./modulos/pizarra/pagina-pizarra').then((m) => m.PaginaPizarra),
+      },
     ],
   },
   {

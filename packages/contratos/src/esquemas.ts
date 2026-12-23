@@ -111,6 +111,7 @@ export const esquemaCrearMensaje = z
     ocultarVistaPrevia: z.boolean().default(false),
     programadoEn: z.string().datetime({ offset: true }).nullable().optional(),
     recurrencia: z.string().trim().max(240).nullable().optional(),
+    imagenRecursoId: z.string().uuid().nullable().optional(),
   })
   .superRefine((datos, ctx) => {
     if ((datos.tipo === 'programado' || datos.tipo === 'recurrente') && !datos.programadoEn) {

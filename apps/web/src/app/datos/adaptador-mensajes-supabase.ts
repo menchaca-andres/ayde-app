@@ -15,6 +15,7 @@ function mapearFilaAMensaje(fila: FilaMensaje): Mensaje {
     tipo: fila.tipo,
     titulo: fila.titulo,
     cuerpo: fila.cuerpo,
+    imagenRecursoId: fila.imagen_recurso_id ?? null,
     ocultarVistaPrevia: fila.ocultar_vista_previa,
     programadoEn: fila.programado_en,
     recurrencia: fila.recurrencia,
@@ -61,6 +62,7 @@ export class AdaptadorMensajesSupabase implements RepositorioMensajes {
       p_ocultar_vista_previa: entrada.ocultarVistaPrevia,
       p_recurrencia: entrada.recurrencia ?? null,
       p_titulo: entrada.titulo ?? null,
+      p_imagen_recurso_id: entrada.imagenRecursoId ?? null,
     });
 
     if (error || !data) {
