@@ -1,5 +1,5 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
-import type { CrearHitoEntrada } from '@ayde/contratos';
+import type { ActualizarHitoEntrada, CrearHitoEntrada } from '@ayde/contratos';
 import type { Hito } from '../dominio/entidades/hito';
 import type { ResumenContador } from '../dominio/entidades/resumen-contador';
 import { REPOSITORIO_HITOS, REPOSITORIO_MULTIMEDIA } from '../dominio/tokens-inyeccion';
@@ -13,6 +13,22 @@ const VIGENCIA_CACHE_MS = 60_000;
 interface InstantaneaCache {
   readonly resumen: ResumenContador | null;
   readonly hitos: readonly Hito[];
+}
+
+export function ordenarHitosPorFecha(hitos: readonly Hito[]): readonly Hito[] {
+  return [...hitos].sort((a, b) => {
+    if (a.fechaObjetivo && b.fechaObjetivo) {
+      const cmp = a.fechaObjetivo.localeCompare(b.fechaObjetivo);
+      if (cmp !== 0) {
+        return cmp;
+      }
+    } else if (a.fechaObjetivo && !b.fechaObjetivo) {
+      return -1;
+    } else if (!a.fechaObjetivo && b.fechaObjetivo) {
+      return 1;
+    }
+    return b.creadoEn.localeCompare(a.creadoEn);
+  });
 }
 
 @Injectable({ providedIn: 'root' })
@@ -81,11 +97,12 @@ export class ServicioContadorHitos {
           this.repositorio.listarHitos(),
         ]);
 
+        const hitosOrdenados = ordenarHitosPorFecha(hitos);
         this.estadoResumen.set(resumen);
-        this.estadoHitos.set(hitos);
+        this.estadoHitos.set(hitosOrdenados);
         this.ultimaCargaMs = Date.now();
-        this.guardarEnCacheLocal({ resumen, hitos });
-        this.resolverFotosDeHitos(hitos);
+        this.guardarEnCacheLocal({ resumen, hitos: hitosOrdenados });
+        this.resolverFotosDeHitos(hitosOrdenados);
 
         if (resumen && resumen.relacionId !== this.relacionSuscrita) {
           this.conectarRealtime(resumen.relacionId, zonaHoraria);
@@ -127,7 +144,7 @@ export class ServicioContadorHitos {
       creadoEn: new Date().toISOString(),
     };
 
-    this.estadoHitos.set([hitoOptimista, ...previos]);
+    this.estadoHitos.set(ordenarHitosPorFecha([hitoOptimista, ...previos]));
     this.estadoError.set(null);
 
     try {
@@ -135,8 +152,8 @@ export class ServicioContadorHitos {
         resumenActual.relacionId,
         entrada,
       );
-      const actualizados = this.estadoHitos().map((item) =>
-        item.id === hitoOptimista.id ? guardado : item,
+      const actualizados = ordenarHitosPorFecha(
+        this.estadoHitos().map((item) => (item.id === hitoOptimista.id ? guardado : item)),
       );
       this.estadoHitos.set(actualizados);
       this.guardarEnCacheLocal({ resumen: resumenActual, hitos: actualizados });
@@ -147,6 +164,61 @@ export class ServicioContadorHitos {
     } catch {
       this.estadoHitos.set(previos);
       this.estadoError.set('No fue posible guardar este momento especial. Intenta de nuevo.');
+      return false;
+    }
+  }
+
+  async actualizarHito(hitoId: string, entrada: ActualizarHitoEntrada): Promise<boolean> {
+    if (!this.repositorio.actualizarHito) {
+      return false;
+    }
+
+    const previos = this.estadoHitos();
+    const existente = previos.find((h) => h.id === hitoId);
+    if (!existente) {
+      return false;
+    }
+
+    const hoyIso = new Date().toISOString().slice(0, 10);
+    const nuevaFecha = entrada.fechaObjetivo ?? null;
+    const desbloqueadoOptimista =
+      nuevaFecha !== null
+        ? nuevaFecha <= hoyIso
+          ? (existente.desbloqueadoEn ?? new Date().toISOString())
+          : null
+        : existente.desbloqueadoEn;
+
+    const hitoOptimista: Hito = {
+      ...existente,
+      titulo: entrada.titulo,
+      descripcion: entrada.descripcion ?? null,
+      fechaObjetivo: nuevaFecha,
+      desbloqueadoEn: desbloqueadoOptimista,
+      fotoRecursoId:
+        entrada.fotoRecursoId !== undefined ? entrada.fotoRecursoId : existente.fotoRecursoId,
+    };
+
+    const reordenadosOptimistas = ordenarHitosPorFecha(
+      previos.map((item) => (item.id === hitoId ? hitoOptimista : item)),
+    );
+
+    this.estadoHitos.set(reordenadosOptimistas);
+    this.estadoError.set(null);
+
+    try {
+      const actualizado = await this.repositorio.actualizarHito(hitoId, entrada);
+      const listaFinal = ordenarHitosPorFecha(
+        this.estadoHitos().map((item) => (item.id === hitoId ? actualizado : item)),
+      );
+      this.estadoHitos.set(listaFinal);
+      this.guardarEnCacheLocal({ resumen: this.estadoResumen(), hitos: listaFinal });
+      if (actualizado.fotoRecursoId) {
+        void this.resolverFotoOffline(actualizado.fotoRecursoId);
+      }
+      return true;
+    } catch {
+      this.estadoHitos.set(previos);
+      this.estadoError.set('No fue posible actualizar este recuerdo. Intenta de nuevo.');
       return false;
     }
   }
@@ -278,8 +350,9 @@ export class ServicioContadorHitos {
         this.estadoResumen.set(datos.resumen);
       }
       if (Array.isArray(datos.hitos)) {
-        this.estadoHitos.set(datos.hitos);
-        this.resolverFotosDeHitos(datos.hitos);
+        const ordenados = ordenarHitosPorFecha(datos.hitos);
+        this.estadoHitos.set(ordenados);
+        this.resolverFotosDeHitos(ordenados);
       }
     } catch {
       // Ignorar JSON corrupto en caché local.

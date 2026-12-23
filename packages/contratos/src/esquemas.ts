@@ -65,6 +65,14 @@ export const esquemaCrearHito = z.object({
 });
 export type CrearHitoEntrada = z.infer<typeof esquemaCrearHito>;
 
+export const esquemaActualizarHito = z.object({
+  titulo: z.string().trim().min(1, 'Escribe un título para este recuerdo.').max(120),
+  descripcion: z.string().trim().max(400).nullable().optional(),
+  fechaObjetivo: esquemaFechaPura.nullable().optional(),
+  fotoRecursoId: z.string().uuid().nullable().optional(),
+});
+export type ActualizarHitoEntrada = z.infer<typeof esquemaActualizarHito>;
+
 export const esquemaResumenContadorRpc = z.object({
   relacion_id: z.string().uuid(),
   fecha_inicio: esquemaFechaPura,
