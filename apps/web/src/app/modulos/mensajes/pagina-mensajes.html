@@ -60,6 +60,11 @@
         <ayde-icono-sf nombre="lapiz" [tamano]="16" />
         <span>Escribir</span>
       </button>
+
+      <a routerLink="/pizarra" class="filtro-carpeta">
+        <ayde-icono-sf nombre="destello" [tamano]="16" />
+        <span>Pizarra en vivo</span>
+      </a>
     </nav>
 
     <div class="lista-bandeja">
@@ -282,6 +287,12 @@
               </span>
             </div>
           </header>
+
+          @if (carta.imagenRecursoId && servicioMensajes.urlsImagenes()[carta.imagenRecursoId]; as urlDibujo) {
+            <figure class="dibujo-carta">
+              <img [src]="urlDibujo" [alt]="carta.titulo || 'Dibujito enviado'" decoding="async" />
+            </figure>
+          }
 
           <p class="cuerpo-carta">{{ carta.cuerpo }}</p>
 

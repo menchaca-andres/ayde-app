@@ -1,7 +1,7 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import type { CrearMensajeEntrada } from '@ayde/contratos';
 import type { Mensaje } from '../dominio/entidades/mensaje';
-import { REPOSITORIO_MENSAJES } from '../dominio/tokens-inyeccion';
+import { REPOSITORIO_MENSAJES, REPOSITORIO_MULTIMEDIA } from '../dominio/tokens-inyeccion';
 import { guardarInstantaneaIdb, leerInstantaneaIdb } from './almacen-indexeddb';
 import { ServicioAutenticacion } from './servicio-autenticacion';
 
@@ -11,14 +11,17 @@ const VIGENCIA_CACHE_MS = 60_000;
 @Injectable({ providedIn: 'root' })
 export class ServicioMensajes {
   private readonly repositorio = inject(REPOSITORIO_MENSAJES);
+  private readonly repoMultimedia = inject(REPOSITORIO_MULTIMEDIA, { optional: true });
   private readonly autenticacion = inject(ServicioAutenticacion);
   private readonly referenciaDestruccion = inject(DestroyRef);
 
   private readonly estadoMensajes = signal<readonly Mensaje[]>([]);
+  private readonly estadoUrlsImagenes = signal<Readonly<Record<string, string>>>({});
   private readonly estadoCargando = signal(false);
   private readonly estadoError = signal<string | null>(null);
 
   readonly mensajes = this.estadoMensajes.asReadonly();
+  readonly urlsImagenes = this.estadoUrlsImagenes.asReadonly();
   readonly cargando = this.estadoCargando.asReadonly();
   readonly error = this.estadoError.asReadonly();
 
@@ -50,6 +53,7 @@ export class ServicioMensajes {
   private cargaEnCurso: Promise<void> | null = null;
   private ultimaCargaMs = 0;
   private destruido = false;
+  private readonly imagenesEnProceso = new Set<string>();
 
   private readonly alCambiarVisibilidad = (): void => {
     if (typeof document !== 'undefined' && document.visibilityState === 'visible') {
@@ -65,6 +69,11 @@ export class ServicioMensajes {
       this.desconectarRealtime();
       if (this.escuchandoVisibilidad && typeof document !== 'undefined') {
         document.removeEventListener('visibilitychange', this.alCambiarVisibilidad);
+      }
+      for (const url of Object.values(this.estadoUrlsImagenes())) {
+        if (typeof URL !== 'undefined' && url.startsWith('blob:')) {
+          URL.revokeObjectURL(url);
+        }
       }
     });
   }
@@ -88,6 +97,7 @@ export class ServicioMensajes {
         this.estadoMensajes.set(lista);
         this.ultimaCargaMs = Date.now();
         await guardarInstantaneaIdb(CLAVE_IDB_MENSAJES, lista);
+        this.resolverImagenesDeMensajes(lista);
 
         const relacionId = relacionIdOpcional ?? lista[0]?.relacionId ?? null;
         if (relacionId && relacionId !== this.relacionSuscrita) {
@@ -118,6 +128,7 @@ export class ServicioMensajes {
       tipo: entrada.tipo,
       titulo: entrada.titulo ?? null,
       cuerpo: entrada.cuerpo,
+      imagenRecursoId: entrada.imagenRecursoId ?? null,
       ocultarVistaPrevia: entrada.ocultarVistaPrevia,
       programadoEn: entrada.programadoEn ?? ahoraIso,
       recurrencia: entrada.recurrencia ?? null,
@@ -138,6 +149,9 @@ export class ServicioMensajes {
       );
       this.estadoMensajes.set(actualizados);
       await guardarInstantaneaIdb(CLAVE_IDB_MENSAJES, actualizados);
+      if (guardado.imagenRecursoId) {
+        void this.resolverImagenOffline(guardado.imagenRecursoId);
+      }
       if (guardado.relacionId && guardado.relacionId !== this.relacionSuscrita) {
         this.conectarRealtime(guardado.relacionId);
       }
@@ -227,6 +241,43 @@ export class ServicioMensajes {
     }
     if (Array.isArray(guardados) && this.estadoMensajes().length === 0) {
       this.estadoMensajes.set(guardados);
+      this.resolverImagenesDeMensajes(guardados);
+    }
+  }
+
+  private resolverImagenesDeMensajes(lista: readonly Mensaje[]): void {
+    for (const mensaje of lista) {
+      if (mensaje.imagenRecursoId) {
+        void this.resolverImagenOffline(mensaje.imagenRecursoId);
+      }
+    }
+  }
+
+  private async resolverImagenOffline(recursoId: string): Promise<void> {
+    if (
+      !this.repoMultimedia ||
+      this.estadoUrlsImagenes()[recursoId] ||
+      this.imagenesEnProceso.has(recursoId)
+    ) {
+      return;
+    }
+    this.imagenesEnProceso.add(recursoId);
+
+    try {
+      const recurso = await this.repoMultimedia.obtenerRecurso(recursoId);
+      if (!recurso) {
+        return;
+      }
+      const blob =
+        (await this.repoMultimedia.descargarBlobOfflineSeguro(recurso, 640)) ??
+        (await this.repoMultimedia.descargarBlobOfflineSeguro(recurso, 1280)) ??
+        (await this.repoMultimedia.descargarBlobOfflineSeguro(recurso, 320));
+      if (blob && typeof URL !== 'undefined') {
+        const urlObjeto = URL.createObjectURL(blob);
+        this.estadoUrlsImagenes.update((actual) => ({ ...actual, [recursoId]: urlObjeto }));
+      }
+    } finally {
+      this.imagenesEnProceso.delete(recursoId);
     }
   }
 }

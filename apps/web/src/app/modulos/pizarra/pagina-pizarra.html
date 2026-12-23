@@ -1,0 +1,103 @@
+<main class="espacio-pizarra">
+  <header class="cabecera-pizarra">
+    <div>
+      <a routerLink="/mensajes" class="enlace-volver">
+        <ayde-icono-sf nombre="mensajes" [tamano]="15" />
+        <span>Volver a Mensajitos</span>
+      </a>
+      <h1 class="titulo-pizarra">Pizarra para Dos</h1>
+    </div>
+
+    <span
+      class="insignia-vivo"
+      [class.insignia-vivo--activa]="parejaConectada()"
+      aria-live="polite"
+    >
+      <span class="punto-vivo" aria-hidden="true"></span>
+      {{ parejaConectada() ? 'Dibujando en vivo juntos' : 'Lista para dibujar' }}
+    </span>
+  </header>
+
+  <section class="tarjeta-pizarra vidrio-liquido" aria-label="Lienzo compartido">
+    <div class="marco-lienzo">
+      <canvas
+        #lienzo
+        class="lienzo-dibujo"
+        (pointerdown)="alIniciarTrazo($event)"
+        (pointermove)="alMoverTrazo($event)"
+        (pointerup)="alTerminarTrazo()"
+        (pointercancel)="alTerminarTrazo()"
+        (pointerleave)="alTerminarTrazo()"
+      ></canvas>
+    </div>
+
+    <div class="barra-herramientas">
+      <div class="paleta-colores" role="group" aria-label="Color del pincel">
+        @for (color of colores; track color.hex) {
+          <button
+            type="button"
+            class="boton-color"
+            [class.boton-color--activo]="colorActivo() === color.hex"
+            [style.background]="color.hex"
+            [attr.aria-label]="color.nombre"
+            [attr.title]="color.nombre"
+            (click)="colorActivo.set(color.hex)"
+          ></button>
+        }
+      </div>
+
+      <div class="controles-trazo">
+        <div class="grupo-grosor" role="group" aria-label="Grosor del pincel">
+          @for (item of grosores; track item.valor) {
+            <button
+              type="button"
+              class="chip-herramienta"
+              [class.chip-herramienta--activo]="grosorActivo() === item.valor"
+              (click)="grosorActivo.set(item.valor)"
+            >
+              {{ item.etiqueta }}
+            </button>
+          }
+        </div>
+
+        <div class="acciones-lienzo">
+          <button type="button" class="chip-herramienta" (click)="deshacerUltimoTrazo()">
+            Deshacer
+          </button>
+          <button type="button" class="chip-herramienta" (click)="limpiarLienzo(true)">
+            Limpiar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <label class="campo-ayde">
+      <span>Dedicatoria breve (opcional)</span>
+      <input
+        type="text"
+        name="notaDibujo"
+        maxlength="120"
+        [ngModel]="notaDibujo()"
+        (ngModelChange)="notaDibujo.set($event)"
+        placeholder="Ej. Te quiero mucho hoy"
+      />
+    </label>
+
+    @if (error(); as msgError) {
+      <p class="aviso-error" role="alert">{{ msgError }}</p>
+    }
+
+    @if (aviso(); as msgAviso) {
+      <p class="aviso-exito" role="status">{{ msgAviso }}</p>
+    }
+
+    <div class="envoltura-enviar-dibujo">
+      <ayde-boton-bubu
+        [compacto]="true"
+        [etiqueta]="enviando() ? 'Enviando dibujito...' : 'Enviar dibujito'"
+        [deshabilitado]="enviando()"
+        (pulsado)="enviarDibujoComoNotificacion()"
+      />
+    </div>
+  </section>
+</main>

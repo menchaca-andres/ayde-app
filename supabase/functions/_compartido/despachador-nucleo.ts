@@ -9,6 +9,7 @@ export interface MensajeReclamado {
   readonly tipo: 'instantaneo' | 'programado' | 'recurrente' | 'buzon';
   readonly titulo: string | null;
   readonly cuerpo: string;
+  readonly imagen_recurso_id?: string | null;
   readonly ocultar_vista_previa: boolean;
   readonly programado_en: string;
   readonly recurrencia: string | null;
@@ -55,6 +56,7 @@ export interface RepositorioDespacho {
   listarSuscripcionesUsuario(usuarioId: string): Promise<readonly SuscripcionRegistrada[]>;
   obtenerZonaHorariaUsuario(usuarioId: string): Promise<string>;
   obtenerUrlAvatarUsuario(usuarioId: string): Promise<string | null>;
+  obtenerUrlImagenRecurso?(recursoId: string): Promise<string | null>;
   eliminarSuscripcionPush(suscripcionId: string): Promise<void>;
   registrarNotificacion(entrada: RegistroAuditoriaPush): Promise<void>;
   marcarMensajeEnviado(mensajeId: string, siguienteProgramadoEn: string | null): Promise<void>;
@@ -138,6 +140,10 @@ export async function ejecutarDespachoNotificaciones(
     let alMenosUnoEnviado = false;
     let huboErrorTransitorio = false;
     const iconoRemitente = await repositorio.obtenerUrlAvatarUsuario(mensaje.remitente_id);
+    const imagenAdjunta =
+      mensaje.imagen_recurso_id && repositorio.obtenerUrlImagenRecurso
+        ? await repositorio.obtenerUrlImagenRecurso(mensaje.imagen_recurso_id)
+        : null;
 
     for (const suscripcion of suscripciones) {
       const resultado = await pasarelaPush.enviarNotificacionPush(suscripcion, {
@@ -146,6 +152,7 @@ export async function ejecutarDespachoNotificaciones(
         url: `/mensajes?abrir=${mensaje.id}`,
         ocultarVistaPrevia: mensaje.ocultar_vista_previa,
         iconoUrl: iconoRemitente,
+        imagenUrl: imagenAdjunta,
       });
 
       await repositorio.registrarNotificacion({

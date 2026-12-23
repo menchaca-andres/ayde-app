@@ -337,6 +337,7 @@ describe('Despachador de notificaciones Web Push', () => {
       url: '/mensajes?abrir=msg-9',
       ocultarVistaPrevia: true,
       iconoUrl: 'https://signed.ayde.test/avatares/ella-320.webp',
+      imagenUrl: 'https://signed.ayde.test/dibujos/dibujo-640.webp',
     });
     const visible = construirCuerpoPublicoPush({
       titulo: 'Buenos días',
@@ -344,14 +345,17 @@ describe('Despachador de notificaciones Web Push', () => {
       url: '/mensajes?abrir=msg-10',
       ocultarVistaPrevia: false,
       iconoUrl: null,
+      imagenUrl: 'https://signed.ayde.test/dibujos/dibujo-640.webp',
     });
 
     expect(privado['titulo']).toBe('AYDE');
     expect(privado['cuerpo']).toBe('Tienes un mensajito nuevo en AYDE.');
     expect(privado['url']).toBe('/mensajes?abrir=msg-9');
     expect(privado['icono']).toBe('https://signed.ayde.test/avatares/ella-320.webp');
+    expect(privado['imagen']).toBeNull();
     expect(visible['titulo']).toBe('Buenos días');
     expect(visible['cuerpo']).toBe('Que tengas un día hermoso');
     expect(visible['icono']).toBe('/iconos/icono-192.png');
+    expect(visible['imagen']).toBe('https://signed.ayde.test/dibujos/dibujo-640.webp');
   });
 });

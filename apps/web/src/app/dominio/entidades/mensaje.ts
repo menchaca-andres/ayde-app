@@ -8,6 +8,7 @@ export interface Mensaje {
   readonly tipo: TipoMensaje;
   readonly titulo: string | null;
   readonly cuerpo: string;
+  readonly imagenRecursoId?: string | null;
   readonly ocultarVistaPrevia: boolean;
   readonly programadoEn: string;
   readonly recurrencia: string | null;
