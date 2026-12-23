@@ -494,6 +494,30 @@ html[data-modo-kuromi='activo'] {
   }
 }
 
+.item-hito--acomodado {
+  animation: ayde-acomodo-cute 1.15s cubic-bezier(0.22, 1.35, 0.36, 1);
+  border-radius: var(--radio-lg);
+}
+
+@keyframes ayde-acomodo-cute {
+  0% {
+    transform: scale(0.95) translateY(8px);
+    box-shadow: 0 0 0 0 #ff8fb8a6;
+  }
+  38% {
+    transform: scale(1.03) translateY(-5px) rotate(-0.8deg);
+    box-shadow: 0 0 26px 4px #ff8fb873;
+  }
+  68% {
+    transform: scale(0.99) translateY(2px) rotate(0.45deg);
+    box-shadow: 0 0 14px 2px #f5d08a52;
+  }
+  100% {
+    transform: scale(1) translateY(0) rotate(0);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

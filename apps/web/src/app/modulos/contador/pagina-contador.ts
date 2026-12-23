@@ -7,7 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { esquemaCrearHito } from '@ayde/contratos';
+import { esquemaActualizarHito, esquemaCrearHito } from '@ayde/contratos';
 import { BotonDudu } from '../../compartido/boton-dudu/boton-dudu';
 import { IconoSf, type NombreIconoSf } from '../../compartido/icono-sf/icono-sf';
 import { TarjetaVidrio } from '../../compartido/tarjeta-vidrio/tarjeta-vidrio';
@@ -63,6 +63,20 @@ export class PaginaContador {
   protected readonly errorFormulario = signal<string | null>(null);
   protected readonly avisoExito = signal<string | null>(null);
 
+  // Estado de edición inline de un recuerdo existente
+  protected readonly hitoEditandoId = signal<string | null>(null);
+  protected readonly editTitulo = signal('');
+  protected readonly editDescripcion = signal('');
+  protected readonly editFechaObjetivo = signal('');
+  protected readonly editArchivoFoto = signal<File | null>(null);
+  protected readonly editVistaPrevia = signal<string | null>(null);
+  protected readonly editQuitarFoto = signal(false);
+  protected readonly guardandoEdicion = signal(false);
+  protected readonly errorEdicion = signal<string | null>(null);
+  protected readonly hitoRecienAcomodadoId = signal<string | null>(null);
+
+  private temporizadorAcomodo: ReturnType<typeof setTimeout> | null = null;
+
   protected readonly resumenVisible = computed(() => {
     const delServidor = this.servicioContador.resumen();
     if (delServidor) {
@@ -87,7 +101,17 @@ export class PaginaContador {
   constructor() {
     this.escenario.restaurarEscenaPreferida();
     void this.servicioContador.cargar();
-    this.referenciaDestruccion.onDestroy(() => this.limpiarVistaPrevia());
+    this.referenciaDestruccion.onDestroy(() => {
+      this.limpiarVistaPrevia();
+      this.limpiarVistaPreviaEdicion();
+      if (this.temporizadorAcomodo) {
+        clearTimeout(this.temporizadorAcomodo);
+      }
+    });
+  }
+
+  protected nombreTransicion(id: string): string {
+    return `hito-${id.replace(/[^a-zA-Z0-9_-]/g, '')}`;
   }
 
   protected obtenerUrlFotoHito(hito: Hito): string | null {
@@ -142,6 +166,136 @@ export class PaginaContador {
       this.avisoExito.set('Fotografía guardada en este recuerdo.');
     }
     entrada.value = '';
+  }
+
+  protected iniciarEdicionHito(hito: Hito): void {
+    this.limpiarVistaPreviaEdicion();
+    this.hitoEditandoId.set(hito.id);
+    this.editTitulo.set(hito.titulo);
+    this.editDescripcion.set(hito.descripcion ?? '');
+    this.editFechaObjetivo.set(hito.fechaObjetivo ?? '');
+    this.editArchivoFoto.set(null);
+    this.editQuitarFoto.set(false);
+    this.errorEdicion.set(null);
+    this.avisoExito.set(null);
+  }
+
+  protected cancelarEdicionHito(): void {
+    this.limpiarVistaPreviaEdicion();
+    this.hitoEditandoId.set(null);
+    this.editArchivoFoto.set(null);
+    this.editQuitarFoto.set(false);
+    this.errorEdicion.set(null);
+  }
+
+  protected alSeleccionarFotoEdicion(evento: Event): void {
+    const entrada = evento.target as HTMLInputElement;
+    const archivo = entrada.files?.[0];
+    if (!archivo) {
+      return;
+    }
+    this.limpiarVistaPreviaEdicion();
+    this.editArchivoFoto.set(archivo);
+    this.editQuitarFoto.set(false);
+    if (typeof URL !== 'undefined') {
+      this.editVistaPrevia.set(URL.createObjectURL(archivo));
+    }
+    entrada.value = '';
+  }
+
+  protected marcarQuitarFotoEdicion(): void {
+    this.limpiarVistaPreviaEdicion();
+    this.editArchivoFoto.set(null);
+    this.editQuitarFoto.set(true);
+  }
+
+  protected async guardarEdicionHito(hito: Hito): Promise<void> {
+    const validacion = esquemaActualizarHito.safeParse({
+      titulo: this.editTitulo(),
+      descripcion: this.editDescripcion().trim() ? this.editDescripcion().trim() : null,
+      fechaObjetivo: this.editFechaObjetivo() ? this.editFechaObjetivo() : null,
+    });
+
+    if (!validacion.success) {
+      this.errorEdicion.set(
+        validacion.error.issues[0]?.message ?? 'Revisa los datos del recuerdo.',
+      );
+      return;
+    }
+
+    this.errorEdicion.set(null);
+    this.guardandoEdicion.set(true);
+
+    try {
+      let fotoRecursoId: string | null | undefined = undefined;
+      const archivo = this.editArchivoFoto();
+      if (archivo) {
+        const subidoId = await this.servicioContador.subirFotoRecuerdo(archivo);
+        if (!subidoId) {
+          this.errorEdicion.set(
+            this.servicioContador.error() ?? 'No fue posible subir la fotografía.',
+          );
+          return;
+        }
+        fotoRecursoId = subidoId;
+      } else if (this.editQuitarFoto()) {
+        fotoRecursoId = null;
+      }
+
+      const payload = {
+        ...validacion.data,
+        ...(fotoRecursoId !== undefined ? { fotoRecursoId } : {}),
+      };
+
+      const ejecutarActualizacion = () => this.servicioContador.actualizarHito(hito.id, payload);
+      const docConTransicion =
+        typeof document !== 'undefined'
+          ? (document as Document & {
+              startViewTransition?: (cb: () => void | Promise<void>) => { finished: Promise<void> };
+            })
+          : null;
+
+      let ok = false;
+      if (docConTransicion?.startViewTransition) {
+        const transicion = docConTransicion.startViewTransition(async () => {
+          ok = await ejecutarActualizacion();
+        });
+        await transicion.finished.catch(() => undefined);
+      } else {
+        ok = await ejecutarActualizacion();
+      }
+
+      if (ok) {
+        this.cancelarEdicionHito();
+        this.avisoExito.set('Recuerdo actualizado y acomodado por fecha.');
+        this.destacarHitoAcomodado(hito.id);
+      } else {
+        this.errorEdicion.set(
+          this.servicioContador.error() ?? 'No fue posible actualizar este recuerdo.',
+        );
+      }
+    } finally {
+      this.guardandoEdicion.set(false);
+    }
+  }
+
+  private destacarHitoAcomodado(hitoId: string): void {
+    this.hitoRecienAcomodadoId.set(hitoId);
+    if (this.temporizadorAcomodo) {
+      clearTimeout(this.temporizadorAcomodo);
+    }
+    this.temporizadorAcomodo = setTimeout(() => {
+      this.hitoRecienAcomodadoId.set(null);
+      this.temporizadorAcomodo = null;
+    }, 1500);
+  }
+
+  private limpiarVistaPreviaEdicion(): void {
+    const previa = this.editVistaPrevia();
+    if (previa && typeof URL !== 'undefined' && previa.startsWith('blob:')) {
+      URL.revokeObjectURL(previa);
+    }
+    this.editVistaPrevia.set(null);
   }
 
   protected async guardarRecuerdo(): Promise<void> {

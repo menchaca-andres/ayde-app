@@ -103,4 +103,68 @@ describe('ServicioContadorHitos', () => {
     expect(servicio.hitos().length).toBe(0);
     expect(servicio.error()).toBeTruthy();
   });
+
+  it('reordena automáticamente los recuerdos por fecha al editar un hito', async () => {
+    const hitoA: Hito = {
+      id: 'h-a',
+      relacionId: RESUMEN_PRUEBA.relacionId,
+      tipo: 'personalizado',
+      titulo: 'Recuerdo A',
+      descripcion: null,
+      umbralDias: null,
+      fechaObjetivo: '2025-03-10',
+      desbloqueadoEn: '2025-03-10T00:00:00Z',
+      icono: 'corazon',
+      temaId: 'romantico',
+      creadoEn: '2025-03-10T00:00:00Z',
+    };
+    const hitoB: Hito = {
+      ...hitoA,
+      id: 'h-b',
+      titulo: 'Recuerdo B',
+      fechaObjetivo: '2025-06-15',
+      desbloqueadoEn: '2025-06-15T00:00:00Z',
+      creadoEn: '2025-06-15T00:00:00Z',
+    };
+
+    const repositorio: RepositorioHitos = {
+      async obtenerResumenContador() {
+        return RESUMEN_PRUEBA;
+      },
+      async listarHitos() {
+        return [hitoA, hitoB];
+      },
+      async crearHitoPersonalizado() {
+        throw new Error('No usado');
+      },
+      async actualizarHito(id, entrada) {
+        return {
+          ...(id === 'h-b' ? hitoB : hitoA),
+          titulo: entrada.titulo,
+          descripcion: entrada.descripcion ?? null,
+          fechaObjetivo: entrada.fechaObjetivo ?? null,
+        };
+      },
+      suscribirCambios() {
+        return () => undefined;
+      },
+    };
+
+    TestBed.configureTestingModule({
+      providers: [{ provide: REPOSITORIO_HITOS, useValue: repositorio }],
+    });
+
+    const servicio = TestBed.inject(ServicioContadorHitos);
+    await servicio.cargar('America/La_Paz');
+    expect(servicio.hitos().map((h) => h.id)).toEqual(['h-a', 'h-b']);
+
+    const ok = await servicio.actualizarHito('h-b', {
+      titulo: 'Recuerdo B movido',
+      fechaObjetivo: '2025-02-20',
+    });
+
+    expect(ok).toBe(true);
+    expect(servicio.hitos().map((h) => h.id)).toEqual(['h-b', 'h-a']);
+    expect(servicio.hitos()[0]?.titulo).toBe('Recuerdo B movido');
+  });
 });

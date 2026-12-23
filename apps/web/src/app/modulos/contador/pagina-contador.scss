@@ -1,5 +1,12 @@
 .pagina-contador {
   width: 100%;
+
+  p,
+  h2,
+  h3,
+  figure {
+    margin: 0;
+  }
 }
 
 .portada-contador-hero {
@@ -39,18 +46,6 @@
   align-items: center;
   gap: 0.3rem;
   text-align: center;
-}
-
-.rango-fechas,
-.cifra-principal,
-.etiqueta-dias,
-.faltantes,
-.aviso-exito,
-.mensaje-error,
-.estado-vacio,
-.descripcion-hito,
-.fecha-hito {
-  margin: 0;
 }
 
 .rango-fechas {
@@ -95,18 +90,28 @@
 }
 
 .resumen-progreso,
-.progreso-bloque,
-.seccion-recuerdos,
-.formulario-hito,
-.campo,
-.selector-iconos,
-.contenido-hito {
+.seccion-recuerdos {
   display: grid;
+  gap: 1rem;
 }
 
-.resumen-progreso,
-.seccion-recuerdos {
-  gap: 1rem;
+.progreso-bloque {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.selector-foto-recuerdo {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.tarjeta-hito-bloque {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.campo {
+  display: grid;
 }
 
 .desglose {
@@ -118,9 +123,9 @@
 .celda-tiempo {
   padding: 0.75rem 0.5rem;
   border-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(154, 198, 244, 0.08) 100%);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.42);
+  border: 1px solid #ffffff3d;
+  background: linear-gradient(180deg, #ffffff29 0%, #9ac6f414 100%);
+  box-shadow: inset 0 1px 1px #ffffff6b;
   text-align: center;
   display: grid;
   gap: 0.15rem;
@@ -135,10 +140,6 @@
     font-size: 0.8rem;
     color: var(--texto-atenuado);
   }
-}
-
-.progreso-bloque {
-  gap: 0.4rem;
 }
 
 .progreso-encabezado,
@@ -179,7 +180,6 @@
   flex-wrap: wrap;
 
   h2 {
-    margin: 0;
     font-family: var(--fuente-cuento);
     font-size: 1.55rem;
     font-weight: 500;
@@ -196,13 +196,9 @@
 }
 
 .formulario-hito {
+  display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.9rem;
-}
-
-.selector-foto-recuerdo {
-  display: grid;
-  gap: 0.65rem;
 }
 
 .fila-foto-acciones {
@@ -210,6 +206,10 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.55rem;
+}
+
+.pagina-contador button {
+  cursor: pointer;
 }
 
 .boton-elegir-foto {
@@ -225,7 +225,6 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  cursor: pointer;
 }
 
 .boton-quitar-foto {
@@ -236,18 +235,16 @@
   background: transparent;
   color: var(--color-error);
   font-size: 0.82rem;
-  cursor: pointer;
 }
 
 .vista-previa-recuerdo,
 .foto-hito {
-  margin: 0;
   width: 100%;
   aspect-ratio: 16 / 10;
   border-radius: 1rem;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(8, 16, 34, 0.35);
+  border: 1px solid #ffffff3d;
+  background: #08102259;
 
   img {
     width: 100%;
@@ -273,7 +270,6 @@
   background: var(--crema);
   color: var(--tinta-oscura);
   font-weight: 600;
-  cursor: pointer;
 }
 
 .estado-vacio {
@@ -286,11 +282,6 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 0.85rem;
-}
-
-.tarjeta-hito-bloque {
   display: grid;
   gap: 0.85rem;
 }
@@ -314,11 +305,11 @@
 }
 
 .contenido-hito {
+  display: grid;
   flex: 1;
   gap: 0.25rem;
 
   h3 {
-    margin: 0;
     font-size: 1.02rem;
   }
 }
@@ -344,18 +335,46 @@
   margin-top: 0.25rem;
 }
 
+.acciones-hito {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.acciones-edicion-hito {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.55rem;
+
+  .boton-guardar {
+    padding: 0 1.25rem;
+  }
+}
+
+.boton-cancelar-edicion,
+.boton-foto-hito {
+  border: 1px solid #ffffff42;
+  background: #ffffff14;
+  color: var(--texto-secundario);
+}
+
+.boton-cancelar-edicion {
+  min-height: var(--area-tactil-minima);
+  padding: 0 1rem;
+  border-radius: var(--radio-sm);
+  font-size: 0.88rem;
+}
+
 .boton-foto-hito {
   min-height: 2rem;
   padding: 0 0.7rem;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.08);
-  color: var(--texto-secundario);
   font-size: 0.76rem;
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  cursor: pointer;
 }
 
 @media (max-width: 639px) {

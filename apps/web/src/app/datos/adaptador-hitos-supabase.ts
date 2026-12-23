@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import {
   esquemaResumenContadorRpc,
+  type ActualizarHitoEntrada,
   type BaseDatos,
   type CrearHitoEntrada,
 } from '@ayde/contratos';
@@ -113,6 +114,38 @@ export class AdaptadorHitosSupabase implements RepositorioHitos {
 
     if (error || !data) {
       throw new Error('No fue posible guardar este momento especial.');
+    }
+
+    return mapearFilaAHito(data);
+  }
+
+  async actualizarHito(hitoId: string, entrada: ActualizarHitoEntrada): Promise<Hito> {
+    if (!this.cliente) {
+      throw new Error('Supabase no está configurado en este entorno.');
+    }
+
+    const hoyIso = new Date().toISOString().slice(0, 10);
+    const fecha = entrada.fechaObjetivo ?? null;
+    const desbloqueadoEn =
+      fecha !== null ? (fecha <= hoyIso ? new Date().toISOString() : null) : undefined;
+
+    const cambios: BaseDatos['public']['Tables']['hitos']['Update'] = {
+      titulo: entrada.titulo,
+      descripcion: entrada.descripcion ?? null,
+      fecha_objetivo: fecha,
+      ...(entrada.fotoRecursoId !== undefined ? { foto_recurso_id: entrada.fotoRecursoId } : {}),
+      ...(desbloqueadoEn !== undefined ? { desbloqueado_en: desbloqueadoEn } : {}),
+    };
+
+    const { data, error } = await this.cliente
+      .from('hitos')
+      .update(cambios)
+      .eq('id', hitoId)
+      .select('*')
+      .single();
+
+    if (error || !data) {
+      throw new Error('No fue posible actualizar este recuerdo.');
     }
 
     return mapearFilaAHito(data);

@@ -180,51 +180,172 @@
         } @else {
           <ul class="lista-hitos">
             @for (hito of servicioContador.hitos(); track hito.id) {
-              <li>
+              <li
+                class="item-hito"
+                [class.item-hito--acomodado]="hitoRecienAcomodadoId() === hito.id"
+                [style.view-transition-name]="nombreTransicion(hito.id)"
+              >
                 <ayde-tarjeta-vidrio>
-                  <article class="tarjeta-hito-bloque">
-                    @if (obtenerUrlFotoHito(hito); as urlFoto) {
-                      <figure class="foto-hito">
-                        <img [src]="urlFoto" [alt]="hito.titulo" loading="lazy" decoding="async" />
-                      </figure>
-                    }
+                  @if (hitoEditandoId() === hito.id) {
+                    <form
+                      class="formulario-hito"
+                      (ngSubmit)="guardarEdicionHito(hito)"
+                      novalidate
+                    >
+                      <div class="campo-ayde">
+                        <label [for]="'edit-titulo-' + hito.id">Título del recuerdo</label>
+                        <input
+                          [id]="'edit-titulo-' + hito.id"
+                          name="editTitulo"
+                          type="text"
+                          maxlength="120"
+                          required
+                          [ngModel]="editTitulo()"
+                          (ngModelChange)="editTitulo.set($event)"
+                        />
+                      </div>
 
-                    <div class="tarjeta-hito">
-                      @if (!obtenerUrlFotoHito(hito)) {
-                        <div class="emblema" aria-hidden="true">
-                          <ayde-icono-sf [nombre]="iconoHito(hito.icono)" [tamano]="20" />
-                        </div>
-                      }
+                      <div class="campo-ayde campo-ayde--area">
+                        <label [for]="'edit-desc-' + hito.id">Nota breve (opcional)</label>
+                        <textarea
+                          [id]="'edit-desc-' + hito.id"
+                          name="editDescripcion"
+                          rows="2"
+                          maxlength="400"
+                          [ngModel]="editDescripcion()"
+                          (ngModelChange)="editDescripcion.set($event)"
+                        ></textarea>
+                      </div>
 
-                      <div class="contenido-hito">
-                        <div class="fila-titulo-hito">
-                          <h3>{{ hito.titulo }}</h3>
-                          <span class="insignia-estado">
-                            {{ hito.desbloqueadoEn ? 'Vivido' : 'Próximo' }}
-                          </span>
-                        </div>
-                        @if (hito.descripcion) {
-                          <p class="descripcion-hito">{{ hito.descripcion }}</p>
-                        }
-                        <div class="pie-hito">
-                          @if (hito.fechaObjetivo) {
-                            <p class="fecha-hito">{{ formatearFecha(hito.fechaObjetivo) }}</p>
-                          }
-                          <label class="boton-foto-hito">
-                            <ayde-icono-sf nombre="lapiz" [tamano]="13" />
-                            <span>{{ hito.fotoRecursoId ? 'Cambiar foto' : 'Añadir foto' }}</span>
+                      <div class="campo-ayde">
+                        <label [for]="'edit-fecha-' + hito.id">Fecha</label>
+                        <input
+                          [id]="'edit-fecha-' + hito.id"
+                          name="editFechaObjetivo"
+                          type="date"
+                          [ngModel]="editFechaObjetivo()"
+                          (ngModelChange)="editFechaObjetivo.set($event)"
+                        />
+                      </div>
+
+                      <div class="selector-foto-recuerdo">
+                        <div class="fila-foto-acciones">
+                          <label class="boton-elegir-foto">
+                            <ayde-icono-sf nombre="lapiz" [tamano]="15" />
+                            <span>
+                              {{
+                                editVistaPrevia() || (!editQuitarFoto() && hito.fotoRecursoId)
+                                  ? 'Cambiar fotografía'
+                                  : 'Agregar fotografía'
+                              }}
+                            </span>
                             <input
                               type="file"
                               accept="image/*"
                               class="input-oculto"
-                              [disabled]="servicioContador.subiendoFoto()"
-                              (change)="alCambiarFotoHito(hito.id, $event)"
+                              [disabled]="guardandoEdicion() || servicioContador.subiendoFoto()"
+                              (change)="alSeleccionarFotoEdicion($event)"
                             />
                           </label>
+
+                          @if (editVistaPrevia() || (!editQuitarFoto() && hito.fotoRecursoId)) {
+                            <button
+                              type="button"
+                              class="boton-quitar-foto"
+                              (click)="marcarQuitarFotoEdicion()"
+                            >
+                              Quitar foto
+                            </button>
+                          }
+                        </div>
+
+                        @if (editVistaPrevia(); as previaEdit) {
+                          <figure class="vista-previa-recuerdo">
+                            <img [src]="previaEdit" alt="Nueva vista previa del recuerdo" />
+                          </figure>
+                        } @else if (!editQuitarFoto() && obtenerUrlFotoHito(hito); as fotoActual) {
+                          <figure class="vista-previa-recuerdo">
+                            <img [src]="fotoActual" [alt]="hito.titulo" />
+                          </figure>
+                        }
+                      </div>
+
+                      @if (errorEdicion(); as errEdit) {
+                        <p class="mensaje-error" role="alert">{{ errEdit }}</p>
+                      }
+
+                      <div class="acciones-edicion-hito">
+                        <button
+                          type="button"
+                          class="boton-cancelar-edicion"
+                          (click)="cancelarEdicionHito()"
+                        >
+                          Cancelar
+                        </button>
+                        <button
+                          type="submit"
+                          class="boton-guardar"
+                          [disabled]="guardandoEdicion() || servicioContador.subiendoFoto()"
+                        >
+                          {{ guardandoEdicion() ? 'Guardando...' : 'Guardar cambios' }}
+                        </button>
+                      </div>
+                    </form>
+                  } @else {
+                    <article class="tarjeta-hito-bloque">
+                      @if (obtenerUrlFotoHito(hito); as urlFoto) {
+                        <figure class="foto-hito">
+                          <img [src]="urlFoto" [alt]="hito.titulo" loading="lazy" decoding="async" />
+                        </figure>
+                      }
+
+                      <div class="tarjeta-hito">
+                        @if (!obtenerUrlFotoHito(hito)) {
+                          <div class="emblema" aria-hidden="true">
+                            <ayde-icono-sf [nombre]="iconoHito(hito.icono)" [tamano]="20" />
+                          </div>
+                        }
+
+                        <div class="contenido-hito">
+                          <div class="fila-titulo-hito">
+                            <h3>{{ hito.titulo }}</h3>
+                            <span class="insignia-estado">
+                              {{ hito.desbloqueadoEn ? 'Vivido' : 'Próximo' }}
+                            </span>
+                          </div>
+                          @if (hito.descripcion) {
+                            <p class="descripcion-hito">{{ hito.descripcion }}</p>
+                          }
+                          <div class="pie-hito">
+                            @if (hito.fechaObjetivo) {
+                              <p class="fecha-hito">{{ formatearFecha(hito.fechaObjetivo) }}</p>
+                            }
+                            <div class="acciones-hito">
+                              <button
+                                type="button"
+                                class="boton-foto-hito"
+                                (click)="iniciarEdicionHito(hito)"
+                              >
+                                <ayde-icono-sf nombre="lapiz" [tamano]="13" />
+                                <span>Editar</span>
+                              </button>
+                              <label class="boton-foto-hito">
+                                <ayde-icono-sf nombre="destello" [tamano]="13" />
+                                <span>{{ hito.fotoRecursoId ? 'Cambiar foto' : 'Añadir foto' }}</span>
+                                <input
+                                  type="file"
+                                  accept="image/*"
+                                  class="input-oculto"
+                                  [disabled]="servicioContador.subiendoFoto()"
+                                  (change)="alCambiarFotoHito(hito.id, $event)"
+                                />
+                              </label>
+                            </div>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </article>
+                    </article>
+                  }
                 </ayde-tarjeta-vidrio>
               </li>
             }
