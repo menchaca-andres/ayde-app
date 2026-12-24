@@ -18,6 +18,7 @@ import {
 } from '../../dominio/servicios/calculadora-contador';
 import { ServicioEscenario } from '../../graficos/motor/servicio-escenario';
 import { ServicioContadorHitos } from '../../nucleo/servicio-contador-hitos';
+import { ServicioVisorFoto } from '../../nucleo/servicio-visor-foto';
 
 function formatearFechaCorta(fechaIso: string): string {
   const [anioTexto, mesTexto, diaTexto] = fechaIso.split('-');
@@ -48,6 +49,7 @@ function formatearFechaCorta(fechaIso: string): string {
 })
 export class PaginaContador {
   protected readonly servicioContador = inject(ServicioContadorHitos);
+  private readonly visorFoto = inject(ServicioVisorFoto);
   private readonly escenario = inject(ServicioEscenario);
   private readonly referenciaDestruccion = inject(DestroyRef);
 
@@ -117,6 +119,14 @@ export class PaginaContador {
   protected obtenerUrlFotoHito(hito: Hito): string | null {
     const id = hito.fotoRecursoId;
     return id ? (this.servicioContador.urlsFotos()[id] ?? null) : null;
+  }
+
+  protected abrirFotoHito(hito: Hito, url: string): void {
+    this.visorFoto.abrir({
+      url,
+      titulo: hito.titulo,
+      subtitulo: hito.fechaObjetivo ? this.formatearFecha(hito.fechaObjetivo) : null,
+    });
   }
 
   protected iconoHito(icono: string): NombreIconoSf {

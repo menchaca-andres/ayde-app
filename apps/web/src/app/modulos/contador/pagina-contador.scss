@@ -240,18 +240,30 @@
 .vista-previa-recuerdo,
 .foto-hito {
   width: 100%;
-  aspect-ratio: 16 / 10;
   border-radius: 1rem;
   overflow: hidden;
   border: 1px solid #ffffff3d;
-  background: #08102259;
+  background: #08102252;
+  display: flex;
+  justify-content: center;
 
   img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: min(68dvh, 30rem);
+    object-fit: contain;
     display: block;
   }
+}
+
+.boton-ampliar-foto {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  justify-content: center;
 }
 
 .input-oculto {

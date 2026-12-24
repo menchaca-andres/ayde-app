@@ -11,6 +11,7 @@ import { ServicioPerfilesRelacion } from '../../nucleo/servicio-perfiles-relacio
 import { ServicioScrollEscritorio } from '../../nucleo/servicio-scroll-escritorio';
 import { ServicioTema } from '../../temas/servicio-tema';
 import { IconoSf, type NombreIconoSf } from '../icono-sf/icono-sf';
+import { VisorFoto } from '../visor-foto/visor-foto';
 
 interface EnlaceNavegacion {
   readonly ruta: string;
@@ -65,7 +66,7 @@ const ENLACES_NAVEGACION: readonly EnlaceNavegacion[] = [
 
 @Component({
   selector: 'ayde-marco-privado',
-  imports: [RouterLink, RouterLinkActive, RouterOutlet, IconoSf],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet, IconoSf, VisorFoto],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './marco-privado.html',
   styleUrl: './marco-privado.scss',
