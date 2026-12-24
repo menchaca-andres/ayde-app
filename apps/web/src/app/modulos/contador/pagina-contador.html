@@ -295,7 +295,14 @@
                     <article class="tarjeta-hito-bloque">
                       @if (obtenerUrlFotoHito(hito); as urlFoto) {
                         <figure class="foto-hito">
-                          <img [src]="urlFoto" [alt]="hito.titulo" loading="lazy" decoding="async" />
+                          <button
+                            type="button"
+                            class="boton-ampliar-foto"
+                            [attr.aria-label]="'Ver fotografía completa de ' + hito.titulo"
+                            (click)="abrirFotoHito(hito, urlFoto)"
+                          >
+                            <img [src]="urlFoto" [alt]="hito.titulo" loading="lazy" decoding="async" />
+                          </button>
                         </figure>
                       }
 

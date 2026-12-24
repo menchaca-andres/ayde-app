@@ -1,0 +1,40 @@
+<dialog
+  #dialogoFoto
+  class="visor-foto-dialog"
+  closedby="any"
+  aria-labelledby="visor-foto-titulo"
+  (cancel)="alCancelarNativo($event)"
+  (close)="alCerrarDialogo()"
+  (click)="alClicEnDialogo($event)"
+>
+  @if (servicioVisor.fotoActiva(); as foto) {
+    <div class="visor-foto-marco">
+      <header class="visor-foto-cabecera">
+        <div class="visor-foto-meta">
+          <h2 id="visor-foto-titulo" class="visor-foto-titulo">{{ foto.titulo }}</h2>
+          @if (foto.subtitulo) {
+            <p class="visor-foto-subtitulo">{{ foto.subtitulo }}</p>
+          }
+        </div>
+        <button
+          type="button"
+          class="visor-foto-cerrar"
+          aria-label="Cerrar fotografía"
+          (click)="solicitarCierre()"
+        >
+          Cerrar
+        </button>
+      </header>
+
+      <div class="visor-foto-cuerpo" (click)="solicitarCierre()">
+        <img
+          [src]="foto.url"
+          [alt]="foto.titulo"
+          class="visor-foto-imagen"
+          decoding="async"
+          (click)="$event.stopPropagation()"
+        />
+      </div>
+    </div>
+  }
+</dialog>
